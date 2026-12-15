@@ -95,8 +95,8 @@ def dip_score(closes):
     (z-score = log-return / (daily volatility * sqrt(days))). z of -3 or worse = full marks.
     Weights: 7-day 25%, 30-day 30%, 90-day 20%, distance from 52-week high 25%.
     The 7-day piece captures speed of the fall."""
-    if len(closes) < 260:
-        return None
+    if len(closes) < 260 or min(closes[-253:]) <= 0:
+        return None   # logs need positive prices (e.g. crude oil futures went negative in April 2020)
     last = closes[-1]
     vol = daily_vol(closes)
     if vol <= 0:
@@ -227,6 +227,8 @@ def backtest(series, cfg):
     for closes, vols, cur, hv in series:
         last_sig = -10 ** 9
         for i in range(330, len(closes) - 1, step):
+            if closes[i] <= 0:
+                continue
             c = closes[: i + 1]
             for h in H:
                 if i + h < len(closes):

@@ -65,4 +65,11 @@ class T(unittest.TestCase):
         b = scan.dip_score(c[:500] + [1.0]*100)["score"]   # future data appended must not matter for c[:500]
         self.assertEqual(a, scan.dip_score(c[:500])["score"])
         self.assertNotEqual(b, a)
+class N(unittest.TestCase):
+    def test_negative_price_does_not_crash(self):
+        c = walk(900); c[500] = -5.0
+        self.assertIsNone(scan.dip_score(c[:520]))
+        cfg = json.load(open("config.json"))
+        r = scan.backtest([(c, [1e9]*900, "USD", True)], cfg)
+        self.assertIn("horizons", r)
 if __name__ == "__main__": unittest.main()
