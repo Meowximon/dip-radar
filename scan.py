@@ -1,0 +1,366 @@
+"""Dip Radar backend (Tier 1). Standard library only.
+Run: python scan.py   ->  writes docs/latest.json
+All scoring formulas are documented in the functions below."""
+import csv, io, json, math, os, statistics, sys, time
+import urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timezone
+
+UA = {"User-Agent": "Mozilla/5.0 (DipRadar personal research tool)"}
+HERE = os.path.dirname(os.path.abspath(__file__))
+ERRORS = []
+
+
+# ---------------------------------------------------------------- fetching
+def http(url, tries=3, timeout=25):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            time.sleep(2 * (i + 1))  # back off (rate limits)
+
+
+def fetch_yahoo(sym):
+    """Daily closes, 10 years. Dates use the exchange's local calendar day."""
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+           + urllib.parse.quote(sym) + "?range=10y&interval=1d")
+    r = json.loads(http(url))["chart"]["result"][0]
+    off = r["meta"].get("gmtoffset", 0)
+    q = r["indicators"]["quote"][0]
+    dates, closes, vols = [], [], []
+    for t, c, v in zip(r["timestamp"], q["close"], q.get("volume") or [None] * len(r["timestamp"])):
+        if c is None:
+            continue
+        dates.append(datetime.fromtimestamp(t + off, timezone.utc).strftime("%Y-%m-%d"))
+        closes.append(float(c))
+        vols.append(v or 0)
+    return {"dates": dates, "closes": closes, "vols": vols,
+            "currency": r["meta"].get("currency", ""), "live": r["meta"].get("regularMarketPrice")}
+
+
+def fetch_stooq_last(code):
+    """Second source for US stocks/indices: last daily close (date, close)."""
+    txt = http("https://stooq.com/q/d/l/?s=%s&i=d" % urllib.parse.quote(code))
+    rows = list(csv.DictReader(io.StringIO(txt)))
+    rows = [r for r in rows if r.get("Close") not in (None, "", "null")]
+    if not rows:
+        return None
+    return rows[-1]["Date"], float(rows[-1]["Close"])
+
+
+def fetch_coingecko(ids):
+    url = ("https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&ids="
+           + ",".join(ids))
+    return json.loads(http(url))
+
+
+def parse_amfi(text, isins):
+    """AMFI file: code;isin;isin2;name;plan;option;NAV;date  (last two fields = NAV, date)."""
+    out = {}
+    for line in text.split("\n"):
+        f = line.strip().split(";")
+        if len(f) < 6:
+            continue
+        for isin in isins:
+            if isin in (f[1], f[2]):
+                try:
+                    nav = float(f[-2])
+                except ValueError:
+                    continue
+                if nav > 0:
+                    out[isin] = {"nav": nav, "date": f[-1]}
+    return out
+
+
+def amfi_date(s):
+    return datetime.strptime(s, "%d-%b-%Y").strftime("%Y-%m-%d")
+
+
+# ---------------------------------------------------------------- scoring
+def logret(a, b):
+    return math.log(a / b)
+
+
+def daily_vol(closes, n=252):
+    w = closes[-(n + 1):]
+    r = [logret(w[i], w[i - 1]) for i in range(1, len(w))]
+    return statistics.pstdev(r) if len(r) > 20 else 0.0
+
+
+def dip_score(closes):
+    """DIP SCORE 0-100. Each drop is divided by what is normal for THIS asset
+    (z-score = log-return / (daily volatility * sqrt(days))). z of -3 or worse = full marks.
+    Weights: 7-day 25%, 30-day 30%, 90-day 20%, distance from 52-week high 25%.
+    The 7-day piece captures speed of the fall."""
+    if len(closes) < 260:
+        return None
+    last = closes[-1]
+    vol = daily_vol(closes)
+    if vol <= 0:
+        return None
+    z7 = logret(last, closes[-6]) / (vol * math.sqrt(5))
+    z30 = logret(last, closes[-22]) / (vol * math.sqrt(21))
+    z90 = logret(last, closes[-64]) / (vol * math.sqrt(63))
+    hi = max(closes[-252:])
+    zdd = logret(last, hi) / (vol * math.sqrt(63))
+    c = lambda z: max(0.0, min(1.0, -z / 3.0))
+    score = 100 * (0.25 * c(z7) + 0.30 * c(z30) + 0.20 * c(z90) + 0.25 * c(zdd))
+    return {"score": round(score, 1),
+            "ret7": round((last / closes[-6] - 1) * 100, 2),
+            "ret30": round((last / closes[-22] - 1) * 100, 2),
+            "ret90": round((last / closes[-64] - 1) * 100, 2),
+            "dd52": round((last / hi - 1) * 100, 2), "vol": vol}
+
+
+def sma(x, n):
+    return sum(x[-n:]) / n
+
+
+def quality_score(closes, vols, currency, has_volume):
+    """QUALITY SCORE 0-100 (PRICE-BASED in this version, not company fundamentals).
+    Trend (25): price above its 200-day average (partial credit within 10% below).
+    Prior growth (25): return over the year BEFORE the last 3 months; 15%+ = full.
+    Trend direction (15): 200-day average now above its level 63 days ago.
+    Depth (15): 15 if drawdown shallower than 35%, 7 if shallower than 50%, else 0.
+    Liquidity (20): average traded value of last 30 days above a floor; 12 if no volume (indices/FX)."""
+    if len(closes) < 330:
+        return None
+    last = closes[-1]
+    ma = sma(closes, 200)
+    ma_old = sum(closes[-263:-63]) / 200
+    trend = 25 if last >= ma else (10 if last >= 0.9 * ma else 0)
+    prior = (closes[-64] / closes[-253] - 1) * 100
+    growth = 25 * max(0.0, min(1.0, prior / 15.0))
+    slope = 15 if ma > ma_old else 0
+    dd = abs((last / max(closes[-252:]) - 1) * 100)
+    depth = 15 if dd < 35 else (7 if dd < 50 else 0)
+    if has_volume:
+        tv = sum(c * v for c, v in zip(closes[-30:], vols[-30:])) / 30
+        floor = 5e7 if currency == "INR" else 2e7
+        liq = 20 if tv >= floor else (10 if tv >= floor / 5 else 0)
+    else:
+        liq = 12
+    return round(trend + growth + slope + depth + liq, 1)
+
+
+# ---------------------------------------------------------------- verdicts
+def classify_cause(asset, ret30_bench, th):
+    if asset["class"] in ("Index", "Commodity", "Currency"):
+        return "Market-level move"
+    if ret30_bench is None:
+        return "Asset-specific (higher risk)"
+    if ret30_bench <= th["market_wide_bench_30d"]:
+        return "Market-wide"
+    return "Asset-specific (higher risk)"
+
+
+def verdict(dip, quality, cause, data_error, th):
+    if data_error:
+        return "Possible data error"
+    if dip < th["dip_flag"]:
+        return "No dip"
+    if quality >= th["strong_quality"] and not cause.startswith("Asset-specific"):
+        return "Strong candidate"
+    if quality >= th["watch_quality"]:
+        return "Watch"
+    return "Avoid / falling knife"
+
+
+def research_view(a, verdict_, cause):
+    """Template text built from numbers. It does NOT know why the price fell (no news in v1)."""
+    d, q = a["dip"], a["quality"]
+    why = ("Fell %.1f%% in 30 days and sits %.1f%% below its 52-week high. Classified as: %s. "
+           "The cause has NOT been checked against news in this version." % (a["ret30"], abs(a["dd52"]), cause.lower()))
+    good = ("Long-term trend and liquidity look intact on price data (quality %.0f/100); "
+            "it would look better if earnings/fund factsheets confirm nothing has changed." % q)
+    risk = ("A dip can be the start of a bigger fall, especially if the cause is specific to this asset; "
+            "price-based quality cannot see fraud, debt or collapsing earnings.")
+    nxt = "Read the latest results or factsheet and recent news; confirm the price on a second source."
+    appr = ("If you decide to act, consider staging purchases over weeks rather than one lump sum, "
+            "and size it so a further 20-30% fall would not hurt you. This is not personal advice.")
+    return {"why_fell": why, "good_if": good, "risks": risk, "check_next": nxt, "approach": appr}
+
+
+# ---------------------------------------------------------------- price checks
+def check_price(a, hist, stooq_cache, cg_prices, th):
+    """Compare with a second independent source. Never silently picks one."""
+    tol = th["price_mismatch_pct"]
+    try:
+        if a.get("stooq"):
+            if a["stooq"] not in stooq_cache:
+                stooq_cache[a["stooq"]] = fetch_stooq_last(a["stooq"])
+            res = stooq_cache[a["stooq"]]
+            if res:
+                d, c = res
+                if d in hist["dates"]:
+                    y = hist["closes"][hist["dates"].index(d)]
+                    diff = (y / c - 1) * 100
+                    return {"status": "ok" if abs(diff) <= tol else "mismatch",
+                            "other_source": "Stooq", "other": c, "date": d, "diff_pct": round(diff, 2)}
+        if a.get("cg") and a["cg"] in cg_prices:
+            c = cg_prices[a["cg"]]["usd"]
+            y = hist["live"] or hist["closes"][-1]
+            diff = (y / c - 1) * 100
+            return {"status": "ok" if abs(diff) <= tol else "mismatch",
+                    "other_source": "CoinGecko", "other": c, "date": "live", "diff_pct": round(diff, 2)}
+    except Exception as e:
+        ERRORS.append("price check %s: %s" % (a["symbol"], e))
+    return {"status": "single source"}
+
+
+# ---------------------------------------------------------------- backtest
+def backtest(series, cfg):
+    """For each asset and every N days: compute the scores using ONLY data up to that day
+    (no look-ahead). A signal = dip >= flag and quality >= strong threshold. Then record
+    the forward return at 63/126/252 trading days (minus round-trip cost) and compare with
+    the average forward return of ALL sampled days for the same assets (buy-and-hold proxy).
+    Taxes are not modelled. Cause (market-wide vs specific) is not used here."""
+    th, bt = cfg["thresholds"], cfg["backtest"]
+    H, step, cool, cost = bt["horizons"], bt["check_every_days"], bt["cooldown_days"], bt["round_trip_cost_pct"]
+    sig = {h: [] for h in H}
+    base = {h: [] for h in H}
+    fell = []
+    count = 0
+    for closes, vols, cur, hv in series:
+        last_sig = -10 ** 9
+        for i in range(330, len(closes) - 1, step):
+            c = closes[: i + 1]
+            for h in H:
+                if i + h < len(closes):
+                    base[h].append((closes[i + h] / closes[i] - 1) * 100)
+            if i - last_sig < cool:
+                continue
+            d = dip_score(c)
+            if not d or d["score"] < th["dip_flag"]:
+                continue
+            q = quality_score(c, vols[: i + 1], cur, hv)
+            if q is None or q < th["strong_quality"]:
+                continue
+            last_sig = i
+            count += 1
+            for h in H:
+                if i + h < len(closes):
+                    sig[h].append((closes[i + h] / closes[i] - 1) * 100 - cost)
+            fwd = closes[i + 1: i + 64]
+            if fwd:
+                fell.append(min(fwd) < closes[i] * 0.9)
+    out = {"signals": count, "assumptions": "No look-ahead; cost %.1f%% round trip; taxes not modelled; "
+           "cause (market-wide vs specific) not used; survivorship bias (today's constituents only)." % cost,
+           "kept_falling_10pct_within_63d": round(100 * sum(fell) / len(fell), 1) if fell else None,
+           "horizons": {}}
+    for h in H:
+        s, b = sig[h], base[h]
+        out["horizons"][str(h)] = {
+            "n": len(s),
+            "signal_mean_pct": round(statistics.mean(s), 2) if s else None,
+            "signal_median_pct": round(statistics.median(s), 2) if s else None,
+            "signal_pct_negative": round(100 * sum(1 for x in s if x < 0) / len(s), 1) if s else None,
+            "all_days_mean_pct": round(statistics.mean(b), 2) if b else None}
+    return out
+
+
+# ---------------------------------------------------------------- main
+def main():
+    cfg = json.load(open(os.path.join(HERE, "config.json")))
+    th = cfg["thresholds"]
+    hist = {}
+    for a in cfg["assets"]:
+        try:
+            hist[a["symbol"]] = fetch_yahoo(a["symbol"])
+        except Exception as e:
+            ERRORS.append("%s: %s" % (a["symbol"], e))
+        time.sleep(0.4)
+
+    fx = hist.get("INR=X")
+    usdinr = fx["live"] or fx["closes"][-1] if fx else None
+    fx_date = fx["dates"][-1] if fx else None
+
+    navs = {}
+    isins = [a["isin"] for a in cfg["assets"] if a.get("isin")]
+    try:
+        navs = parse_amfi(http("https://www.amfiindia.com/spages/NAVAll.txt", timeout=60), isins)
+    except Exception as e:
+        ERRORS.append("AMFI: %s" % e)
+
+    cg_ids = [a["cg"] for a in cfg["assets"] if a.get("cg")]
+    cg_prices = {}
+    try:
+        cg_prices = fetch_coingecko(cg_ids)
+    except Exception as e:
+        ERRORS.append("CoinGecko: %s" % e)
+
+    stooq_cache = {}
+    ret30 = {}
+    for s, h in hist.items():
+        if len(h["closes"]) > 22:
+            ret30[s] = (h["closes"][-1] / h["closes"][-22] - 1) * 100
+
+    assets, series = [], []
+    for a in cfg["assets"]:
+        h = hist.get(a["symbol"])
+        if not h:
+            continue
+        has_vol = a["class"] not in ("Index", "Currency", "Commodity") and sum(h["vols"][-30:]) > 0
+        d = dip_score(h["closes"])
+        q = quality_score(h["closes"], h["vols"], h["currency"], has_vol)
+        if d is None or q is None:
+            ERRORS.append("%s: not enough history" % a["symbol"])
+            continue
+        series.append((h["closes"], h["vols"], h["currency"], has_vol))
+        flags = []
+        prem = None
+        if a.get("isin") and a["isin"] in navs:
+            n = navs[a["isin"]]
+            prem = round((h["closes"][-1] / n["nav"] - 1) * 100, 2)
+            if prem > th["etf_premium_max_pct"]:
+                q = max(0, q - 20)
+                flags.append("Trades %.1f%% above NAV (NAV date %s): overpriced vs holdings" % (prem, n["date"]))
+        last30 = h["closes"][-30:]
+        data_err = (a["class"] != "Crypto" and
+                    any(last30[i] / last30[i - 1] - 1 < -th["data_error_daily_drop_pct"] / 100
+                        for i in range(1, len(last30))))
+        pc = check_price(a, h, stooq_cache, cg_prices, th)
+        if pc["status"] == "mismatch":
+            data_err = True
+            flags.append("Price sources disagree by %.1f%%" % pc["diff_pct"])
+        if data_err and not flags:
+            flags.append("Single-day drop over %d%%: check for split or bad data" % th["data_error_daily_drop_pct"])
+        cause = classify_cause(a, ret30.get(a.get("bench")) if a.get("bench") else None, th)
+        v = verdict(d["score"], q, cause, data_err, th)
+        row = {"symbol": a["symbol"], "name": a["name"], "class": a["class"], "currency": h["currency"],
+               "price": round(h["closes"][-1], 4), "price_date": h["dates"][-1],
+               "ret7": d["ret7"], "ret30": d["ret30"], "ret90": d["ret90"], "dd52": d["dd52"],
+               "dip": d["score"], "quality": q, "cause": cause, "verdict": v,
+               "price_check": pc, "flags": flags, "nav_premium_pct": prem}
+        if h["currency"] == "USD" and usdinr and a["class"] not in ("Index", "Currency"):
+            row["price_inr"] = round(row["price"] * usdinr, 2)
+            row["fx_date"] = fx_date
+        if v in ("Strong candidate", "Watch", "Avoid / falling knife"):
+            row["research"] = research_view(row, v, cause)
+        assets.append(row)
+
+    bt = {}
+    try:
+        bt = backtest(series, cfg)
+    except Exception as e:
+        ERRORS.append("backtest: %s" % e)
+
+    out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "fx": {"usdinr": usdinr, "date": fx_date}, "thresholds": th, "assets": assets, "backtest": bt,
+           "errors": ERRORS,
+           "notes": ["Quality score is price-based in this version (no company fundamentals).",
+                     "Cause of each dip is not checked against news yet.",
+                     "Everything here means 'worth researching', not a buy or sell instruction."]}
+    os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
+    with open(os.path.join(HERE, "docs", "latest.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    print("assets:", len(assets), "errors:", len(ERRORS))
+    for e in ERRORS[:20]:
+        print(" -", e)
+
+
+if __name__ == "__main__":
+    main()

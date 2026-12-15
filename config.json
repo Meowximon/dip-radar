@@ -1,0 +1,887 @@
+{
+ "thresholds": {
+  "dip_flag": 50,
+  "strong_quality": 60,
+  "watch_quality": 45,
+  "market_wide_bench_30d": -5,
+  "price_mismatch_pct": 2.0,
+  "data_error_daily_drop_pct": 40,
+  "etf_premium_max_pct": 3.0
+ },
+ "backtest": {
+  "check_every_days": 5,
+  "cooldown_days": 21,
+  "round_trip_cost_pct": 0.2,
+  "horizons": [
+   63,
+   126,
+   252
+  ]
+ },
+ "assets": [
+  {
+   "symbol": "^NSEI",
+   "name": "Nifty 50",
+   "class": "Index"
+  },
+  {
+   "symbol": "^BSESN",
+   "name": "Sensex",
+   "class": "Index"
+  },
+  {
+   "symbol": "^GSPC",
+   "name": "S&P 500",
+   "class": "Index",
+   "stooq": "^spx"
+  },
+  {
+   "symbol": "^NDX",
+   "name": "Nasdaq 100",
+   "class": "Index",
+   "stooq": "^ndx"
+  },
+  {
+   "symbol": "^DJI",
+   "name": "Dow Jones",
+   "class": "Index",
+   "stooq": "^dji"
+  },
+  {
+   "symbol": "^FTSE",
+   "name": "FTSE 100",
+   "class": "Index",
+   "stooq": "^ukx"
+  },
+  {
+   "symbol": "^GDAXI",
+   "name": "DAX",
+   "class": "Index",
+   "stooq": "^dax"
+  },
+  {
+   "symbol": "^N225",
+   "name": "Nikkei 225",
+   "class": "Index",
+   "stooq": "^nkx"
+  },
+  {
+   "symbol": "^HSI",
+   "name": "Hang Seng",
+   "class": "Index",
+   "stooq": "^hsi"
+  },
+  {
+   "symbol": "000001.SS",
+   "name": "Shanghai Composite",
+   "class": "Index"
+  },
+  {
+   "symbol": "^STOXX50E",
+   "name": "Euro Stoxx 50",
+   "class": "Index"
+  },
+  {
+   "symbol": "MON100.NS",
+   "name": "Motilal Oswal Nasdaq 100 ETF",
+   "class": "ETF",
+   "isin": "INF247L01AP3"
+  },
+  {
+   "symbol": "MAHKTECH.NS",
+   "name": "Mirae Hang Seng TECH ETF",
+   "class": "ETF",
+   "isin": "INF769K01HS7"
+  },
+  {
+   "symbol": "HNGSNGBEES.NS",
+   "name": "Nippon Hang Seng BeES",
+   "class": "ETF",
+   "isin": "INF204KB19I1"
+  },
+  {
+   "symbol": "NIFTYBEES.NS",
+   "name": "Nippon Nifty BeES",
+   "class": "ETF"
+  },
+  {
+   "symbol": "GOLDBEES.NS",
+   "name": "Nippon Gold BeES",
+   "class": "ETF"
+  },
+  {
+   "symbol": "SPY",
+   "name": "SPDR S&P 500 ETF",
+   "class": "ETF",
+   "stooq": "spy.us"
+  },
+  {
+   "symbol": "QQQ",
+   "name": "Invesco QQQ",
+   "class": "ETF",
+   "stooq": "qqq.us"
+  },
+  {
+   "symbol": "EEM",
+   "name": "iShares Emerging Markets",
+   "class": "ETF",
+   "stooq": "eem.us"
+  },
+  {
+   "symbol": "VGK",
+   "name": "Vanguard Europe",
+   "class": "ETF",
+   "stooq": "vgk.us"
+  },
+  {
+   "symbol": "RELIANCE.NS",
+   "name": "RELIANCE",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TCS.NS",
+   "name": "TCS",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HDFCBANK.NS",
+   "name": "HDFCBANK",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "INFY.NS",
+   "name": "INFY",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ICICIBANK.NS",
+   "name": "ICICIBANK",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HINDUNILVR.NS",
+   "name": "HINDUNILVR",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ITC.NS",
+   "name": "ITC",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SBIN.NS",
+   "name": "SBIN",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BHARTIARTL.NS",
+   "name": "BHARTIARTL",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KOTAKBANK.NS",
+   "name": "KOTAKBANK",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LT.NS",
+   "name": "LT",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AXISBANK.NS",
+   "name": "AXISBANK",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BAJFINANCE.NS",
+   "name": "BAJFINANCE",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ASIANPAINT.NS",
+   "name": "ASIANPAINT",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MARUTI.NS",
+   "name": "MARUTI",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SUNPHARMA.NS",
+   "name": "SUNPHARMA",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TITAN.NS",
+   "name": "TITAN",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ULTRACEMCO.NS",
+   "name": "ULTRACEMCO",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NESTLEIND.NS",
+   "name": "NESTLEIND",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "WIPRO.NS",
+   "name": "WIPRO",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HCLTECH.NS",
+   "name": "HCLTECH",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ONGC.NS",
+   "name": "ONGC",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NTPC.NS",
+   "name": "NTPC",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "POWERGRID.NS",
+   "name": "POWERGRID",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TATASTEEL.NS",
+   "name": "TATASTEEL",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "M&M.NS",
+   "name": "M&M",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ADANIENT.NS",
+   "name": "ADANIENT",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ADANIPORTS.NS",
+   "name": "ADANIPORTS",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JSWSTEEL.NS",
+   "name": "JSWSTEEL",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "COALINDIA.NS",
+   "name": "COALINDIA",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BAJAJFINSV.NS",
+   "name": "BAJAJFINSV",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TECHM.NS",
+   "name": "TECHM",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "INDUSINDBK.NS",
+   "name": "INDUSINDBK",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HINDALCO.NS",
+   "name": "HINDALCO",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DRREDDY.NS",
+   "name": "DRREDDY",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CIPLA.NS",
+   "name": "CIPLA",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "EICHERMOT.NS",
+   "name": "EICHERMOT",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GRASIM.NS",
+   "name": "GRASIM",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BPCL.NS",
+   "name": "BPCL",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BRITANNIA.NS",
+   "name": "BRITANNIA",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DIVISLAB.NS",
+   "name": "DIVISLAB",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "APOLLOHOSP.NS",
+   "name": "APOLLOHOSP",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HEROMOTOCO.NS",
+   "name": "HEROMOTOCO",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TATACONSUM.NS",
+   "name": "TATACONSUM",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SBILIFE.NS",
+   "name": "SBILIFE",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HDFCLIFE.NS",
+   "name": "HDFCLIFE",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BAJAJ-AUTO.NS",
+   "name": "BAJAJ-AUTO",
+   "class": "Stock (India)",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "AAPL",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "aapl.us"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "MSFT",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "msft.us"
+  },
+  {
+   "symbol": "NVDA",
+   "name": "NVDA",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "nvda.us"
+  },
+  {
+   "symbol": "AMZN",
+   "name": "AMZN",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "amzn.us"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "GOOGL",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "googl.us"
+  },
+  {
+   "symbol": "META",
+   "name": "META",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "meta.us"
+  },
+  {
+   "symbol": "TSLA",
+   "name": "TSLA",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "tsla.us"
+  },
+  {
+   "symbol": "BRK-B",
+   "name": "BRK-B",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "brk-b.us"
+  },
+  {
+   "symbol": "AVGO",
+   "name": "AVGO",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "avgo.us"
+  },
+  {
+   "symbol": "LLY",
+   "name": "LLY",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "lly.us"
+  },
+  {
+   "symbol": "JPM",
+   "name": "JPM",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "jpm.us"
+  },
+  {
+   "symbol": "V",
+   "name": "V",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "v.us"
+  },
+  {
+   "symbol": "UNH",
+   "name": "UNH",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "unh.us"
+  },
+  {
+   "symbol": "XOM",
+   "name": "XOM",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "xom.us"
+  },
+  {
+   "symbol": "MA",
+   "name": "MA",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "ma.us"
+  },
+  {
+   "symbol": "COST",
+   "name": "COST",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "cost.us"
+  },
+  {
+   "symbol": "HD",
+   "name": "HD",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "hd.us"
+  },
+  {
+   "symbol": "PG",
+   "name": "PG",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "pg.us"
+  },
+  {
+   "symbol": "JNJ",
+   "name": "JNJ",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "jnj.us"
+  },
+  {
+   "symbol": "NFLX",
+   "name": "NFLX",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "nflx.us"
+  },
+  {
+   "symbol": "ORCL",
+   "name": "ORCL",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "orcl.us"
+  },
+  {
+   "symbol": "BAC",
+   "name": "BAC",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "bac.us"
+  },
+  {
+   "symbol": "ABBV",
+   "name": "ABBV",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "abbv.us"
+  },
+  {
+   "symbol": "CRM",
+   "name": "CRM",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "crm.us"
+  },
+  {
+   "symbol": "AMD",
+   "name": "AMD",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "amd.us"
+  },
+  {
+   "symbol": "KO",
+   "name": "KO",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "ko.us"
+  },
+  {
+   "symbol": "WMT",
+   "name": "WMT",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "wmt.us"
+  },
+  {
+   "symbol": "CVX",
+   "name": "CVX",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "cvx.us"
+  },
+  {
+   "symbol": "MRK",
+   "name": "MRK",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "mrk.us"
+  },
+  {
+   "symbol": "PEP",
+   "name": "PEP",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "pep.us"
+  },
+  {
+   "symbol": "TMO",
+   "name": "TMO",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "tmo.us"
+  },
+  {
+   "symbol": "ADBE",
+   "name": "ADBE",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "adbe.us"
+  },
+  {
+   "symbol": "CSCO",
+   "name": "CSCO",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "csco.us"
+  },
+  {
+   "symbol": "ACN",
+   "name": "ACN",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "acn.us"
+  },
+  {
+   "symbol": "MCD",
+   "name": "MCD",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "mcd.us"
+  },
+  {
+   "symbol": "LIN",
+   "name": "LIN",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "lin.us"
+  },
+  {
+   "symbol": "ABT",
+   "name": "ABT",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "abt.us"
+  },
+  {
+   "symbol": "DIS",
+   "name": "DIS",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "dis.us"
+  },
+  {
+   "symbol": "QCOM",
+   "name": "QCOM",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "qcom.us"
+  },
+  {
+   "symbol": "TXN",
+   "name": "TXN",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "txn.us"
+  },
+  {
+   "symbol": "INTC",
+   "name": "INTC",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "intc.us"
+  },
+  {
+   "symbol": "CAT",
+   "name": "CAT",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "cat.us"
+  },
+  {
+   "symbol": "IBM",
+   "name": "IBM",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "ibm.us"
+  },
+  {
+   "symbol": "GE",
+   "name": "GE",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "ge.us"
+  },
+  {
+   "symbol": "PFE",
+   "name": "PFE",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "pfe.us"
+  },
+  {
+   "symbol": "NKE",
+   "name": "NKE",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "nke.us"
+  },
+  {
+   "symbol": "UBER",
+   "name": "UBER",
+   "class": "Stock (US)",
+   "bench": "^GSPC",
+   "stooq": "uber.us"
+  },
+  {
+   "symbol": "BTC-USD",
+   "name": "Bitcoin",
+   "class": "Crypto",
+   "cg": "bitcoin"
+  },
+  {
+   "symbol": "ETH-USD",
+   "name": "Ethereum",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "ethereum"
+  },
+  {
+   "symbol": "BNB-USD",
+   "name": "BNB",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "binancecoin"
+  },
+  {
+   "symbol": "XRP-USD",
+   "name": "XRP",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "ripple"
+  },
+  {
+   "symbol": "SOL-USD",
+   "name": "Solana",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "solana"
+  },
+  {
+   "symbol": "ADA-USD",
+   "name": "Cardano",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "cardano"
+  },
+  {
+   "symbol": "DOGE-USD",
+   "name": "Dogecoin",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "dogecoin"
+  },
+  {
+   "symbol": "TRX-USD",
+   "name": "TRON",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "tron"
+  },
+  {
+   "symbol": "AVAX-USD",
+   "name": "Avalanche",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "avalanche-2"
+  },
+  {
+   "symbol": "LINK-USD",
+   "name": "Chainlink",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "chainlink"
+  },
+  {
+   "symbol": "DOT-USD",
+   "name": "Polkadot",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "polkadot"
+  },
+  {
+   "symbol": "LTC-USD",
+   "name": "Litecoin",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "litecoin"
+  },
+  {
+   "symbol": "BCH-USD",
+   "name": "Bitcoin Cash",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "bitcoin-cash"
+  },
+  {
+   "symbol": "XLM-USD",
+   "name": "Stellar",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "stellar"
+  },
+  {
+   "symbol": "ATOM-USD",
+   "name": "Cosmos",
+   "class": "Crypto",
+   "bench": "BTC-USD",
+   "cg": "cosmos"
+  },
+  {
+   "symbol": "GC=F",
+   "name": "Gold",
+   "class": "Commodity"
+  },
+  {
+   "symbol": "SI=F",
+   "name": "Silver",
+   "class": "Commodity"
+  },
+  {
+   "symbol": "CL=F",
+   "name": "Crude oil",
+   "class": "Commodity"
+  },
+  {
+   "symbol": "NG=F",
+   "name": "Natural gas",
+   "class": "Commodity"
+  },
+  {
+   "symbol": "HG=F",
+   "name": "Copper",
+   "class": "Commodity"
+  },
+  {
+   "symbol": "INR=X",
+   "name": "USD/INR",
+   "class": "Currency"
+  },
+  {
+   "symbol": "DX-Y.NYB",
+   "name": "US Dollar Index",
+   "class": "Currency"
+  }
+ ]
+}
