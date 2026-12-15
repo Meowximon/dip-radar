@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dip Radar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#1b2430;--dim:#5d6b7a;--line:#d5dce3;--accent:#2f5d8a;
+--strong:#1f7a4d;--watch:#a86400;--avoid:#b3261e;--err:#6b4fa3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e6ecf2;--dim:#93a1b0;--line:#2a3542;
+--accent:#7fb0e0;--strong:#5ac08a;--watch:#e0a040;--avoid:#f0857d;--err:#b9a2ee;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;
+padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header{padding:14px 16px 6px}
+h1{font-size:20px;margin:0}
+#meta{color:var(--dim);font-size:12px;margin-top:2px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{border:0;background:none;color:var(--dim);font:inherit;padding:8px 12px;border-radius:8px;white-space:nowrap;cursor:pointer}
+nav button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+nav button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:12px;max-width:900px;margin:auto}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--dim)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-weight:600}.sub{color:var(--dim);font-size:12px}
+.drop{color:var(--avoid);font-weight:600;font-variant-numeric:tabular-nums}
+.sc{display:flex;gap:14px;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.v{font-weight:600}.Strong{color:var(--strong)}.Watch{color:var(--watch)}.Avoid{color:var(--avoid)}.Err{color:var(--err)}.No{color:var(--dim)}
+.flag{font-size:12px;color:var(--watch);margin-top:4px}
+details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--accent)}
+details p{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.note{color:var(--dim);font-size:13px;margin:8px 0}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header><h1>Dip Radar</h1><div id="meta">Loading…</div></header>
+<nav role="tablist" id="tabs"></nav>
+<main id="view"></main>
+<script>
+const TABS=["All assets","Dumps","Research","Social","Backtest","Settings"];
+let D=null,tab=0,cls="All";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vc=v=>v.startsWith("Strong")?"Strong":v==="Watch"?"Watch":v.startsWith("Avoid")?"Avoid":v.startsWith("Possible")?"Err":"No";
+const fmt=(x,d=2)=>x==null?"–":Number(x).toLocaleString(undefined,{maximumFractionDigits:d});
+
+function row(a,withResearch){
+  const pc=a.price_check||{};
+  const chk=pc.status==="ok"?`checked vs ${pc.other_source} (${pc.diff_pct}%)`:pc.status==="mismatch"
+    ?`<b>sources disagree</b>: ${fmt(a.price,2)} vs ${fmt(pc.other,2)} (${esc(pc.other_source)})`:"single source";
+  const inr=a.price_inr?` · ≈ ₹${fmt(a.price_inr)} (USD/INR as of ${esc(a.fx_date)})`:"";
+  let h=`<div class="row"><div class="top"><div><span class="nm">${esc(a.name)}</span>
+  <div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div></div><div class="drop">${a.ret30>0?"+":""}${a.ret30}% 30d</div></div>
+  <div class="sc"><span>Dip <b>${Math.round(a.dip)}</b></span><span>Quality <b>${Math.round(a.quality)}</b></span>
+  <span class="v ${vc(a.verdict)}">${esc(a.verdict)}</span></div>
+  <div class="sub">7d ${a.ret7}% · 90d ${a.ret90}% · ${a.dd52}% from 52-week high · ${esc(a.cause)}</div>
+  <div class="sub">${fmt(a.price,4)} ${esc(a.currency)} on ${esc(a.price_date)}${inr} · ${chk}</div>`;
+  (a.flags||[]).forEach(f=>h+=`<div class="flag">${esc(f)}</div>`);
+  if(withResearch&&a.research){const r=a.research;
+    h+=`<details><summary>Research view</summary><p><b>Why it fell.</b> ${esc(r.why_fell)}</p>
+    <p><b>Looks better if.</b> ${esc(r.good_if)}</p><p><b>Risks.</b> ${esc(r.risks)}</p>
+    <p><b>Check next.</b> ${esc(r.check_next)}</p><p><b>Approach.</b> ${esc(r.approach)}</p></details>`;}
+  return h+"</div>";
+}
+function render(){
+  document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-selected",i===tab));
+  const v=document.getElementById("view");
+  if(!D){v.innerHTML='<div class="soon">No data yet. Run the “Dip Radar scan” workflow once in GitHub Actions.</div>';return}
+  const classes=["All",...new Set(D.assets.map(a=>a.class))];
+  if(tab===0||tab===1){
+    let list=D.assets.slice();
+    if(tab===1)list=list.filter(a=>a.verdict!=="No dip");
+    if(cls!=="All")list=list.filter(a=>a.class===cls);
+    list.sort((a,b)=>b.dip*b.quality-a.dip*a.quality);
+    if(tab===0)list.sort((a,b)=>b.dip-a.dip);
+    v.innerHTML=`<div class="tools"><label for="cls">Class</label><select id="cls">${classes.map(c=>`<option ${c===cls?"selected":""}>${esc(c)}</option>`).join("")}</select>
+    <span>${list.length} assets</span></div>`+(list.map(a=>row(a,tab===1)).join("")||'<div class="soon">Nothing has dumped enough to flag right now.</div>');
+    document.getElementById("cls").onchange=e=>{cls=e.target.value;render()};
+  }else if(tab===2){
+    v.innerHTML='<div class="soon"><b>Research tab: next phase.</b><br>It will pull filings, factsheets, regulator and news sources for each flagged asset, with source, date and link. Until then, the “Research view” under each item on the Dumps tab is a template built from the numbers and does not know why the price fell.</div>';
+  }else if(tab===3){
+    v.innerHTML='<div class="soon"><b>Social / X tab: next phase.</b><br>X’s data access is paid, so it will sit behind a switch, with Reddit and others as free options. Social data is noisy and easy to manipulate and will never raise a quality score.</div>';
+  }else if(tab===4){
+    const b=D.backtest||{};
+    if(!b.horizons){v.innerHTML='<div class="soon">Backtest not available in this run.</div>';return}
+    v.innerHTML=`<p class="note">How past “Strong candidate”-style signals (dip ≥ ${D.thresholds.dip_flag}, quality ≥ ${D.thresholds.strong_quality}) did, versus the average of all sampled days. ${b.signals} signals in total.</p>
+    <table><tr><th>After</th><th>Signals</th><th>Average</th><th>Median</th><th>Lost money</th><th>All days avg</th></tr>`+
+    Object.entries(b.horizons).map(([h,x])=>`<tr><td>${h} trading days</td><td>${x.n}</td><td>${fmt(x.signal_mean_pct)}%</td><td>${fmt(x.signal_median_pct)}%</td><td>${fmt(x.signal_pct_negative,1)}%</td><td>${fmt(x.all_days_mean_pct)}%</td></tr>`).join("")+
+    `</table><p class="note">${fmt(b.kept_falling_10pct_within_63d,1)}% of signals fell another 10% or more within 63 trading days.</p><p class="note">${esc(b.assumptions)}</p>`;
+  }else{
+    v.innerHTML=`<p class="note">Settings live in <code>config.json</code> in your GitHub repo. Edit it there to change the watchlist or thresholds; the next scan applies them.</p>
+    <table>${Object.entries(D.thresholds).map(([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x)}</td></tr>`).join("")}</table>
+    <p class="note">Last scan problems (${D.errors.length}):</p>${D.errors.slice(0,30).map(e=>`<div class="sub">${esc(e)}</div>`).join("")||'<div class="sub">None</div>'}
+    <p class="note">${D.notes.map(esc).join("<br>")}</p>`;
+  }
+}
+document.getElementById("tabs").innerHTML=TABS.map((t,i)=>`<button role="tab" onclick="tab=${i};render()">${t}</button>`).join("");
+fetch("latest.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;
+  const hrs=(Date.now()-new Date(j.generated_at))/36e5;
+  document.getElementById("meta").textContent=`${j.assets.length} assets · updated ${j.generated_at.replace("T"," ").slice(0,16)} UTC`+(hrs>12?" · data may be stale":"");
+  render()}).catch(()=>{document.getElementById("meta").textContent="Could not load data";render()});
+</script>
+</body>
+</html>
