@@ -62,10 +62,18 @@ function row(a,withResearch){
   <div class="sub">${fmt(a.price,4)} ${esc(a.currency)} on ${esc(a.price_date)}${inr} · ${chk}</div>`;
   (a.flags||[]).forEach(f=>h+=`<div class="flag">${esc(f)}</div>`);
   if(a.why)h+=`<div class="sub"><b>Why:</b> ${esc(a.why)}</div>`;
-  if(withResearch&&a.research){const r=a.research;
-    h+=`<details><summary>Research view</summary><p><b>Why it fell.</b> ${esc(r.why_fell)}</p>
-    <p><b>Looks better if.</b> ${esc(r.good_if)}</p><p><b>Risks.</b> ${esc(r.risks)}</p>
-    <p><b>Check next.</b> ${esc(r.check_next)}</p><p><b>Approach.</b> ${esc(r.approach)}</p></details>`;}
+  if(withResearch&&a.detail){const r=a.detail,x=RS[a.symbol];
+    h+=`<details><summary>Detail for ${esc(a.name)}</summary><p><b>Facts from its own prices</b></p>${r.facts.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
+    <p><b>What would make it look good</b></p>${r.good_if.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
+    <p><b>Risks</b></p>${r.risks.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
+    <p><b>Check next.</b> ${esc(r.check_next)}</p>`;
+    if(x){h+=`<p><b>From the news and social research</b></p><p class="sub">${esc(x.why.headline)}</p>`;
+      (x.why.drivers||[]).forEach(d=>{h+=`<p class="sub"><b>${esc(d.theme)}</b> (${esc(d.evidence)} evidence, ${d.n_sources} source${d.n_sources===1?"":"s"})</p>`+d.examples.map(lnk).join("")});
+      if(x.pros.length)h+=`<p class="sub"><b>Pros</b></p>`+x.pros.slice(0,3).map(lnk).join("");
+      if(x.cons.length)h+=`<p class="sub"><b>Cons</b></p>`+x.cons.slice(0,3).map(lnk).join("");
+      if(!x.items.length)h+=`<p class="sub">No headlines were found. Open the Research tab and check channel status.</p>`;}
+    else h+=`<p class="sub">No news or social research was collected for this asset in the last scan.</p>`;
+    h+=`<p class="sub">${esc(r.approach)}</p></details>`;}
   return h+"</div>";
 }
 function render(){
