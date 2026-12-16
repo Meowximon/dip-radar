@@ -1,0 +1,31 @@
+name: Manage signal
+on:
+  workflow_dispatch:
+    inputs:
+      signal_id: { description: "Signal ID (from the Track Record tab)", required: true }
+      action: { description: "close / stop / t1 / t2", required: true, default: "close" }
+      value: { description: "Exit price (close) or new level (stop, t1, t2)", required: true }
+      reason: { description: "Why", required: true, default: "manual" }
+permissions:
+  contents: write
+concurrency:
+  group: dip-radar-data
+  cancel-in-progress: false
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python manage.py "$SID" "$ACT" "$VAL" "$WHY"
+        env:
+          SID: ${{ inputs.signal_id }}
+          ACT: ${{ inputs.action }}
+          VAL: ${{ inputs.value }}
+          WHY: ${{ inputs.reason }}
+      - run: |
+          git config user.name "dip-radar"
+          git config user.email "dip-radar@users.noreply.github.com"
+          git add docs/ledger.jsonl
+          git diff --cached --quiet || (git commit -m "Manual signal action" && git push)
