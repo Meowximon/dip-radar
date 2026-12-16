@@ -34,6 +34,7 @@ details p{margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
 .note{color:var(--dim);font-size:13px;margin:8px 0}
+h3{font-size:15px;margin:18px 0 8px}a{color:var(--accent)}
 .soon{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--dim)}
 </style>
 </head>
@@ -42,8 +43,8 @@ td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
 <nav role="tablist" id="tabs"></nav>
 <main id="view"></main>
 <script>
-const TABS=["All assets","Dumps","Research","Social","Backtest","Settings"];
-let D=null,tab=0,cls="All";
+const TABS=["All assets","Dumps","Research","Social","AI Signals","Track Record","Backtest","Settings"];
+let D=null,RS={},SG=null,tab=0,cls="All",grp="by_class";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vc=v=>v.startsWith("Strong")?"Strong":v==="Watch"?"Watch":v.startsWith("Avoid")?"Avoid":v.startsWith("Possible")?"Err":"No";
 const fmt=(x,d=2)=>x==null?"–":Number(x).toLocaleString(undefined,{maximumFractionDigits:d});
@@ -60,6 +61,7 @@ function row(a,withResearch){
   <div class="sub">7d ${a.ret7}% · 90d ${a.ret90}% · ${a.dd52}% from 52-week high · ${esc(a.cause)}</div>
   <div class="sub">${fmt(a.price,4)} ${esc(a.currency)} on ${esc(a.price_date)}${inr} · ${chk}</div>`;
   (a.flags||[]).forEach(f=>h+=`<div class="flag">${esc(f)}</div>`);
+  if(a.why)h+=`<div class="sub"><b>Why:</b> ${esc(a.why)}</div>`;
   if(withResearch&&a.research){const r=a.research;
     h+=`<details><summary>Research view</summary><p><b>Why it fell.</b> ${esc(r.why_fell)}</p>
     <p><b>Looks better if.</b> ${esc(r.good_if)}</p><p><b>Risks.</b> ${esc(r.risks)}</p>
@@ -80,25 +82,107 @@ function render(){
     v.innerHTML=`<div class="tools"><label for="cls">Class</label><select id="cls">${classes.map(c=>`<option ${c===cls?"selected":""}>${esc(c)}</option>`).join("")}</select>
     <span>${list.length} assets</span></div>`+(list.map(a=>row(a,tab===1)).join("")||'<div class="soon">Nothing has dumped enough to flag right now.</div>');
     document.getElementById("cls").onchange=e=>{cls=e.target.value;render()};
-  }else if(tab===2){
-    v.innerHTML='<div class="soon"><b>Research tab: next phase.</b><br>It will pull filings, factsheets, regulator and news sources for each flagged asset, with source, date and link. Until then, the “Research view” under each item on the Dumps tab is a template built from the numbers and does not know why the price fell.</div>';
-  }else if(tab===3){
-    v.innerHTML='<div class="soon"><b>Social / X tab: next phase.</b><br>X’s data access is paid, so it will sit behind a switch, with Reddit and others as free options. Social data is noisy and easy to manipulate and will never raise a quality score.</div>';
-  }else if(tab===4){
+  }else if(tab===2){v.innerHTML=researchView()}
+  else if(tab===3){v.innerHTML=socialView()}
+  else if(tab===4){v.innerHTML=signalsView()}
+  else if(tab===5){v.innerHTML=trackView();const g=document.getElementById("grp");if(g)g.onchange=e=>{grp=e.target.value;render()}}
+  else if(tab===6){
     const b=D.backtest||{};
     if(!b.horizons){v.innerHTML='<div class="soon">Backtest not available in this run.</div>';return}
-    v.innerHTML=`<p class="note">How past “Strong candidate”-style signals (dip ≥ ${D.thresholds.dip_flag}, quality ≥ ${D.thresholds.strong_quality}) did, versus the average of all sampled days. ${b.signals} signals in total.</p>
+    v.innerHTML=`<p class="note">This is a historical SIMULATION, not live results. Signals: dip ≥ ${D.thresholds.dip_flag}, quality ≥ ${D.thresholds.strong_quality}. ${b.signals} signals in total.</p>
     <table><tr><th>After</th><th>Signals</th><th>Average</th><th>Median</th><th>Lost money</th><th>All days avg</th></tr>`+
     Object.entries(b.horizons).map(([h,x])=>`<tr><td>${h} trading days</td><td>${x.n}</td><td>${fmt(x.signal_mean_pct)}%</td><td>${fmt(x.signal_median_pct)}%</td><td>${fmt(x.signal_pct_negative,1)}%</td><td>${fmt(x.all_days_mean_pct)}%</td></tr>`).join("")+
     `</table><p class="note">${fmt(b.kept_falling_10pct_within_63d,1)}% of signals fell another 10% or more within 63 trading days.</p><p class="note">${esc(b.assumptions)}</p>`;
   }else{
-    v.innerHTML=`<p class="note">Settings live in <code>config.json</code> in your GitHub repo. Edit it there to change the watchlist or thresholds; the next scan applies them.</p>
+    v.innerHTML=`<p class="note">Settings live in <code>config.json</code> in your GitHub repo (thresholds, watchlist, research channels, signal rules). Changes apply at the next scan.</p>
     <table>${Object.entries(D.thresholds).map(([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x)}</td></tr>`).join("")}</table>
     <p class="note">Last scan problems (${D.errors.length}):</p>${D.errors.slice(0,30).map(e=>`<div class="sub">${esc(e)}</div>`).join("")||'<div class="sub">None</div>'}
     <p class="note">${D.notes.map(esc).join("<br>")}</p>`;
   }
 }
+const lnk=i=>`<div class="sub"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a> · ${esc(i.source)} · <b>${esc(i.tier)}</b> · ${esc((i.date||"").slice(0,10))}</div>`;
+function researchView(){
+  const ks=Object.keys(RS);
+  if(!ks.length)return '<div class="soon">No research yet. It appears after a scan finds a dumped asset, or channels may be blocked (see Settings).</div>';
+  const rows=D.assets.filter(a=>RS[a.symbol]).sort((a,b)=>b.dip-a.dip);
+  return '<p class="note">Reasons come from keyword reading of headlines and posts. They are evidence to check, not proof. Open each link.</p>'+rows.map(a=>{
+    const r=RS[a.symbol],w=r.why;
+    let h=`<div class="row"><div class="top"><div><span class="nm">${esc(a.name)}</span><div class="sub">${esc(a.class)} · dip ${Math.round(a.dip)} · ${esc(a.verdict)}</div></div><div class="drop">${a.ret30}% 30d</div></div>
+    <p><b>Why it is dumping.</b> ${esc(w.headline)}</p>`;
+    (w.drivers||[]).forEach(d=>{h+=`<div class="sub"><b>${esc(d.theme)}</b> · ${d.n_sources} source(s) · ${esc(d.evidence)} evidence</div>`+d.examples.map(lnk).join("")});
+    if(w.red_flags.length)h+=`<div class="flag">Red-flag words in headlines: ${esc(w.red_flags.join(", "))}</div>`;
+    if(w.disagreement)h+=`<div class="sub">${esc(w.disagreement)}</div>`;
+    h+=`<details><summary>Pros (${r.pros.length})</summary>${r.pros.map(lnk).join("")||'<p class="sub">None found.</p>'}</details>
+    <details><summary>Cons (${r.cons.length})</summary>${r.cons.map(lnk).join("")||'<p class="sub">None found.</p>'}</details>
+    <details><summary>All sources (${r.items.length}) and channel status</summary>${r.items.map(lnk).join("")}
+    <p class="sub">${Object.entries(r.channel_status).map(([k,x])=>esc(k)+": "+esc(x)).join(" · ")}</p></details>`;
+    if(r.ai_summary)h+=`<details><summary>AI summary (unverified)</summary><p class="sub">${esc(r.ai_summary.label||"")}</p><p>${esc(r.ai_summary.why||"")}</p>
+      <p><b>Pros:</b> ${esc((r.ai_summary.pros||[]).join(" | "))}</p><p><b>Cons:</b> ${esc((r.ai_summary.cons||[]).join(" | "))}</p><p><b>Open questions:</b> ${esc((r.ai_summary.open_questions||[]).join(" | "))}</p></details>`;
+    return h+`<div class="sub">${esc(w.caveat)}</div></div>`}).join("");
+}
+function socialView(){
+  const rows=D.assets.filter(a=>RS[a.symbol]).sort((a,b)=>b.dip-a.dip);
+  if(!rows.length)return '<div class="soon">No social data yet.</div>';
+  return '<p class="note">Social data is noisy and easy to manipulate (bots, pump-and-dump). It never raises a quality score. X needs a paid token; Reddit and StockTwits may block cloud servers.</p>'+rows.map(a=>{
+    const r=RS[a.symbol],s=r.social,soc=r.items.filter(i=>["stocktwits","reddit","x","hackernews"].includes(i.channel));
+    const st=Object.entries(r.channel_status).filter(([k])=>["stocktwits","reddit","x","hackernews"].includes(k)).map(([k,x])=>esc(k)+": "+esc(x)).join(" · ");
+    return `<div class="row"><div class="top"><span class="nm">${esc(a.name)}</span><span class="sub">${esc(a.verdict)}</span></div>
+    <div class="sc"><span>Posts <b>${s.n}</b></span><span>Bullish <b>${s.bullish_pct==null?"–":s.bullish_pct+"%"}</b></span><span>Bearish <b>${s.bearish??"–"}</b></span></div>
+    <div class="sub">${esc(s.note||"")}</div>`+(s.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join("")+
+    `<details><summary>Posts (${soc.length})</summary>${soc.map(lnk).join("")||'<p class="sub">No posts retrieved.</p>'}</details><div class="sub">${st}</div></div>`}).join("");
+}
+const lv=(l)=>l?`entry ≤ ${fmt(l.entry_limit,4)} · stop ${fmt(l.stop,4)} (−${l.risk_pct}%) · T1 ${fmt(l.t1,4)} (+${l.pot_t1_pct}%) · T2 ${fmt(l.t2,4)} (+${l.pot_t2_pct}%) · R/R ${l.rr_t1} / ${l.rr_t2} · size ≈ ${l.position_pct}% of capital`:"";
+function signalsView(){
+  if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No signal data yet. Run the scan.")}</div>`;
+  const cls={BUY:"Strong","WATCH":"Watch","NO TRADE":"Avoid"};
+  let h=`<p class="note">Paper trading only. Rule engine ${esc(SG.engine)} · strategy ${esc(SG.strategy_version)}. Confidence is not a probability of profit. Stops are not guaranteed to fill at their price. Not advice.</p>`;
+  const act=SG.signals.filter(s=>s.status!=="CLOSED");
+  h+=`<h3>Live signals (${act.length})</h3>`+(act.map(sigRow).join("")||'<div class="soon">No active BUY signals. Not forcing one is by design.</div>');
+  h+=`<h3>Current assessments (${SG.assessments.length})</h3>`+SG.assessments.map(a=>`<div class="row"><div class="top"><div><span class="nm">${esc(a.name)}</span><div class="sub">${esc(a.class)}</div></div>
+    <span class="v ${cls[a.action]}">${esc(a.action)}</span></div><div class="sc"><span>Confidence <b>${a.confidence}</b></span><span>Dip <b>${Math.round(a.dip)}</b></span><span>Quality <b>${Math.round(a.quality)}</b></span>
+    <span>Past setups +ve <b>${a.hist_entry.score}%</b> (n=${a.hist_entry.n})</span></div>
+    <div class="sub">${esc(a.regime)}</div>`+(a.levels?`<div class="sub">${lv(a.levels)}</div>`:"")+
+    (a.blockers.length?`<div class="flag">Blocked: ${esc(a.blockers.join("; "))}</div>`:"")+(a.missing.length?`<div class="sub">Missing: ${esc(a.missing.join("; "))}</div>`:"")+`</div>`).join("");
+  return h;
+}
+function sigRow(s){
+  const o=s.original,cl=s.status==="CLOSED";
+  let h=`<div class="row"><div class="top"><div><span class="nm">${esc(o.name)}</span><div class="sub">${esc(s.id)} · ${esc(o.class)} · created ${esc(s.created_ts.slice(0,16).replace("T"," "))} UTC</div></div>
+  <span class="v ${cl?(s.net_return>0?"Strong":"Avoid"):"Watch"}">${cl?esc(s.close_reason)+(s.net_return!=null?" "+(s.net_return>0?"+":"")+s.net_return+"%":""):esc(s.live_status||s.status)}</span></div>
+  <div class="sub">${lv(o)}</div><div class="sub">Current stop ${fmt(s.stop,4)}${s.stop!==o.stop?` (original ${fmt(o.stop,4)})`:""} · confidence ${o.confidence} · ${esc(o.expected_hold_days)} · price sources: ${esc((o.price_check||{}).status)}</div>`;
+  if(!cl&&s.last_price)h+=`<div class="sub">Last ${fmt(s.last_price,4)} on ${esc(s.last_price_date)}${s.unrealised_pct!=null?` · open P/L ${s.unrealised_pct}%`:""}</div>`;
+  if(s.data_gap)h+=`<div class="flag">Missing data: ${esc(s.data_gap)}</div>`;
+  if(s.ambiguous)h+=`<div class="flag">Ambiguous outcome (daily data could not show the order of events); counted at the worst case.</div>`;
+  h+=`<details><summary>Thesis, cases, risks</summary><p>${esc(o.thesis)}</p><p><b>Bull:</b> ${esc(o.bull_case.join(" | "))}</p><p><b>Bear:</b> ${esc(o.bear_case.join(" | "))}</p>
+  <p><b>Risks:</b> ${esc(o.risks.join(" | "))}</p><p><b>Invalidation:</b> ${esc(o.invalidation.join(" | "))}</p>
+  <p class="sub">Confidence parts: ${esc(JSON.stringify(o.confidence_components))} · ${esc(o.confidence_note)} · strategy ${esc(o.strategy)} ${esc(o.strategy_version)} · ${esc(o.engine)}${o.llm_model?" + "+esc(o.llm_model):""} · config ${esc(o.config_hash)}</p>
+  ${(o.research_links||[]).map(lnk).join("")}</details>`;
+  if(s.exits.length)h+=`<details><summary>Fills and exits</summary>${s.fill?`<p class="sub">Entered ${fmt(s.fill,4)} on ${esc(s.fill_date)}</p>`:""}${s.exits.map(x=>`<p class="sub">${esc(x.date)} · ${esc(x.reason)} · ${fmt(x.price,4)} · ${Math.round(x.fraction*100)}%</p>`).join("")}
+    ${s.net_return_inr!=null?`<p class="sub">Net return in INR terms (with USD/INR): ${s.net_return_inr}%</p>`:""}${s.bh_return!=null?`<p class="sub">Same window: asset buy-and-hold ${fmt(s.bh_return)}% · ${esc(s.bench)} ${fmt(s.bench_return)}%</p>`:""}</details>`;
+  if(s.amendments.length)h+=`<details><summary>Amendments (${s.amendments.length})</summary>${s.amendments.map(a=>`<p class="sub">${esc(a.ts)} · ${esc(a.field)} ${esc(a.old)} → ${esc(a.new)} · ${esc(a.reason)}</p>`).join("")}</details>`;
+  if(s.review){const r=s.review;h+=`<details><summary>Post-trade review</summary><p>${esc(r.stop_review)}</p><p>${esc(r.target_review)}</p><p>Wrong assumptions: ${esc(r.assumptions_wrong.join(", ")||"none")} · MFE ${r.mfe_pct}% · MAE ${r.mae_pct}%</p><p class="sub">${esc(r.improvement_proposals.join(" "))}</p></details>`}
+  return h+"</div>";
+}
+const mrow=(k,m)=>`<tr><td>${esc(k)}</td><td>${m.total}</td><td>${m.open}</td><td>${m.winners}/${m.losers}</td><td>${m.expired_or_cancelled}</td><td>${fmt(m.win_rate_pct,1)}%</td><td>${fmt(m.avg_win_pct)}%</td><td>${fmt(m.avg_loss_pct)}%</td><td>${fmt(m.profit_factor)}</td><td>${fmt(m.expectancy_pct)}%</td><td>${fmt(m.cumulative_net_return_pct)}%</td><td>${fmt(m.max_drawdown_pct)}%</td><td>${fmt(m.avg_holding_days,0)}</td></tr>`;
+function trackView(){
+  if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No data yet.")}</div>`;
+  const M=SG.metrics,a=M.all;
+  let h=`<p class="note">Every signal is kept, including losers, ambiguous, expired and cancelled ones. Ledger: ${SG.ledger.events} events · ${SG.ledger.verified?"hash chain verified":"<b>VERIFICATION FAILED</b>"} · live paper signals only (not backtests).</p>
+  <div class="sc"><span>Total <b>${a.total}</b></span><span>Open <b>${a.open}</b></span><span>Won <b>${a.winners}</b></span><span>Lost <b>${a.losers}</b></span><span>Expired/cancelled <b>${a.expired_or_cancelled}</b></span><span>Ambiguous <b>${a.ambiguous}</b></span></div>
+  <div class="sc"><span>Win rate <b>${fmt(a.win_rate_pct,1)}%</b></span><span>Profit factor <b>${fmt(a.profit_factor)}</b></span><span>Expectancy <b>${fmt(a.expectancy_pct)}%</b></span><span>Cumulative <b>${fmt(a.cumulative_net_return_pct)}%</b></span><span>Max drawdown <b>${fmt(a.max_drawdown_pct)}%</b></span></div>
+  <p class="note">${a.closed_trades?"":"No closed trades yet, so these figures are empty. Judge the AI only after many closed signals."} ${esc(a.note)}</p>
+  <div class="tools"><label for="grp">Group by</label><select id="grp">${[["by_class","Asset class"],["by_asset","Asset"],["by_strategy","Strategy version"],["by_confidence","Confidence band"],["by_model","Model / engine"],["by_period","Period (3/6/12 months)"]].map(([k,n])=>`<option value="${k}" ${k===grp?"selected":""}>${n}</option>`).join("")}</select></div>
+  <div style="overflow-x:auto"><table><tr><th>Group</th><th>Total</th><th>Open</th><th>W/L</th><th>Exp.</th><th>Win%</th><th>Avg win</th><th>Avg loss</th><th>PF</th><th>Expect.</th><th>Cum.</th><th>Max DD</th><th>Days</th></tr>${Object.entries(M[grp]).map(([k,m])=>mrow(k,m)).join("")}</table></div>`;
+  const b=SG.benchmark;h+=`<h3>Versus benchmarks</h3><p class="note">${b.n?`${b.n} closed signals: signals avg ${b.signals_avg_pct}% · same-window buy-and-hold ${b.buy_and_hold_avg_pct}% · benchmark ${b.benchmark_avg_pct}%. ${esc(b.note)}`:esc(b.note)}</p>`;
+  h+=`<h3>Confidence calibration</h3><table><tr><th>Band</th><th>Closed</th><th>Win rate</th></tr>${SG.calibration.rows.map(r=>`<tr><td>${r.band}</td><td>${r.n}</td><td>${r.win_rate_pct==null?"n/a":r.win_rate_pct+"%"}</td></tr>`).join("")}</table><p class="note">${esc(SG.calibration.note)}</p>`;
+  h+=`<h3>Reports</h3>`+Object.entries(SG.reports).map(([k,r])=>`<div class="row"><b>${k}</b> since ${r.since}: ${r.new_signals} new, ${r.closed} closed (${r.wins} W / ${r.losses} L), expectancy ${fmt(r.expectancy_pct)}%${r.lessons.map(l=>`<div class="sub">${esc(l)}</div>`).join("")}<div class="sub">${esc(r.note)}</div></div>`).join("");
+  h+=`<h3>Signal ledger (${SG.signals.length})</h3>`+(SG.signals.map(sigRow).join("")||'<div class="soon">No signals recorded yet.</div>');
+  h+=`<p class="note">Manual close or amend: GitHub > Actions > "Manage signal" > Run workflow, and paste the signal ID. The original levels always stay on record. Full raw ledger: <a href="ledger.jsonl">ledger.jsonl</a>.</p>`;
+  return h;
+}
 document.getElementById("tabs").innerHTML=TABS.map((t,i)=>`<button role="tab" onclick="tab=${i};render()">${t}</button>`).join("");
+const getj=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([getj("research.json"),getj("signals.json")]).then(([r,s])=>{RS=r||{};SG=s;if(D)render()});
 fetch("latest.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;
   const hrs=(Date.now()-new Date(j.generated_at))/36e5;
   document.getElementById("meta").textContent=`${j.assets.length} assets · updated ${j.generated_at.replace("T"," ").slice(0,16)} UTC`+(hrs>12?" · data may be stale":"");
