@@ -3,6 +3,7 @@ Run: python scan.py   ->  writes docs/latest.json
 All scoring formulas are documented in the functions below."""
 import csv, io, json, math, os, statistics, sys, time
 import urllib.error, urllib.parse, urllib.request
+import engine, ledger
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (DipRadar personal research tool)"}
@@ -30,14 +31,19 @@ def fetch_yahoo(sym):
     r = json.loads(http(url))["chart"]["result"][0]
     off = r["meta"].get("gmtoffset", 0)
     q = r["indicators"]["quote"][0]
-    dates, closes, vols = [], [], []
-    for t, c, v in zip(r["timestamp"], q["close"], q.get("volume") or [None] * len(r["timestamp"])):
+    n = len(r["timestamp"])
+    col = lambda k: q.get(k) or [None] * n
+    dates, closes, vols, opens, highs, lows = [], [], [], [], [], []
+    for t, c, v, o_, h_, l_ in zip(r["timestamp"], q["close"], col("volume"), col("open"), col("high"), col("low")):
         if c is None:
             continue
         dates.append(datetime.fromtimestamp(t + off, timezone.utc).strftime("%Y-%m-%d"))
         closes.append(float(c))
         vols.append(v or 0)
-    return {"dates": dates, "closes": closes, "vols": vols,
+        opens.append(float(o_) if o_ is not None else float(c))
+        highs.append(max(float(h_), float(c)) if h_ is not None else float(c))
+        lows.append(min(float(l_), float(c)) if l_ is not None else float(c))
+    return {"dates": dates, "closes": closes, "opens": opens, "highs": highs, "lows": lows, "vols": vols,
             "currency": r["meta"].get("currency", ""), "live": r["meta"].get("regularMarketPrice")}
 
 
@@ -251,6 +257,7 @@ def backtest(series, cfg):
                 fell.append(min(fwd) < closes[i] * 0.9)
     out = {"signals": count, "assumptions": "No look-ahead; cost %.1f%% round trip; taxes not modelled; "
            "cause (market-wide vs specific) not used; survivorship bias (today's constituents only)." % cost,
+           "_pool": sig[H[0]],
            "kept_falling_10pct_within_63d": round(100 * sum(fell) / len(fell), 1) if fell else None,
            "horizons": {}}
     for h in H:
@@ -344,21 +351,44 @@ def main():
             row["research"] = research_view(row, v, cause)
         assets.append(row)
 
-    bt = {}
+    bt, pool = {}, []
     try:
         bt = backtest(series, cfg)
+        pool = bt.pop("_pool", [])
     except Exception as e:
         ERRORS.append("backtest: %s" % e)
 
-    out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    now = datetime.now(timezone.utc)
+    docs = os.path.join(HERE, "docs")
+    os.makedirs(docs, exist_ok=True)
+    try:
+        sigs0, _ = ledger.replay(ledger.Ledger(os.path.join(docs, "ledger.jsonl")).events)
+    except Exception:
+        sigs0 = {}
+    open_syms = [x["original"]["symbol"] for x in sigs0.values() if x["status"] != "CLOSED"]
+    res_out = {}
+    try:
+        res_out = engine.research_stage(cfg, assets, cfg["assets"], open_syms, ERRORS)
+    except Exception as e:
+        ERRORS.append("research stage: %s" % e)
+    sig_out = {}
+    try:
+        sig_out = engine.signals_stage(cfg, hist, assets, res_out, pool, now, ERRORS)
+    except Exception as e:
+        ERRORS.append("signals stage: %s" % e)
+    for r in assets:
+        if r["symbol"] in res_out:
+            r["has_research"] = True
+
+    out = {"generated_at": now.isoformat(timespec="seconds"),
            "fx": {"usdinr": usdinr, "date": fx_date}, "thresholds": th, "assets": assets, "backtest": bt,
            "errors": ERRORS,
-           "notes": ["Quality score is price-based in this version (no company fundamentals).",
-                     "Cause of each dip is not checked against news yet.",
+           "notes": ["Quality score is price-based (no company fundamentals).",
+                     "Reasons for a dip come from keyword reading of headlines and posts; open the links to verify.",
                      "Everything here means 'worth researching', not a buy or sell instruction."]}
-    os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
-    with open(os.path.join(HERE, "docs", "latest.json"), "w") as f:
-        json.dump(out, f, separators=(",", ":"))
+    for name, obj in (("latest.json", out), ("research.json", res_out), ("signals.json", sig_out)):
+        with open(os.path.join(docs, name), "w") as f:
+            json.dump(obj, f, separators=(",", ":"))
     print("assets:", len(assets), "errors:", len(ERRORS))
     for e in ERRORS[:20]:
         print(" -", e)

@@ -1,4 +1,4 @@
-# Dip Radar (Tier 1)
+# Dip Radar (Tier 1 + research + paper signals)
 
 Scans indices, India + US large-cap stocks, ETFs, 15 crypto, commodities and currencies. Shows a Dip score and a
 Quality score for every asset, flags dumps, and gives a template "research view". No server to pay for.
@@ -33,3 +33,31 @@ The scan then runs about every 3 hours (GitHub may delay it).
 - Cause of a dip is not checked against news, and social/X and research tabs are placeholders for the next phase.
 - Backtest uses today's constituents (survivorship bias), ignores taxes and does not use the market-wide/specific split.
 - Change stocks or thresholds in `config.json`. `make_config.py` regenerates the default list.
+
+## New in this version
+- **Research tab:** for each dumped asset, why it is dumping (themes from headlines with source links), pros, cons,
+  red flags, and where sources disagree. Sources are tiered: Top-rated outlet / Specialist or independent / Unrated.
+  The tier lists are in `config.json` (research > tiers): edit them to add outlets you trust.
+- **Social tab:** StockTwits, Reddit, Hacker News (and X if you add a token). Shows mood, spam warnings and the posts.
+  Reddit and StockTwits often block cloud servers: the channel status says so instead of hiding it.
+- **AI Signals tab:** BUY / WATCH / NO TRADE with entry limit, stop, two targets, risk/reward and position size.
+  Most days there will be NO BUY signal. That is intended.
+- **Track Record tab:** permanent ledger (`docs/ledger.jsonl`, hash-chained, append-only), win rate, profit factor,
+  expectancy, drawdown, benchmark comparison, confidence calibration, post-trade reviews, weekly/monthly reports.
+- **Manage signal workflow:** Actions > "Manage signal" lets you close a signal or amend a level by hand. The original
+  levels stay on record forever.
+
+## Optional paid/keyed features (off by default)
+- X (Twitter): add secret `X_BEARER_TOKEN` and set `research.channels.x` to true in config.json. X's API is paid.
+- LLM summary of headlines: add secret `ANTHROPIC_API_KEY` and set `research.llm_enabled` to true. Costs money per run,
+  only the top dumped assets are summarised, and the output is labelled unverified.
+  (Settings > Secrets and variables > Actions > New repository secret.)
+
+## Honest limits of the signal engine
+- "AI" here is a documented rule engine (rules-v1). It does NOT yet use fundamentals/valuation data, investor-strategy
+  research or crash analogues beyond this asset universe. Confidence is not a probability of profit; see the calibration table.
+- Daily bars only. If a stop and a target fall in the same day, the result is marked AMBIGUOUS and counted at the stop.
+  Stops/targets use completed days only, so levels react with up to a day's delay.
+- Paper trading only. Slippage 0.1% each way and 0.2% round-trip cost are assumed (config). Taxes are not modelled.
+- The ledger is tamper-EVIDENT (a hash chain), not tamper-proof; the repo owner can still rewrite Git history.
+- Signal history starts on the first run. No past signals are invented; the Backtest tab is a separate simulation.
