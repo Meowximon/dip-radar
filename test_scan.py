@@ -72,4 +72,23 @@ class N(unittest.TestCase):
         cfg = json.load(open("config.json"))
         r = scan.backtest([(c, [1e9]*900, "USD", True)], cfg)
         self.assertIn("horizons", r)
+class D(unittest.TestCase):
+    def test_detail_is_specific_to_each_asset(self):
+        def mk(seed, drift):
+            random.seed(seed); c=[100.0]
+            for _ in range(700): c.append(c[-1]*math.exp(random.gauss(drift, 0.012)))
+            return {"closes": c, "vols": [1e9]*len(c)}
+        def row(sym, h, cls="Stock (US)"):
+            d = scan.dip_score(h["closes"])
+            return {"symbol": sym, "name": sym, "class": cls, "ret30": d["ret30"], "quality": 70, "flags": [], "nav_premium_pct": None, "verdict": "Watch"}
+        ha, hb = mk(1, 0.001), mk(2, -0.001)
+        ra, rb = row("A", ha), row("B", hb)
+        by = {"A": dict(ra, name="Alpha"), "B": dict(rb, name="Beta")}
+        da = scan.asset_detail({"symbol": "A", "name": "Alpha", "bench": "B"}, ra, ha, [ra, rb], by, TH)
+        db = scan.asset_detail({"symbol": "B", "name": "Beta"}, rb, hb, [ra, rb], by, TH)
+        self.assertNotEqual(da["facts"], db["facts"])
+        self.assertTrue(any("Beta" in f for f in da["facts"]))     # names its benchmark
+        self.assertTrue(any("Alpha" in x for x in [da["check_next"]]))
+        self.assertTrue(da["good_if"] and da["risks"])
+
 if __name__ == "__main__": unittest.main()

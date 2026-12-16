@@ -161,9 +161,9 @@ def parse_x(js):
 def query_for(a):
     c, n, s = a["class"], a["name"], a["symbol"]
     if c == "Stock (India)":
-        return "%s share price NSE" % n
+        return "%s share price" % n
     if c == "Stock (US)":
-        return "%s stock" % s
+        return "%s stock" % n
     if c == "Crypto":
         return "%s crypto price" % n
     if c == "Index":
@@ -171,6 +171,11 @@ def query_for(a):
     if c in ("Commodity", "Currency"):
         return "%s price" % n
     return n
+
+
+def why_query(a):
+    """A second, reason-seeking search: asks for stories explaining the fall."""
+    return "why is %s falling" % a["name"]
 
 
 def stocktwits_symbol(a):
@@ -200,8 +205,14 @@ def collect(a, cfg, env=None):
             status[name] = "error: %s" % str(e)[:80]
 
     if ch.get("google_news"):
-        run("google_news", lambda: parse_rss(http_get(
-            "https://news.google.com/rss/search?q=%s+when:%dd&hl=en-IN&gl=IN&ceid=IN:en" % (qe, days)), "news"))
+        def gnews():
+            got = []
+            for query in (q, why_query(a)):
+                got += parse_rss(http_get("https://news.google.com/rss/search?q=%s+when:%dd&hl=en-IN&gl=IN&ceid=IN:en"
+                                          % (urllib.parse.quote(query), days)), "news")
+                time.sleep(0.5)
+            return got
+        run("google_news", gnews)
     else:
         status["google_news"] = "disabled"
     if ch.get("yahoo_news"):

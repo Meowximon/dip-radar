@@ -221,127 +221,127 @@
   },
   {
    "symbol": "RELIANCE.NS",
-   "name": "RELIANCE",
+   "name": "Reliance Industries",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "TCS.NS",
-   "name": "TCS",
+   "name": "Tata Consultancy Services",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "HDFCBANK.NS",
-   "name": "HDFCBANK",
+   "name": "HDFC Bank",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "INFY.NS",
-   "name": "INFY",
+   "name": "Infosys",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "ICICIBANK.NS",
-   "name": "ICICIBANK",
+   "name": "ICICI Bank",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "HINDUNILVR.NS",
-   "name": "HINDUNILVR",
+   "name": "Hindustan Unilever",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "ITC.NS",
-   "name": "ITC",
+   "name": "ITC Limited",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "SBIN.NS",
-   "name": "SBIN",
+   "name": "State Bank of India",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "BHARTIARTL.NS",
-   "name": "BHARTIARTL",
+   "name": "Bharti Airtel",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "KOTAKBANK.NS",
-   "name": "KOTAKBANK",
+   "name": "Kotak Mahindra Bank",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "LT.NS",
-   "name": "LT",
+   "name": "Larsen & Toubro",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "AXISBANK.NS",
-   "name": "AXISBANK",
+   "name": "Axis Bank",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "BAJFINANCE.NS",
-   "name": "BAJFINANCE",
+   "name": "Bajaj Finance",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "ASIANPAINT.NS",
-   "name": "ASIANPAINT",
+   "name": "Asian Paints",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "MARUTI.NS",
-   "name": "MARUTI",
+   "name": "Maruti Suzuki",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "SUNPHARMA.NS",
-   "name": "SUNPHARMA",
+   "name": "Sun Pharma",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "TITAN.NS",
-   "name": "TITAN",
+   "name": "Titan Company",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "ULTRACEMCO.NS",
-   "name": "ULTRACEMCO",
+   "name": "UltraTech Cement",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "NESTLEIND.NS",
-   "name": "NESTLEIND",
+   "name": "Nestle India",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "WIPRO.NS",
-   "name": "WIPRO",
+   "name": "Wipro",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "HCLTECH.NS",
-   "name": "HCLTECH",
+   "name": "HCLTech",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
@@ -359,438 +359,438 @@
   },
   {
    "symbol": "POWERGRID.NS",
-   "name": "POWERGRID",
+   "name": "Power Grid Corporation",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "TATASTEEL.NS",
-   "name": "TATASTEEL",
+   "name": "Tata Steel",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "M&M.NS",
-   "name": "M&M",
+   "name": "Mahindra & Mahindra",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "ADANIENT.NS",
-   "name": "ADANIENT",
+   "name": "Adani Enterprises",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "ADANIPORTS.NS",
-   "name": "ADANIPORTS",
+   "name": "Adani Ports",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "JSWSTEEL.NS",
-   "name": "JSWSTEEL",
+   "name": "JSW Steel",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "COALINDIA.NS",
-   "name": "COALINDIA",
+   "name": "Coal India",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "BAJAJFINSV.NS",
-   "name": "BAJAJFINSV",
+   "name": "Bajaj Finserv",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "TECHM.NS",
-   "name": "TECHM",
+   "name": "Tech Mahindra",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "INDUSINDBK.NS",
-   "name": "INDUSINDBK",
+   "name": "IndusInd Bank",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "HINDALCO.NS",
-   "name": "HINDALCO",
+   "name": "Hindalco",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "DRREDDY.NS",
-   "name": "DRREDDY",
+   "name": "Dr Reddy's Laboratories",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "CIPLA.NS",
-   "name": "CIPLA",
+   "name": "Cipla",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "EICHERMOT.NS",
-   "name": "EICHERMOT",
+   "name": "Eicher Motors",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "GRASIM.NS",
-   "name": "GRASIM",
+   "name": "Grasim Industries",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "BPCL.NS",
-   "name": "BPCL",
+   "name": "Bharat Petroleum",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "BRITANNIA.NS",
-   "name": "BRITANNIA",
+   "name": "Britannia Industries",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "DIVISLAB.NS",
-   "name": "DIVISLAB",
+   "name": "Divi's Laboratories",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "APOLLOHOSP.NS",
-   "name": "APOLLOHOSP",
+   "name": "Apollo Hospitals",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "HEROMOTOCO.NS",
-   "name": "HEROMOTOCO",
+   "name": "Hero MotoCorp",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "TATACONSUM.NS",
-   "name": "TATACONSUM",
+   "name": "Tata Consumer Products",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "SBILIFE.NS",
-   "name": "SBILIFE",
+   "name": "SBI Life Insurance",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "HDFCLIFE.NS",
-   "name": "HDFCLIFE",
+   "name": "HDFC Life Insurance",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "BAJAJ-AUTO.NS",
-   "name": "BAJAJ-AUTO",
+   "name": "Bajaj Auto",
    "class": "Stock (India)",
    "bench": "^NSEI"
   },
   {
    "symbol": "AAPL",
-   "name": "AAPL",
+   "name": "Apple",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "aapl.us"
   },
   {
    "symbol": "MSFT",
-   "name": "MSFT",
+   "name": "Microsoft",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "msft.us"
   },
   {
    "symbol": "NVDA",
-   "name": "NVDA",
+   "name": "Nvidia",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "nvda.us"
   },
   {
    "symbol": "AMZN",
-   "name": "AMZN",
+   "name": "Amazon",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "amzn.us"
   },
   {
    "symbol": "GOOGL",
-   "name": "GOOGL",
+   "name": "Alphabet (Google)",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "googl.us"
   },
   {
    "symbol": "META",
-   "name": "META",
+   "name": "Meta Platforms",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "meta.us"
   },
   {
    "symbol": "TSLA",
-   "name": "TSLA",
+   "name": "Tesla",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "tsla.us"
   },
   {
    "symbol": "BRK-B",
-   "name": "BRK-B",
+   "name": "Berkshire Hathaway",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "brk-b.us"
   },
   {
    "symbol": "AVGO",
-   "name": "AVGO",
+   "name": "Broadcom",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "avgo.us"
   },
   {
    "symbol": "LLY",
-   "name": "LLY",
+   "name": "Eli Lilly",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "lly.us"
   },
   {
    "symbol": "JPM",
-   "name": "JPM",
+   "name": "JPMorgan Chase",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "jpm.us"
   },
   {
    "symbol": "V",
-   "name": "V",
+   "name": "Visa",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "v.us"
   },
   {
    "symbol": "UNH",
-   "name": "UNH",
+   "name": "UnitedHealth",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "unh.us"
   },
   {
    "symbol": "XOM",
-   "name": "XOM",
+   "name": "Exxon Mobil",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "xom.us"
   },
   {
    "symbol": "MA",
-   "name": "MA",
+   "name": "Mastercard",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "ma.us"
   },
   {
    "symbol": "COST",
-   "name": "COST",
+   "name": "Costco",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "cost.us"
   },
   {
    "symbol": "HD",
-   "name": "HD",
+   "name": "Home Depot",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "hd.us"
   },
   {
    "symbol": "PG",
-   "name": "PG",
+   "name": "Procter & Gamble",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "pg.us"
   },
   {
    "symbol": "JNJ",
-   "name": "JNJ",
+   "name": "Johnson & Johnson",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "jnj.us"
   },
   {
    "symbol": "NFLX",
-   "name": "NFLX",
+   "name": "Netflix",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "nflx.us"
   },
   {
    "symbol": "ORCL",
-   "name": "ORCL",
+   "name": "Oracle",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "orcl.us"
   },
   {
    "symbol": "BAC",
-   "name": "BAC",
+   "name": "Bank of America",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "bac.us"
   },
   {
    "symbol": "ABBV",
-   "name": "ABBV",
+   "name": "AbbVie",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "abbv.us"
   },
   {
    "symbol": "CRM",
-   "name": "CRM",
+   "name": "Salesforce",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "crm.us"
   },
   {
    "symbol": "AMD",
-   "name": "AMD",
+   "name": "Advanced Micro Devices",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "amd.us"
   },
   {
    "symbol": "KO",
-   "name": "KO",
+   "name": "Coca-Cola",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "ko.us"
   },
   {
    "symbol": "WMT",
-   "name": "WMT",
+   "name": "Walmart",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "wmt.us"
   },
   {
    "symbol": "CVX",
-   "name": "CVX",
+   "name": "Chevron",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "cvx.us"
   },
   {
    "symbol": "MRK",
-   "name": "MRK",
+   "name": "Merck",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "mrk.us"
   },
   {
    "symbol": "PEP",
-   "name": "PEP",
+   "name": "PepsiCo",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "pep.us"
   },
   {
    "symbol": "TMO",
-   "name": "TMO",
+   "name": "Thermo Fisher Scientific",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "tmo.us"
   },
   {
    "symbol": "ADBE",
-   "name": "ADBE",
+   "name": "Adobe",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "adbe.us"
   },
   {
    "symbol": "CSCO",
-   "name": "CSCO",
+   "name": "Cisco",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "csco.us"
   },
   {
    "symbol": "ACN",
-   "name": "ACN",
+   "name": "Accenture",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "acn.us"
   },
   {
    "symbol": "MCD",
-   "name": "MCD",
+   "name": "McDonald's",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "mcd.us"
   },
   {
    "symbol": "LIN",
-   "name": "LIN",
+   "name": "Linde",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "lin.us"
   },
   {
    "symbol": "ABT",
-   "name": "ABT",
+   "name": "Abbott Laboratories",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "abt.us"
   },
   {
    "symbol": "DIS",
-   "name": "DIS",
+   "name": "Disney",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "dis.us"
   },
   {
    "symbol": "QCOM",
-   "name": "QCOM",
+   "name": "Qualcomm",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "qcom.us"
   },
   {
    "symbol": "TXN",
-   "name": "TXN",
+   "name": "Texas Instruments",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "txn.us"
   },
   {
    "symbol": "INTC",
-   "name": "INTC",
+   "name": "Intel",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "intc.us"
   },
   {
    "symbol": "CAT",
-   "name": "CAT",
+   "name": "Caterpillar",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "cat.us"
@@ -804,28 +804,28 @@
   },
   {
    "symbol": "GE",
-   "name": "GE",
+   "name": "GE Aerospace",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "ge.us"
   },
   {
    "symbol": "PFE",
-   "name": "PFE",
+   "name": "Pfizer",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "pfe.us"
   },
   {
    "symbol": "NKE",
-   "name": "NKE",
+   "name": "Nike",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "nke.us"
   },
   {
    "symbol": "UBER",
-   "name": "UBER",
+   "name": "Uber",
    "class": "Stock (US)",
    "bench": "^GSPC",
    "stooq": "uber.us"

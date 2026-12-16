@@ -175,19 +175,92 @@ def verdict(dip, quality, cause, data_error, th):
     return "Avoid / falling knife"
 
 
-def research_view(a, verdict_, cause):
-    """Template text built from numbers. It does NOT know why the price fell (no news in v1)."""
-    d, q = a["dip"], a["quality"]
-    why = ("Fell %.1f%% in 30 days and sits %.1f%% below its 52-week high. Classified as: %s. "
-           "The cause has NOT been checked against news in this version." % (a["ret30"], abs(a["dd52"]), cause.lower()))
-    good = ("Long-term trend and liquidity look intact on price data (quality %.0f/100); "
-            "it would look better if earnings/fund factsheets confirm nothing has changed." % q)
-    risk = ("A dip can be the start of a bigger fall, especially if the cause is specific to this asset; "
-            "price-based quality cannot see fraud, debt or collapsing earnings.")
-    nxt = "Read the latest results or factsheet and recent news; confirm the price on a second source."
-    appr = ("If you decide to act, consider staging purchases over weeks rather than one lump sum, "
-            "and size it so a further 20-30% fall would not hurt you. This is not personal advice.")
-    return {"why_fell": why, "good_if": good, "risks": risk, "check_next": nxt, "approach": appr}
+def asset_detail(acfg, row, h, rows, assets_by_sym, th):
+    """Facts computed from THIS asset's own prices, its benchmark and its peers (no fixed template text).
+    'good_if' and 'risks' only appear when the numbers support them."""
+    c = h["closes"]
+    n, last = len(c), c[-1]
+    name = acfg["name"]
+    facts, good, risks = [], [], []
+    ma200 = sma(c, 200)
+    vs200 = (last / ma200 - 1) * 100
+    win = c[-252:]
+    hi, lo = max(win), min(win)
+    pos = (last - lo) / (hi - lo) * 100 if hi > lo else 50.0
+    since_hi = len(win) - 1 - win.index(hi)
+    vol = daily_vol(c) * math.sqrt(252) * 100
+    normal_month = vol * math.sqrt(21 / 252)
+    mult = abs(row["ret30"]) / normal_month if normal_month else 0
+    facts.append("Price is %.1f%% %s its 200-day average." % (abs(vs200), "above" if vs200 >= 0 else "below"))
+    facts.append("It sits %.0f%% of the way up its 52-week range; the 52-week high was %d trading days ago." % (pos, since_hi))
+    facts.append("It normally swings about %.0f%% a year; this 30-day fall of %.1f%% is %.1fx a typical one-month move." % (vol, abs(row["ret30"]), mult))
+    rel = None
+    bsym = acfg.get("bench")
+    bh = assets_by_sym.get(bsym) if bsym else None
+    if bh:
+        rel = row["ret30"] - bh["ret30"]
+        facts.append("Its benchmark (%s) moved %+.1f%% over the same 30 days, so %s is %.1f points %s." % (
+            bh["name"], bh["ret30"], name, abs(rel), "worse" if rel < 0 else "better"))
+    peers = [r for r in rows if r["class"] == row["class"]]
+    down = [r for r in peers if r["ret30"] <= -8]
+    breadth = 100 * len(down) / len(peers) if peers else 0
+    facts.append("%d of %d %s assets in this scan are down 8%% or more over 30 days (%.0f%%): a %s move." % (
+        len(down), len(peers), row["class"], breadth, "broad" if breadth >= 30 else "narrow"))
+    # own history: past times its 30-day return was at least this bad, and what followed
+    r30 = row["ret30"] / 100
+    last_i, outs = -99, []
+    for i in range(22, n - 63):
+        if i - last_i >= 21 and c[i] / c[i - 21] - 1 <= r30:
+            outs.append((c[i + 63] / c[i] - 1) * 100)
+            last_i = i
+    own = None
+    if len(outs) >= 3:
+        pp = 100 * sum(1 for x in outs if x > 0) / len(outs)
+        own = {"n": len(outs), "pct_positive": round(pp, 1), "median_pct": round(statistics.median(outs), 1)}
+        facts.append("In its own past, after %d falls at least this deep, the next 63 trading days were positive %.0f%% of the time (median %+.1f%%)." % (
+            len(outs), pp, own["median_pct"]))
+    else:
+        facts.append("Its own price history has too few comparable falls (%d) to learn from." % len(outs))
+    if vs200 >= 0:
+        good.append("Its long-term trend is still intact (above the 200-day average).")
+    if breadth >= 30:
+        good.append("The weakness is broad across similar assets, which often fades when the wider market steadies.")
+    if rel is not None and rel >= -2:
+        good.append("It is falling no faster than its benchmark, so there is no sign of a problem specific to it.")
+    if own and own["pct_positive"] >= 60 and own["n"] >= 5:
+        good.append("Its own past falls like this were usually followed by recovery.")
+    if row["quality"] >= th["strong_quality"]:
+        good.append("Quality score %.0f/100: liquidity, trend direction and prior growth look healthy." % row["quality"])
+    if vs200 < 0:
+        risks.append("It is below its 200-day average, so the longer-term trend is damaged.")
+    if rel is not None and rel <= -5:
+        risks.append("It is falling much faster than its benchmark, which points to something specific to %s." % name)
+    if vol > 45:
+        risks.append("High volatility (about %.0f%% a year): expect large swings both ways." % vol)
+    if pos < 15:
+        risks.append("It is near its 52-week low, with little recent price support below.")
+    if own and own["pct_positive"] < 50:
+        risks.append("Its own past falls like this were not reliably followed by recovery (%.0f%% positive)." % own["pct_positive"])
+    if row.get("nav_premium_pct") is not None and row["nav_premium_pct"] > th["etf_premium_max_pct"]:
+        risks.append("It trades %.1f%% above its NAV, so part of the price is a premium that can shrink." % row["nav_premium_pct"])
+    risks += row["flags"]
+    cls = row["class"]
+    nxt = {"Stock (US)": "Read %s's latest quarterly results, any guidance change and analyst notes." % name,
+           "Stock (India)": "Read %s's latest quarterly results, management commentary and exchange filings." % name,
+           "Crypto": "Check exchange, network and regulatory news for %s, and whether trading volume is holding up." % name,
+           "ETF": "Compare the market price with the NAV and check whether the underlying market was open when it fell.",
+           "Index": "Check which sectors and heavyweights are driving %s lower." % name,
+           "Commodity": "Check supply, demand and inventory reports and the US dollar for %s." % name}.get(cls, "Check recent news and confirm the price on a second source.")
+    return {"facts": facts, "good_if": good or ["Nothing in the price data clearly supports recovery yet."],
+            "risks": risks or ["No specific warning signs in the price data; dips can still continue."],
+            "check_next": nxt, "own_history": own, "breadth_pct": round(breadth, 1),
+            "relative_to_benchmark_pts": round(rel, 1) if rel is not None else None,
+            "approach": "If you decide to act, consider staging purchases over weeks and sizing so a further 20-30% fall would not hurt you. Not personal advice."}
+
+
+def by_sym_names(by_sym, amap):
+    """Rows keyed by symbol, each carrying its display name (used to describe benchmarks)."""
+    return {k: dict(v, name=amap[k]["name"]) for k, v in by_sym.items()}
 
 
 # ---------------------------------------------------------------- price checks
@@ -347,9 +420,17 @@ def main():
         if h["currency"] == "USD" and usdinr and a["class"] not in ("Index", "Currency"):
             row["price_inr"] = round(row["price"] * usdinr, 2)
             row["fx_date"] = fx_date
-        if v in ("Strong candidate", "Watch", "Avoid / falling knife"):
-            row["research"] = research_view(row, v, cause)
         assets.append(row)
+
+    by_sym = {r["symbol"]: r for r in assets}
+    amap = {a["symbol"]: a for a in cfg["assets"]}
+    named = by_sym_names(by_sym, amap)
+    for r in assets:
+        if r["verdict"] != "No dip":
+            try:
+                r["detail"] = asset_detail(amap[r["symbol"]], r, hist[r["symbol"]], assets, named, th)
+            except Exception as e:
+                ERRORS.append("detail %s: %s" % (r["symbol"], e))
 
     bt, pool = {}, []
     try:
