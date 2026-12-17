@@ -4,65 +4,148 @@
 <meta charset="utf-8">
 <title>Dip Radar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#1b2430;--dim:#5d6b7a;--line:#d5dce3;--accent:#2f5d8a;
---strong:#1f7a4d;--watch:#a86400;--avoid:#b3261e;--err:#6b4fa3;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e6ecf2;--dim:#93a1b0;--line:#2a3542;
---accent:#7fb0e0;--strong:#5ac08a;--watch:#e0a040;--avoid:#f0857d;--err:#b9a2ee;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;
-padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-header{padding:14px 16px 6px}
-h1{font-size:20px;margin:0}
-#meta{color:var(--dim);font-size:12px;margin-top:2px}
-nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
-nav button{border:0;background:none;color:var(--dim);font:inherit;padding:8px 12px;border-radius:8px;white-space:nowrap;cursor:pointer}
-nav button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
-nav button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main{padding:12px;max-width:900px;margin:auto}
-.tools{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--dim)}
-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
-.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.nm{font-weight:600}.sub{color:var(--dim);font-size:12px}
-.drop{color:var(--avoid);font-weight:600;font-variant-numeric:tabular-nums}
-.sc{display:flex;gap:14px;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
-.v{font-weight:600}.Strong{color:var(--strong)}.Watch{color:var(--watch)}.Avoid{color:var(--avoid)}.Err{color:var(--err)}.No{color:var(--dim)}
-.flag{font-size:12px;color:var(--watch);margin-top:4px}
-details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--accent)}
-details p{margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
-.note{color:var(--dim);font-size:13px;margin:8px 0}
-h3{font-size:15px;margin:18px 0 8px}a{color:var(--accent)}
-.soon{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--dim)}
+:root{color-scheme:dark light;
+--bg:#0a0f14;--bg2:#0f161d;--card:#121b24;--card2:#182431;--line:#223142;--ink:#e8eef4;--dim:#93a4b6;--faint:#5f7184;
+--accent:#6aa7ff;--strong:#3ddc97;--watch:#ffb84d;--avoid:#ff6b6b;--err:#b79cff;--glass:rgba(10,15,20,.78);
+--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.28);--r:16px}
+@media (prefers-color-scheme:light){:root{--bg:#f2f5f9;--bg2:#e8edf3;--card:#fff;--card2:#f5f8fb;--line:#dce3eb;--ink:#101820;
+--dim:#556779;--faint:#8797a8;--accent:#1d5fc4;--strong:#0e8a55;--watch:#a86400;--avoid:#c23838;--err:#6a4cba;--glass:rgba(242,245,249,.82);
+--shadow:0 1px 2px rgba(16,24,32,.05),0 8px 24px rgba(16,24,32,.07)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--accent) 14%,transparent),transparent),var(--bg);
+color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.num,.px,.chg,td,.kpi b{font-variant-numeric:tabular-nums}
+.wrap{max-width:860px;margin:auto;padding:0 14px}
+/* header */
+.hdr{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
+border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);margin-top:calc(-1*env(safe-area-inset-top))}
+.hdr .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.brand{font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.1}
+#meta{color:var(--dim);font-size:11.5px}
+.grow{flex:1;min-width:0}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;cursor:pointer}
+.iconbtn:active{transform:scale(.94)}
+.spin svg{animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* kpis */
+#kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px;box-shadow:var(--shadow)}
+.kpi span{display:block;color:var(--dim);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.kpi b{display:block;font-size:22px;letter-spacing:-.03em;margin-top:2px}
+@media (max-width:420px){#kpis{grid-template-columns:repeat(2,1fr)}}
+/* segmented + controls */
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;color:var(--dim);font:inherit;font-weight:600;font-size:13.5px;padding:8px 6px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ctl{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.ctl input,.ctl select,.tools select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-width:0}
+.ctl input{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--dim);font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px;cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* cards */
+.asset,.row{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.top,.a-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:650;font-size:16px;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:12.5px}
+.px{font-weight:650;text-align:right}
+.chg{font-weight:700;font-size:14px;text-align:right}
+.down,.drop{color:var(--avoid);font-weight:700}.up{color:var(--strong);font-weight:700}
+.a-mid{display:flex;align-items:center;gap:14px;margin:12px 0 10px}
+.spark{flex:1;height:38px;min-width:0}
+.ringwrap{display:flex;gap:10px}
+.ring{position:relative;width:46px;height:46px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;letter-spacing:-.02em}
+.ring i{position:absolute;left:0;right:0;bottom:-13px;text-align:center;font-style:normal;font-size:9.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;padding:4px 9px;border-radius:99px;border:1px solid transparent}
+.chip.strong{color:var(--strong);background:color-mix(in srgb,var(--strong) 13%,transparent);border-color:color-mix(in srgb,var(--strong) 35%,transparent)}
+.chip.watch{color:var(--watch);background:color-mix(in srgb,var(--watch) 13%,transparent);border-color:color-mix(in srgb,var(--watch) 35%,transparent)}
+.chip.avoid{color:var(--avoid);background:color-mix(in srgb,var(--avoid) 13%,transparent);border-color:color-mix(in srgb,var(--avoid) 35%,transparent)}
+.chip.err{color:var(--err);background:color-mix(in srgb,var(--err) 13%,transparent);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
+.chip.none{color:var(--dim);background:var(--bg2);border-color:var(--line)}
+.sc{display:flex;gap:14px;margin-top:8px;font-size:13px;flex-wrap:wrap}
+.v{font-weight:700;font-size:12.5px}.Strong{color:var(--strong)}.Watch{color:var(--watch)}.Avoid{color:var(--avoid)}.Err{color:var(--err)}.No{color:var(--dim)}
+.flag{font-size:12.5px;color:var(--watch);margin-top:6px;padding-left:10px;border-left:2px solid var(--watch)}
+.why{font-size:13px;color:var(--ink);margin-top:8px;padding:9px 11px;background:var(--bg2);border-radius:11px;border:1px solid var(--line)}
+details{margin-top:10px;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+details p{margin:7px 0}
+a{color:var(--accent)}
+h3{font-size:12px;margin:22px 2px 10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.note{color:var(--dim);font-size:13px;margin:10px 2px}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:20px;color:var(--dim);text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td,th{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--bg2)}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--dim)}
+code{background:var(--bg2);padding:1px 5px;border-radius:5px;font-size:12px}
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--glass);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);
+border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabbar div{max-width:520px;margin:auto;display:flex}
+.tabbar button{flex:1;border:0;background:none;color:var(--faint);font:inherit;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer}
+.tabbar button[aria-current=page]{color:var(--accent)}
+.tabbar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skel{height:150px;border-radius:var(--r);margin-bottom:10px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Dip Radar</h1><div id="meta">Loading…</div></header>
-<nav role="tablist" id="tabs"></nav>
-<main id="view"></main>
+<header class="hdr"><div class="wrap">
+  <div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" opacity=".6"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.2" fill="var(--strong)" stroke="none"/></svg></div>
+  <div class="grow"><div class="brand">Dip Radar</div><div id="meta">Loading…</div></div>
+  <button class="iconbtn" id="refresh" aria-label="Refresh data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+</div></header>
+<div class="wrap"><div id="kpis"></div><main id="view"></main></div>
+<nav class="tabbar" aria-label="Sections"><div id="tabs"></div></nav>
 <script>
-const TABS=["All assets","Dumps","Research","Social","AI Signals","Track Record","Backtest","Settings"];
-let D=null,RS={},SG=null,tab=0,cls="All",grp="by_class";
+const $=id=>document.getElementById(id);
+let D=null,RS={},SG=null,view="markets",sub={markets:"dumps",research:"news",signals:"live",more:"backtest"},cls="All",q="",sortBy="rank",grp="by_class";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vc=v=>v.startsWith("Strong")?"Strong":v==="Watch"?"Watch":v.startsWith("Avoid")?"Avoid":v.startsWith("Possible")?"Err":"No";
+const chipc=v=>({Strong:"strong",Watch:"watch",Avoid:"avoid",Err:"err",No:"none"})[vc(v)];
 const fmt=(x,d=2)=>x==null?"–":Number(x).toLocaleString(undefined,{maximumFractionDigits:d});
+const ICON={markets:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',research:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ signals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',record:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+ more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
+const TABS=[["markets","Markets"],["research","Research"],["signals","Signals"],["record","Record"],["more","More"]];
+const SUBS={markets:[["dumps","Dumps"],["all","All assets"]],research:[["news","News & why"],["social","Social"]],signals:[["live","Live"],["assess","Assessments"]],more:[["backtest","Backtest"],["settings","Settings"]]};
 
-function row(a,withResearch){
+function ring(score,color,label){const C=113.1,s=Math.max(0,Math.min(100,score));
+ return `<div class="ring" role="img" aria-label="${label} ${Math.round(s)} out of 100"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="var(--line)" stroke-width="5"/>
+ <circle cx="23" cy="23" r="18" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(s/100*C).toFixed(1)} ${C}"/></svg><b>${Math.round(s)}</b><i>${label}</i></div>`}
+function spark(a){if(!a||a.length<3)return'<div class="spark"></div>';const lo=Math.min(...a),hi=Math.max(...a),W=120,H=38,n=a.length-1,sp=hi-lo||1;
+ const pts=a.map((v,i)=>[(i/n*W).toFixed(1),(H-3-(v-lo)/sp*(H-6)).toFixed(1)]);const line="M"+pts.map(p=>p.join(",")).join("L");
+ const col=a[n]>=a[0]?"var(--strong)":"var(--avoid)";
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="color:${col}" aria-hidden="true"><path d="${line}L${W},${H}L0,${H}Z" fill="currentColor" opacity=".13"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+const qcol=x=>x>=60?"var(--strong)":x>=45?"var(--watch)":"var(--avoid)";
+
+function assetCard(a,withDetail){
   const pc=a.price_check||{};
-  const chk=pc.status==="ok"?`checked vs ${pc.other_source} (${pc.diff_pct}%)`:pc.status==="mismatch"
-    ?`<b>sources disagree</b>: ${fmt(a.price,2)} vs ${fmt(pc.other,2)} (${esc(pc.other_source)})`:"single source";
-  const inr=a.price_inr?` · ≈ ₹${fmt(a.price_inr)} (USD/INR as of ${esc(a.fx_date)})`:"";
-  let h=`<div class="row"><div class="top"><div><span class="nm">${esc(a.name)}</span>
-  <div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div></div><div class="drop">${a.ret30>0?"+":""}${a.ret30}% 30d</div></div>
-  <div class="sc"><span>Dip <b>${Math.round(a.dip)}</b></span><span>Quality <b>${Math.round(a.quality)}</b></span>
-  <span class="v ${vc(a.verdict)}">${esc(a.verdict)}</span></div>
-  <div class="sub">7d ${a.ret7}% · 90d ${a.ret90}% · ${a.dd52}% from 52-week high · ${esc(a.cause)}</div>
-  <div class="sub">${fmt(a.price,4)} ${esc(a.currency)} on ${esc(a.price_date)}${inr} · ${chk}</div>`;
+  const chk=pc.status==="ok"?`2 sources agree (${pc.diff_pct}%)`:pc.status==="mismatch"?`<b>sources disagree</b>: ${fmt(a.price,2)} vs ${fmt(pc.other,2)}`:"1 source";
+  const inr=a.price_inr?` · ≈ ₹${fmt(a.price_inr)}`:"";
+  let h=`<article class="asset"><div class="a-top"><div><div class="nm">${esc(a.name)}</div><div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div></div>
+  <div><div class="px num">${fmt(a.price,a.price<10?4:2)} <span class="sub">${esc(a.currency)}</span></div><div class="chg ${a.ret30<0?"down":"up"}">${a.ret30>0?"+":""}${a.ret30}% <span class="sub">30d</span></div></div></div>
+  <div class="a-mid">${spark(a.spark)}<div class="ringwrap">${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div></div>
+  <div class="tags"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><span class="chip none">${esc(a.cause)}</span></div>
+  <div class="sub num">7d ${a.ret7}% · 90d ${a.ret90}% · ${a.dd52}% from 52w high</div>
+  <div class="sub num">${esc(a.price_date)}${inr} · ${chk}</div>`;
   (a.flags||[]).forEach(f=>h+=`<div class="flag">${esc(f)}</div>`);
-  if(a.why)h+=`<div class="sub"><b>Why:</b> ${esc(a.why)}</div>`;
-  if(withResearch&&a.detail){const r=a.detail,x=RS[a.symbol];
+  if(a.why)h+=`<div class="why"><b>Why:</b> ${esc(a.why)}</div>`;
+  if(withDetail&&a.detail){const r=a.detail,x=RS[a.symbol];
     h+=`<details><summary>Detail for ${esc(a.name)}</summary><p><b>Facts from its own prices</b></p>${r.facts.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
     <p><b>What would make it look good</b></p>${r.good_if.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
     <p><b>Risks</b></p>${r.risks.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
@@ -71,42 +154,10 @@ function row(a,withResearch){
       (x.why.drivers||[]).forEach(d=>{h+=`<p class="sub"><b>${esc(d.theme)}</b> (${esc(d.evidence)} evidence, ${d.n_sources} source${d.n_sources===1?"":"s"})</p>`+d.examples.map(lnk).join("")});
       if(x.pros.length)h+=`<p class="sub"><b>Pros</b></p>`+x.pros.slice(0,3).map(lnk).join("");
       if(x.cons.length)h+=`<p class="sub"><b>Cons</b></p>`+x.cons.slice(0,3).map(lnk).join("");
-      if(!x.items.length)h+=`<p class="sub">No headlines were found. Open the Research tab and check channel status.</p>`;}
+      if(!x.items.length)h+=`<p class="sub">No headlines were found. Open Research and check channel status.</p>`;}
     else h+=`<p class="sub">No news or social research was collected for this asset in the last scan.</p>`;
     h+=`<p class="sub">${esc(r.approach)}</p></details>`;}
-  return h+"</div>";
-}
-function render(){
-  document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-selected",i===tab));
-  const v=document.getElementById("view");
-  if(!D){v.innerHTML='<div class="soon">No data yet. Run the “Dip Radar scan” workflow once in GitHub Actions.</div>';return}
-  const classes=["All",...new Set(D.assets.map(a=>a.class))];
-  if(tab===0||tab===1){
-    let list=D.assets.slice();
-    if(tab===1)list=list.filter(a=>a.verdict!=="No dip");
-    if(cls!=="All")list=list.filter(a=>a.class===cls);
-    list.sort((a,b)=>b.dip*b.quality-a.dip*a.quality);
-    if(tab===0)list.sort((a,b)=>b.dip-a.dip);
-    v.innerHTML=`<div class="tools"><label for="cls">Class</label><select id="cls">${classes.map(c=>`<option ${c===cls?"selected":""}>${esc(c)}</option>`).join("")}</select>
-    <span>${list.length} assets</span></div>`+(list.map(a=>row(a,tab===1)).join("")||'<div class="soon">Nothing has dumped enough to flag right now.</div>');
-    document.getElementById("cls").onchange=e=>{cls=e.target.value;render()};
-  }else if(tab===2){v.innerHTML=researchView()}
-  else if(tab===3){v.innerHTML=socialView()}
-  else if(tab===4){v.innerHTML=signalsView()}
-  else if(tab===5){v.innerHTML=trackView();const g=document.getElementById("grp");if(g)g.onchange=e=>{grp=e.target.value;render()}}
-  else if(tab===6){
-    const b=D.backtest||{};
-    if(!b.horizons){v.innerHTML='<div class="soon">Backtest not available in this run.</div>';return}
-    v.innerHTML=`<p class="note">This is a historical SIMULATION, not live results. Signals: dip ≥ ${D.thresholds.dip_flag}, quality ≥ ${D.thresholds.strong_quality}. ${b.signals} signals in total.</p>
-    <table><tr><th>After</th><th>Signals</th><th>Average</th><th>Median</th><th>Lost money</th><th>All days avg</th></tr>`+
-    Object.entries(b.horizons).map(([h,x])=>`<tr><td>${h} trading days</td><td>${x.n}</td><td>${fmt(x.signal_mean_pct)}%</td><td>${fmt(x.signal_median_pct)}%</td><td>${fmt(x.signal_pct_negative,1)}%</td><td>${fmt(x.all_days_mean_pct)}%</td></tr>`).join("")+
-    `</table><p class="note">${fmt(b.kept_falling_10pct_within_63d,1)}% of signals fell another 10% or more within 63 trading days.</p><p class="note">${esc(b.assumptions)}</p>`;
-  }else{
-    v.innerHTML=`<p class="note">Settings live in <code>config.json</code> in your GitHub repo (thresholds, watchlist, research channels, signal rules). Changes apply at the next scan.</p>
-    <table>${Object.entries(D.thresholds).map(([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x)}</td></tr>`).join("")}</table>
-    <p class="note">Last scan problems (${D.errors.length}):</p>${D.errors.slice(0,30).map(e=>`<div class="sub">${esc(e)}</div>`).join("")||'<div class="sub">None</div>'}
-    <p class="note">${D.notes.map(esc).join("<br>")}</p>`;
-  }
+  return h+"</article>";
 }
 const lnk=i=>`<div class="sub"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a> · ${esc(i.source)} · <b>${esc(i.tier)}</b> · ${esc((i.date||"").slice(0,10))}</div>`;
 function researchView(){
@@ -140,19 +191,6 @@ function socialView(){
     `<details><summary>Posts (${soc.length})</summary>${soc.map(lnk).join("")||'<p class="sub">No posts retrieved.</p>'}</details><div class="sub">${st}</div></div>`}).join("");
 }
 const lv=(l)=>l?`entry ≤ ${fmt(l.entry_limit,4)} · stop ${fmt(l.stop,4)} (−${l.risk_pct}%) · T1 ${fmt(l.t1,4)} (+${l.pot_t1_pct}%) · T2 ${fmt(l.t2,4)} (+${l.pot_t2_pct}%) · R/R ${l.rr_t1} / ${l.rr_t2} · size ≈ ${l.position_pct}% of capital`:"";
-function signalsView(){
-  if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No signal data yet. Run the scan.")}</div>`;
-  const cls={BUY:"Strong","WATCH":"Watch","NO TRADE":"Avoid"};
-  let h=`<p class="note">Paper trading only. Rule engine ${esc(SG.engine)} · strategy ${esc(SG.strategy_version)}. Confidence is not a probability of profit. Stops are not guaranteed to fill at their price. Not advice.</p>`;
-  const act=SG.signals.filter(s=>s.status!=="CLOSED");
-  h+=`<h3>Live signals (${act.length})</h3>`+(act.map(sigRow).join("")||'<div class="soon">No active BUY signals. Not forcing one is by design.</div>');
-  h+=`<h3>Current assessments (${SG.assessments.length})</h3>`+SG.assessments.map(a=>`<div class="row"><div class="top"><div><span class="nm">${esc(a.name)}</span><div class="sub">${esc(a.class)}</div></div>
-    <span class="v ${cls[a.action]}">${esc(a.action)}</span></div><div class="sc"><span>Confidence <b>${a.confidence}</b></span><span>Dip <b>${Math.round(a.dip)}</b></span><span>Quality <b>${Math.round(a.quality)}</b></span>
-    <span>Past setups +ve <b>${a.hist_entry.score}%</b> (n=${a.hist_entry.n})</span></div>
-    <div class="sub">${esc(a.regime)}</div>`+(a.levels?`<div class="sub">${lv(a.levels)}</div>`:"")+
-    (a.blockers.length?`<div class="flag">Blocked: ${esc(a.blockers.join("; "))}</div>`:"")+(a.missing.length?`<div class="sub">Missing: ${esc(a.missing.join("; "))}</div>`:"")+`</div>`).join("");
-  return h;
-}
 function sigRow(s){
   const o=s.original,cl=s.status==="CLOSED";
   let h=`<div class="row"><div class="top"><div><span class="nm">${esc(o.name)}</span><div class="sub">${esc(s.id)} · ${esc(o.class)} · created ${esc(s.created_ts.slice(0,16).replace("T"," "))} UTC</div></div>
@@ -188,13 +226,98 @@ function trackView(){
   h+=`<p class="note">Manual close or amend: GitHub > Actions > "Manage signal" > Run workflow, and paste the signal ID. The original levels always stay on record. Full raw ledger: <a href="ledger.jsonl">ledger.jsonl</a>.</p>`;
   return h;
 }
-document.getElementById("tabs").innerHTML=TABS.map((t,i)=>`<button role="tab" onclick="tab=${i};render()">${t}</button>`).join("");
+
+function liveView(){
+  if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No signal data yet. Run the scan.")}</div>`;
+  const act=SG.signals.filter(s=>s.status!=="CLOSED");
+  return `<p class="note">Paper trading only · engine ${esc(SG.engine)} · strategy ${esc(SG.strategy_version)}. Confidence is not a probability of profit. Stops are not guaranteed to fill at their price. Not advice.</p>`+
+  (act.map(sigRow).join("")||'<div class="soon"><b>No active BUY signals</b><br>Not forcing a signal is by design. See Assessments for what is being watched and why.</div>');
+}
+function assessView(){
+  if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No data yet.")}</div>`;
+  const cl={BUY:"strong","WATCH":"watch","NO TRADE":"avoid"};
+  return `<p class="note">Every flagged asset gets a call. BUY needs all gates to pass: dip, quality, past similar setups, research confirmation, stable price, acceptable risk/reward.</p>`+
+  (SG.assessments.map(a=>`<article class="asset"><div class="a-top"><div><div class="nm">${esc(a.name)}</div><div class="sub">${esc(a.class)}</div></div><span class="chip ${cl[a.action]}">${esc(a.action)}</span></div>
+  <div class="a-mid"><div class="ringwrap">${ring(a.confidence,qcol(a.confidence),"Conf.")}${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div>
+  <div class="sub" style="margin-left:6px">Past similar setups positive <b>${a.hist_entry.score}%</b> (n=${a.hist_entry.n})</div></div>
+  <div class="sub" style="margin-top:14px">${esc(a.regime)}</div>`+(a.levels?`<div class="sub">${lv(a.levels)}</div>`:"")+
+  (a.blockers.length?`<div class="flag">Blocked: ${esc(a.blockers.join("; "))}</div>`:"")+(a.missing.length?`<div class="sub">Missing: ${esc(a.missing.join("; "))}</div>`:"")+`</article>`).join("")||'<div class="soon">No assets are dumped enough to assess right now.</div>');
+}
+function marketsView(){
+  const classes=["All",...new Set(D.assets.map(a=>a.class))];
+  return `<div class="ctl"><input id="q" type="search" placeholder="Search name or symbol" value="${esc(q)}" aria-label="Search" autocomplete="off">
+  <select id="sortBy" aria-label="Sort"><option value="rank">Best opportunity</option><option value="dip">Biggest dip</option><option value="quality">Highest quality</option><option value="ret30">30-day change</option></select></div>
+  <div class="chips" id="classChips">${classes.map(c=>`<button class="fchip" data-cls="${esc(c)}" aria-pressed="${c===cls}">${esc(c)}</button>`).join("")}</div><div id="list"></div>`;
+}
+function drawList(){
+  const el=$("list");if(!el)return;
+  let list=D.assets.slice();
+  if(sub.markets==="dumps")list=list.filter(a=>a.verdict!=="No dip");
+  if(cls!=="All")list=list.filter(a=>a.class===cls);
+  if(q)list=list.filter(a=>(a.name+" "+a.symbol).toLowerCase().includes(q.toLowerCase()));
+  const key={rank:a=>-(a.dip*a.quality),dip:a=>-a.dip,quality:a=>-a.quality,ret30:a=>a.ret30}[sortBy];
+  list.sort((a,b)=>key(a)-key(b));
+  el.innerHTML=`<div class="note">${list.length} asset${list.length===1?"":"s"}</div>`+(list.slice(0,60).map(a=>assetCard(a,true)).join("")||'<div class="soon">Nothing matches right now.</div>')+(list.length>60?`<div class="note">Showing the first 60. Use search or filters to narrow.</div>`:"");
+}
+function backtestView(){
+  const b=D.backtest||{};
+  if(!b.horizons)return '<div class="soon">Backtest not available in this run.</div>';
+  return `<p class="note">A historical SIMULATION, not live results. Signals: dip ≥ ${D.thresholds.dip_flag}, quality ≥ ${D.thresholds.strong_quality}. ${b.signals} signals in total.</p>
+  <div style="overflow-x:auto"><table><tr><th>After</th><th>Signals</th><th>Average</th><th>Median</th><th>Lost money</th><th>All days avg</th></tr>`+
+  Object.entries(b.horizons).map(([h,x])=>`<tr><td>${h} days</td><td>${x.n}</td><td>${fmt(x.signal_mean_pct)}%</td><td>${fmt(x.signal_median_pct)}%</td><td>${fmt(x.signal_pct_negative,1)}%</td><td>${fmt(x.all_days_mean_pct)}%</td></tr>`).join("")+
+  `</table></div><p class="note">${fmt(b.kept_falling_10pct_within_63d,1)}% of signals fell another 10% or more within 63 trading days.</p><p class="note">${esc(b.assumptions)}</p>`;
+}
+function settingsView(){
+  return `<p class="note">Settings live in <code>config.json</code> in your GitHub repo (thresholds, watchlist, research channels, signal rules). Changes apply at the next scan.</p>
+  <table>${Object.entries(D.thresholds).map(([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x)}</td></tr>`).join("")}</table>
+  <h3>Last scan problems (${D.errors.length})</h3>${D.errors.slice(0,30).map(e=>`<div class="sub">${esc(e)}</div>`).join("")||'<div class="sub">None</div>'}
+  <p class="note">${D.notes.map(esc).join("<br>")}</p>`;
+}
+function kpis(){
+  if(!D){$("kpis").innerHTML="";return}
+  const fl=D.assets.filter(a=>a.verdict!=="No dip").length,st=D.assets.filter(a=>a.verdict==="Strong candidate").length;
+  const lv=SG&&SG.signals?SG.signals.filter(s=>s.status!=="CLOSED").length:"–";
+  const t=(l,v,c)=>`<div class="kpi"><span>${l}</span><b style="${c?`color:${c}`:""}">${v}</b></div>`;
+  $("kpis").innerHTML=t("Scanned",D.assets.length)+t("Dumps",fl,"var(--avoid)")+t("Strong",st,"var(--strong)")+t("Live signals",lv,"var(--accent)");
+}
+function render(){
+  $("tabs").innerHTML=TABS.map(([k,n])=>`<button data-view="${k}" ${k===view?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`).join("");
+  kpis();
+  const v=$("view");
+  if(!D){v.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
+  let seg="";if(SUBS[view])seg=`<div class="seg" role="group">${SUBS[view].map(([k,n])=>`<button data-sub="${k}" aria-pressed="${sub[view]===k}">${n}</button>`).join("")}</div>`;
+  let body="";
+  if(view==="markets")body=marketsView();
+  else if(view==="research")body=sub.research==="news"?researchView():socialView();
+  else if(view==="signals")body=sub.signals==="live"?liveView():assessView();
+  else if(view==="record")body=trackView();
+  else body=sub.more==="backtest"?backtestView():settingsView();
+  v.innerHTML=seg+body;
+  if(view==="markets"){$("sortBy").value=sortBy;drawList()}
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.view){view=t.dataset.view;render();scrollTo(0,0)}
+  else if(t.dataset.sub){sub[view]=t.dataset.sub;render()}
+  else if(t.dataset.cls!==undefined){cls=t.dataset.cls;render()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;drawList()}});
+document.addEventListener("change",e=>{if(e.target.id==="sortBy"){sortBy=e.target.value;drawList()}else if(e.target.id==="grp"){grp=e.target.value;render()}});
 const getj=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([getj("research.json"),getj("signals.json")]).then(([r,s])=>{RS=r||{};SG=s;if(D)render()});
-fetch("latest.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;
-  const hrs=(Date.now()-new Date(j.generated_at))/36e5;
-  document.getElementById("meta").textContent=`${j.assets.length} assets · updated ${j.generated_at.replace("T"," ").slice(0,16)} UTC`+(hrs>12?" · data may be stale":"");
-  render()}).catch(()=>{document.getElementById("meta").textContent="Could not load data";render()});
+function load(){
+  $("refresh").classList.add("spin");
+  return Promise.all([getj("latest.json"),getj("research.json"),getj("signals.json")]).then(([d,r,s])=>{
+    $("refresh").classList.remove("spin");
+    if(!d){$("meta").textContent="Could not load data";return}
+    D=d;RS=r||{};SG=s;
+    const hrs=(Date.now()-new Date(d.generated_at))/36e5;
+    const ago=hrs<1?Math.round(hrs*60)+" min ago":hrs<48?Math.round(hrs)+" h ago":Math.round(hrs/24)+" days ago";
+    $("meta").textContent=`Updated ${ago} · ${d.generated_at.replace("T"," ").slice(0,16)} UTC`+(hrs>12?" · may be stale":"");
+    render();
+  });
+}
+$("refresh").onclick=load;
+render();load();
 </script>
 </body>
 </html>
