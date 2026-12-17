@@ -416,7 +416,8 @@ def main():
                "price": round(h["closes"][-1], 4), "price_date": h["dates"][-1],
                "ret7": d["ret7"], "ret30": d["ret30"], "ret90": d["ret90"], "dd52": d["dd52"],
                "dip": d["score"], "quality": q, "cause": cause, "verdict": v,
-               "price_check": pc, "flags": flags, "nav_premium_pct": prem}
+               "price_check": pc, "flags": flags, "nav_premium_pct": prem,
+               "spark": [round(x, 4) for x in h["closes"][-60:]]}
         if h["currency"] == "USD" and usdinr and a["class"] not in ("Index", "Currency"):
             row["price_inr"] = round(row["price"] * usdinr, 2)
             row["fx_date"] = fx_date
