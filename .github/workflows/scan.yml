@@ -27,5 +27,5 @@ jobs:
           git config user.name "dip-radar"
           git config user.email "dip-radar@users.noreply.github.com"
           git pull --rebase -q || true
-          git add docs/latest.json docs/research.json docs/signals.json docs/ledger.jsonl
+          git add docs/latest.json docs/research.json docs/signals.json docs/ledger.jsonl docs/history.json
           git diff --cached --quiet || (git commit -m "Update data" && git push)
