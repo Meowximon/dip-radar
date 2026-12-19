@@ -258,6 +258,28 @@ def asset_detail(acfg, row, h, rows, assets_by_sym, th):
             "approach": "If you decide to act, consider staging purchases over weeks and sizing so a further 20-30% fall would not hurt you. Not personal advice."}
 
 
+def encode_history(hist, today):
+    """Compact price history for the app's charts: ~3 years weekly + 1 year daily, dates delta-coded
+    (days since 1970), plus the 200-day average for the daily part. Decoded in docs/index.html."""
+    from datetime import date as _d
+    def r(x):
+        return round(x, 4 if x < 10 else (2 if x < 1000 else 1))
+    series = {}
+    for sym, h in hist.items():
+        d, c = h["dates"], h["closes"]
+        if len(c) < 60:
+            continue
+        nd = min(252, len(c))
+        older = range(max(0, len(c) - nd - 780), len(c) - nd, 5)
+        dates = [d[i] for i in older] + d[-nd:]
+        closes = [c[i] for i in older] + c[-nd:]
+        days = [(datetime.strptime(x, "%Y-%m-%d").date() - _d(1970, 1, 1)).days for x in dates]
+        deltas = [days[0]] + [days[i] - days[i - 1] for i in range(1, len(days))]
+        ma = [r(sum(c[j - 199:j + 1]) / 200) if j >= 199 else None for j in range(len(c) - nd, len(c))]
+        series[sym] = {"dd": deltas, "c": [r(x) for x in closes], "ma": ma, "nd": nd}
+    return {"generated_date": today, "series": series}
+
+
 def by_sym_names(by_sym, amap):
     """Rows keyed by symbol, each carrying its display name (used to describe benchmarks)."""
     return {k: dict(v, name=amap[k]["name"]) for k, v in by_sym.items()}
@@ -427,7 +449,7 @@ def main():
     amap = {a["symbol"]: a for a in cfg["assets"]}
     named = by_sym_names(by_sym, amap)
     for r in assets:
-        if r["verdict"] != "No dip":
+        if True:   # every asset gets a detail block so the app's Details tab is never empty
             try:
                 r["detail"] = asset_detail(amap[r["symbol"]], r, hist[r["symbol"]], assets, named, th)
             except Exception as e:
@@ -471,6 +493,19 @@ def main():
     for name, obj in (("latest.json", out), ("research.json", res_out), ("signals.json", sig_out)):
         with open(os.path.join(docs, name), "w") as f:
             json.dump(obj, f, separators=(",", ":"))
+    # chart history is rewritten at most once a day (keeps the repo small)
+    hpath = os.path.join(docs, "history.json")
+    today = now.date().isoformat()
+    try:
+        fresh = os.path.exists(hpath) and json.load(open(hpath)).get("generated_date") == today
+    except Exception:
+        fresh = False
+    if not fresh:
+        try:
+            with open(hpath, "w") as f:
+                json.dump(encode_history(hist, today), f, separators=(",", ":"))
+        except Exception as e:
+            ERRORS.append("history: %s" % e)
     print("assets:", len(assets), "errors:", len(ERRORS))
     for e in ERRORS[:20]:
         print(" -", e)

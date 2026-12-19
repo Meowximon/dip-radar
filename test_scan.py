@@ -91,4 +91,18 @@ class D(unittest.TestCase):
         self.assertTrue(any("Alpha" in x for x in [da["check_next"]]))
         self.assertTrue(da["good_if"] and da["risks"])
 
+class H(unittest.TestCase):
+    def test_history_roundtrip(self):
+        from datetime import date, timedelta
+        n = 1400; d0 = date(2021, 1, 4)
+        dates = [(d0 + timedelta(days=i)).isoformat() for i in range(n)]
+        closes = [100 + i * 0.1 for i in range(n)]
+        out = scan.encode_history({"X": {"dates": dates, "closes": closes}}, "2026-12-18")
+        s = out["series"]["X"]
+        day = 0; dec = []
+        for x in s["dd"]:
+            day += x; dec.append((date(1970, 1, 1) + timedelta(days=day)).isoformat())
+        self.assertEqual(dec[-1], dates[-1]); self.assertEqual(len(dec), len(s["c"])); self.assertEqual(len(s["ma"]), s["nd"])
+        self.assertEqual(dec, sorted(dec)); self.assertAlmostEqual(s["c"][-1], closes[-1], 1); self.assertIsNotNone(s["ma"][-1])
+
 if __name__ == "__main__": unittest.main()
