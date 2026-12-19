@@ -1,0 +1,29 @@
+name: Provider probe
+on:
+  workflow_dispatch: {}      # run it by hand; it never runs on a schedule
+permissions:
+  contents: write
+concurrency:
+  group: dip-radar-data
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python probe.py
+        env:
+          # Optional free keys. Leave the secrets unset to skip those tests.
+          STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          COINGECKO_DEMO_KEY: ${{ secrets.COINGECKO_DEMO_KEY }}
+      - name: Save health file
+        run: |
+          git config user.name "dip-radar"
+          git config user.email "dip-radar@users.noreply.github.com"
+          git pull --rebase -q || true
+          git add docs/provider_health.json
+          git diff --cached --quiet || (git commit -m "Provider probe results" && git push)
