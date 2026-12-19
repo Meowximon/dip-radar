@@ -101,6 +101,49 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .skel{height:150px;border-radius:var(--r);margin-bottom:10px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s infinite}
 @keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* detail sheet + charts */
+body.lock{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.sheet.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sbar{position:sticky;top:0;z-index:2;background:var(--glass);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.sbar .wrap{display:flex;align-items:center;gap:10px;padding:0}
+.hero{padding:16px 0 6px}
+.hero .big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.hero .big small{font-size:14px;color:var(--dim);font-weight:600;margin-left:4px}
+.hero .delta{font-weight:700;font-size:15px;margin-top:2px}
+.hero .when{color:var(--dim);font-size:12.5px;min-height:18px}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 4px 6px;box-shadow:var(--shadow);margin:8px 0}
+.chartbox svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rng{display:flex;gap:4px;padding:4px 8px 0}
+.rng button{flex:1;border:0;background:none;color:var(--dim);font:inherit;font-weight:650;font-size:12.5px;padding:7px 0;border-radius:9px;cursor:pointer}
+.rng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.togs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 8px 4px}
+.tog{border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tog i{width:14px;height:0;border-top:2px solid currentColor;display:inline-block}
+.tog[aria-pressed=true]{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.chart-note{color:var(--faint);font-size:11.5px;padding:2px 10px 6px}
+.qr{display:grid;gap:10px;margin:10px 0}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);border-left:3px solid var(--accent)}
+.qcard h4{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);display:flex;align-items:center;gap:7px}
+.qcard.why{border-left-color:var(--accent)}.qcard.pro{border-left-color:var(--strong)}.qcard.con{border-left-color:var(--avoid)}.qcard.risk{border-left-color:var(--watch)}
+.qcard p{margin:0;font-size:14.5px;line-height:1.45}
+.qcard ul{margin:0;padding-left:18px;font-size:14px}.qcard li{margin:4px 0}
+.meter{display:flex;gap:3px;margin-top:9px;align-items:center;font-size:11.5px;color:var(--dim)}
+.meter b{width:22px;height:5px;border-radius:3px;background:var(--line);display:inline-block}
+.meter b.on{background:var(--accent)}.meter span{margin-left:6px}
+.more{width:100%;border:1px solid var(--line);background:var(--card);color:var(--accent);font:inherit;font-weight:650;padding:12px;border-radius:14px;cursor:pointer;margin:2px 0 8px}
+.verdictbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.verdictbar .t{flex:1;font-size:14px}
+.sbody details{border-top:0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;margin:8px 0}
+.srcfilter{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+.src .sub a{font-weight:600}
+.tier{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--dim);margin-left:4px}
+.asset[data-open]{cursor:pointer}.asset[data-open]:active{transform:scale(.995)}
+.go{color:var(--faint);font-size:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.pc{display:flex;gap:10px}.pc span{font-size:12px;font-weight:650}
+.pc .p{color:var(--strong)}.pc .c{color:var(--avoid)}
+.row[data-open]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -110,6 +153,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <button class="iconbtn" id="refresh" aria-label="Refresh data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
 </div></header>
 <div class="wrap"><div id="kpis"></div><main id="view"></main></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Asset detail"><div class="sbar"><div class="wrap"><button class="iconbtn" data-close="1" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="grow" id="sTitle"></div></div></div><div class="wrap" id="sBody"></div></div>
 <nav class="tabbar" aria-label="Sections"><div id="tabs"></div></nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -133,31 +177,17 @@ function spark(a){if(!a||a.length<3)return'<div class="spark"></div>';const lo=M
  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="color:${col}" aria-hidden="true"><path d="${line}L${W},${H}L0,${H}Z" fill="currentColor" opacity=".13"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
 const qcol=x=>x>=60?"var(--strong)":x>=45?"var(--watch)":"var(--avoid)";
 
-function assetCard(a,withDetail){
-  const pc=a.price_check||{};
-  const chk=pc.status==="ok"?`2 sources agree (${pc.diff_pct}%)`:pc.status==="mismatch"?`<b>sources disagree</b>: ${fmt(a.price,2)} vs ${fmt(pc.other,2)}`:"1 source";
-  const inr=a.price_inr?` · ≈ ₹${fmt(a.price_inr)}`:"";
-  let h=`<article class="asset"><div class="a-top"><div><div class="nm">${esc(a.name)}</div><div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div></div>
+function assetCard(a){
+  const pc=a.price_check||{},r=RS[a.symbol],q=quick(a);
+  const chk=pc.status==="ok"?"2 sources agree":pc.status==="mismatch"?"<b>sources disagree</b>":"1 source";
+  let h=`<article class="asset" data-open="${esc(a.symbol)}" tabindex="0" role="button" aria-label="Open ${esc(a.name)}"><div class="a-top"><div><div class="nm">${esc(a.name)}</div><div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div></div>
   <div><div class="px num">${fmt(a.price,a.price<10?4:2)} <span class="sub">${esc(a.currency)}</span></div><div class="chg ${a.ret30<0?"down":"up"}">${a.ret30>0?"+":""}${a.ret30}% <span class="sub">30d</span></div></div></div>
   <div class="a-mid">${spark(a.spark)}<div class="ringwrap">${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div></div>
-  <div class="tags"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><span class="chip none">${esc(a.cause)}</span></div>
-  <div class="sub num">7d ${a.ret7}% · 90d ${a.ret90}% · ${a.dd52}% from 52w high</div>
-  <div class="sub num">${esc(a.price_date)}${inr} · ${chk}</div>`;
-  (a.flags||[]).forEach(f=>h+=`<div class="flag">${esc(f)}</div>`);
-  if(a.why)h+=`<div class="why"><b>Why:</b> ${esc(a.why)}</div>`;
-  if(withDetail&&a.detail){const r=a.detail,x=RS[a.symbol];
-    h+=`<details><summary>Detail for ${esc(a.name)}</summary><p><b>Facts from its own prices</b></p>${r.facts.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
-    <p><b>What would make it look good</b></p>${r.good_if.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
-    <p><b>Risks</b></p>${r.risks.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("")}
-    <p><b>Check next.</b> ${esc(r.check_next)}</p>`;
-    if(x){h+=`<p><b>From the news and social research</b></p><p class="sub">${esc(x.why.headline)}</p>`;
-      (x.why.drivers||[]).forEach(d=>{h+=`<p class="sub"><b>${esc(d.theme)}</b> (${esc(d.evidence)} evidence, ${d.n_sources} source${d.n_sources===1?"":"s"})</p>`+d.examples.map(lnk).join("")});
-      if(x.pros.length)h+=`<p class="sub"><b>Pros</b></p>`+x.pros.slice(0,3).map(lnk).join("");
-      if(x.cons.length)h+=`<p class="sub"><b>Cons</b></p>`+x.cons.slice(0,3).map(lnk).join("");
-      if(!x.items.length)h+=`<p class="sub">No headlines were found. Open Research and check channel status.</p>`;}
-    else h+=`<p class="sub">No news or social research was collected for this asset in the last scan.</p>`;
-    h+=`<p class="sub">${esc(r.approach)}</p></details>`;}
-  return h+"</article>";
+  <div class="tags"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><span class="chip none">${esc(a.cause)}</span></div>`;
+  if(a.verdict!=="No dip")h+=`<div class="why">${esc(q.why)}</div>`;
+  (a.flags||[]).slice(0,1).forEach(f=>h+=`<div class="flag">${esc(clip(f,110))}</div>`);
+  h+=`<div class="go"><span class="pc">${r?`<span class="p">▲ ${r.pros.length}</span><span class="c">▼ ${r.cons.length}</span>`:""}<span class="sub num">${esc(a.price_date)} · ${chk}</span></span><span>Chart &amp; details ›</span></div></article>`;
+  return h;
 }
 const lnk=i=>`<div class="sub"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a> · ${esc(i.source)} · <b>${esc(i.tier)}</b> · ${esc((i.date||"").slice(0,10))}</div>`;
 function researchView(){
@@ -166,7 +196,7 @@ function researchView(){
   const rows=D.assets.filter(a=>RS[a.symbol]).sort((a,b)=>b.dip-a.dip);
   return '<p class="note">Reasons come from keyword reading of headlines and posts. They are evidence to check, not proof. Open each link.</p>'+rows.map(a=>{
     const r=RS[a.symbol],w=r.why;
-    let h=`<div class="row"><div class="top"><div><span class="nm">${esc(a.name)}</span><div class="sub">${esc(a.class)} · dip ${Math.round(a.dip)} · ${esc(a.verdict)}</div></div><div class="drop">${a.ret30}% 30d</div></div>
+    let h=`<div class="row" data-open="${esc(a.symbol)}"><div class="top"><div><span class="nm">${esc(a.name)}</span><div class="sub">${esc(a.class)} · dip ${Math.round(a.dip)} · ${esc(a.verdict)}</div></div><div class="drop">${a.ret30}% 30d</div></div>
     <p><b>Why it is dumping.</b> ${esc(w.headline)}</p>`;
     (w.drivers||[]).forEach(d=>{h+=`<div class="sub"><b>${esc(d.theme)}</b> · ${d.n_sources} source(s) · ${esc(d.evidence)} evidence</div>`+d.examples.map(lnk).join("")});
     if(w.red_flags.length)h+=`<div class="flag">Red-flag words in headlines: ${esc(w.red_flags.join(", "))}</div>`;
@@ -193,7 +223,7 @@ function socialView(){
 const lv=(l)=>l?`entry ≤ ${fmt(l.entry_limit,4)} · stop ${fmt(l.stop,4)} (−${l.risk_pct}%) · T1 ${fmt(l.t1,4)} (+${l.pot_t1_pct}%) · T2 ${fmt(l.t2,4)} (+${l.pot_t2_pct}%) · R/R ${l.rr_t1} / ${l.rr_t2} · size ≈ ${l.position_pct}% of capital`:"";
 function sigRow(s){
   const o=s.original,cl=s.status==="CLOSED";
-  let h=`<div class="row"><div class="top"><div><span class="nm">${esc(o.name)}</span><div class="sub">${esc(s.id)} · ${esc(o.class)} · created ${esc(s.created_ts.slice(0,16).replace("T"," "))} UTC</div></div>
+  let h=`<div class="row" data-open="${esc(o.symbol)}"><div class="top"><div><span class="nm">${esc(o.name)}</span><div class="sub">${esc(s.id)} · ${esc(o.class)} · created ${esc(s.created_ts.slice(0,16).replace("T"," "))} UTC</div></div>
   <span class="v ${cl?(s.net_return>0?"Strong":"Avoid"):"Watch"}">${cl?esc(s.close_reason)+(s.net_return!=null?" "+(s.net_return>0?"+":"")+s.net_return+"%":""):esc(s.live_status||s.status)}</span></div>
   <div class="sub">${lv(o)}</div><div class="sub">Current stop ${fmt(s.stop,4)}${s.stop!==o.stop?` (original ${fmt(o.stop,4)})`:""} · confidence ${o.confidence} · ${esc(o.expected_hold_days)} · price sources: ${esc((o.price_check||{}).status)}</div>`;
   if(!cl&&s.last_price)h+=`<div class="sub">Last ${fmt(s.last_price,4)} on ${esc(s.last_price_date)}${s.unrealised_pct!=null?` · open P/L ${s.unrealised_pct}%`:""}</div>`;
@@ -213,7 +243,7 @@ const mrow=(k,m)=>`<tr><td>${esc(k)}</td><td>${m.total}</td><td>${m.open}</td><t
 function trackView(){
   if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No data yet.")}</div>`;
   const M=SG.metrics,a=M.all;
-  let h=`<p class="note">Every signal is kept, including losers, ambiguous, expired and cancelled ones. Ledger: ${SG.ledger.events} events · ${SG.ledger.verified?"hash chain verified":"<b>VERIFICATION FAILED</b>"} · live paper signals only (not backtests).</p>
+  let h=`<div class="chartbox"><div class="sub" style="padding:6px 10px 0">Equity curve of closed paper signals (start 100)</div><div class="hero" style="padding:4px 10px 0"><div class="delta num" id="eqHead"></div></div><div id="eqBox"></div></div><p class="note">Every signal is kept, including losers, ambiguous, expired and cancelled ones. Ledger: ${SG.ledger.events} events · ${SG.ledger.verified?"hash chain verified":"<b>VERIFICATION FAILED</b>"} · live paper signals only (not backtests).</p>
   <div class="sc"><span>Total <b>${a.total}</b></span><span>Open <b>${a.open}</b></span><span>Won <b>${a.winners}</b></span><span>Lost <b>${a.losers}</b></span><span>Expired/cancelled <b>${a.expired_or_cancelled}</b></span><span>Ambiguous <b>${a.ambiguous}</b></span></div>
   <div class="sc"><span>Win rate <b>${fmt(a.win_rate_pct,1)}%</b></span><span>Profit factor <b>${fmt(a.profit_factor)}</b></span><span>Expectancy <b>${fmt(a.expectancy_pct)}%</b></span><span>Cumulative <b>${fmt(a.cumulative_net_return_pct)}%</b></span><span>Max drawdown <b>${fmt(a.max_drawdown_pct)}%</b></span></div>
   <p class="note">${a.closed_trades?"":"No closed trades yet, so these figures are empty. Judge the AI only after many closed signals."} ${esc(a.note)}</p>
@@ -225,6 +255,157 @@ function trackView(){
   h+=`<h3>Signal ledger (${SG.signals.length})</h3>`+(SG.signals.map(sigRow).join("")||'<div class="soon">No signals recorded yet.</div>');
   h+=`<p class="note">Manual close or amend: GitHub > Actions > "Manage signal" > Run workflow, and paste the signal ID. The original levels always stay on record. Full raw ledger: <a href="ledger.jsonl">ledger.jsonl</a>.</p>`;
   return h;
+}
+
+/* ---------- chart system ---------- */
+let uid=0,H=null,HC={},cur=null;
+const clip=(s,n=110)=>{s=String(s||"");return s.length>n?s.slice(0,n-1).trimEnd()+"…":s};
+const isoDay=d=>new Date(d*864e5).toISOString().slice(0,10);
+const nf=v=>Math.abs(v)>=1000?v.toLocaleString(undefined,{maximumFractionDigits:0}):Math.abs(v)>=100?v.toFixed(1):Math.abs(v)>=10?v.toFixed(2):v.toFixed(3);
+function niceTicks(lo,hi,n=4){const span=hi-lo||1,s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),nm=s0/mag,st=(nm<1.5?1:nm<3?2:nm<7?5:10)*mag,out=[];
+  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+function drawChart(el,o){
+  const pts=o.pts;if(!pts||pts.length<2){el.innerHTML='<div class="soon">Not enough data to chart yet.</div>';return}
+  const W=Math.max(300,Math.round(el.clientWidth||340)),Ht=o.h||230,pl=8,pr=50,pt=12,pb=24,pw=W-pl-pr,ph=Ht-pt-pb;
+  let lo=Infinity,hi=-Infinity;const eat=v=>{if(v!=null&&isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}};
+  pts.forEach(p=>eat(p.v));(o.ma||[]).forEach(eat);(o.lines||[]).forEach(l=>eat(l.y));
+  const pad=(hi-lo)*.07||1;lo-=pad;hi+=pad;
+  const x0=pts[0].x,x1=pts[pts.length-1].x,X=x=>pl+(x-x0)/((x1-x0)||1)*pw,Y=v=>pt+(1-(v-lo)/(hi-lo))*ph;
+  const up=pts[pts.length-1].v>=pts[0].v,col=o.color||(up?"var(--strong)":"var(--avoid)"),id="g"+(++uid);
+  const line="M"+pts.map(p=>X(p.x).toFixed(1)+","+Y(p.v).toFixed(1)).join("L");
+  let s=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(o.label||"Price chart")}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
+  niceTicks(lo,hi).forEach(t=>{const y=Y(t).toFixed(1);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1" opacity=".7"/><text x="${W-pr+6}" y="${+y+4}" font-size="10.5" fill="var(--faint)">${nf(t)}</text>`});
+  const n=pts.length;[0,1,2,3].forEach(i=>{const idx=Math.round(i*(n-1)/3),p=pts[idx],an=i===0?"start":i===3?"end":"middle";
+    s+=`<text x="${X(p.x).toFixed(1)}" y="${Ht-6}" font-size="10.5" fill="var(--faint)" text-anchor="${an}">${esc(o.fmtX(p))}</text>`});
+  if(o.fill!==false)s+=`<path d="${line}L${X(x1).toFixed(1)},${pt+ph}L${pl},${pt+ph}Z" fill="url(#${id})"/>`;
+  (o.lines||[]).forEach(l=>{const y=Y(l.y).toFixed(1);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${l.color}" stroke-width="1.3" stroke-dasharray="${l.dash||"5 4"}"/><text x="${pl+4}" y="${+y-4}" font-size="10.5" font-weight="700" fill="${l.color}">${esc(l.label)} ${nf(l.y)}</text>`});
+  if(o.ma){let seg="",open=false;o.ma.forEach((v,i)=>{if(v==null){open=false;return}seg+=(open?"L":"M")+X(pts[i].x).toFixed(1)+","+Y(v).toFixed(1);open=true});
+    if(seg)s+=`<path d="${seg}" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3" opacity=".9"/>`}
+  s+=`<path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const lp=pts[n-1];s+=`<circle cx="${X(lp.x).toFixed(1)}" cy="${Y(lp.v).toFixed(1)}" r="3.5" fill="${col}"/>`;
+  s+=`<g class="xh" visibility="hidden"><line y1="${pt}" y2="${pt+ph}" stroke="var(--dim)" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="var(--bg)" stroke="${col}" stroke-width="2.5"/>
+  <g class="tip"><rect rx="8" width="118" height="38" fill="var(--card2)" stroke="var(--line)"/><text class="t1" x="9" y="16" font-size="11" fill="var(--dim)"></text><text class="t2" x="9" y="31" font-size="12.5" font-weight="700" fill="var(--ink)"></text></g></g></svg>`;
+  el.innerHTML=s;
+  if(!el.querySelector)return;
+  const svg=el.querySelector("svg"),xh=svg.querySelector(".xh"),vl=xh.querySelector("line"),dot=xh.querySelector("circle"),tip=xh.querySelector(".tip"),t1=tip.querySelector(".t1"),t2=tip.querySelector(".t2");
+  const at=ev=>{const r=svg.getBoundingClientRect(),cx=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)*W/r.width;
+    let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;X(pts[m].x)<cx?a=m:b=m}const i=Math.abs(X(pts[a].x)-cx)<Math.abs(X(pts[b].x)-cx)?a:b,p=pts[i],px=X(p.x),py=Y(p.v);
+    xh.setAttribute("visibility","visible");vl.setAttribute("x1",px);vl.setAttribute("x2",px);dot.setAttribute("cx",px);dot.setAttribute("cy",py);
+    const tx=px>W/2?px-126:px+8;tip.setAttribute("transform",`translate(${Math.max(pl,Math.min(W-pr-110,tx))},${pt+2})`);
+    t1.textContent=o.fmtX(p);const ch=(p.v/pts[0].v-1)*100;t2.textContent=nf(p.v)+"  "+(ch>=0?"+":"")+ch.toFixed(1)+"%";o.onMove&&o.onMove(p,ch)};
+  const off=()=>{xh.setAttribute("visibility","hidden");o.onMove&&o.onMove(null)};
+  svg.addEventListener("pointerdown",at);svg.addEventListener("pointermove",at);["pointerup","pointerleave","pointercancel"].forEach(e=>svg.addEventListener(e,off));
+}
+async function loadHist(){if(H)return H;H=await getj("history.json")||{series:{}};HC={};return H}
+function series(sym){
+  if(HC[sym])return HC[sym];const s=H&&H.series&&H.series[sym],a=D.assets.find(x=>x.symbol===sym);let out;
+  if(s){let day=0;const pts=s.dd.map((d,i)=>{day+=d;return{x:day,v:s.c[i],d:isoDay(day)}});
+    const ma=pts.map((p,i)=>{const j=i-(pts.length-s.nd);return j>=0?s.ma[j]:null});
+    const dly=pts.slice(-s.nd).map(p=>p.v);out={pts,ma,hi52:Math.max(...dly),lo52:Math.min(...dly),real:true};
+    if(a&&a.price_date>pts[pts.length-1].d){const x=Math.round(new Date(a.price_date)/864e5);pts.push({x,v:a.price,d:a.price_date});ma.push(null)}}
+  else if(a&&a.spark){const n=a.spark.length;out={pts:a.spark.map((v,i)=>({x:i,v,d:(n-1-i)+" days ago"})),ma:null,hi52:null,lo52:null,real:false}}
+  return HC[sym]=out;
+}
+const levelsFor=sym=>{const s=SG&&SG.signals&&SG.signals.find(x=>x.original.symbol===sym&&x.status!=="CLOSED");
+  if(s){const o=s.original;return{src:"Live signal",entry:o.entry_limit,stop:s.stop,t1:s.t1,t2:s.t2}}
+  const a=SG&&SG.assessments&&SG.assessments.find(x=>x.symbol===sym&&x.levels);return a?{src:"Assessment ("+a.action+")",entry:a.levels.entry_limit,stop:a.levels.stop,t1:a.levels.t1,t2:a.levels.t2}:null};
+function drawSheetChart(){
+  if(!cur)return;const el=$("chartBox");if(!el)return;const S=series(cur.sym);
+  if(!S){el.innerHTML='<div class="soon">No price history for this asset.</div>';return}
+  const days={"1M":31,"3M":92,"6M":183,"1Y":366,"3Y":1100}[cur.range],last=S.pts[S.pts.length-1].x;let idx=[];
+  S.pts.forEach((p,i)=>{if(!S.real||p.x>=last-days)idx.push(i)});if(idx.length<2)idx=S.pts.map((_,i)=>i);
+  const pts=idx.map(i=>S.pts[i]),ma=S.ma&&cur.tog.ma&&days<=366?idx.map(i=>S.ma[i]):null,lines=[];
+  if(S.real&&cur.tog.r52){lines.push({y:S.hi52,label:"52w high",color:"var(--faint)",dash:"2 4"},{y:S.lo52,label:"52w low",color:"var(--faint)",dash:"2 4"})}
+  const lv=levelsFor(cur.sym);
+  if(lv&&cur.tog.lv)lines.push({y:lv.entry,label:"Entry",color:"var(--accent)"},{y:lv.stop,label:"Stop",color:"var(--avoid)"},{y:lv.t1,label:"T1",color:"var(--strong)"},{y:lv.t2,label:"T2",color:"var(--strong)",dash:"2 4"});
+  const a=D.assets.find(x=>x.symbol===cur.sym),cc=a.currency;
+  const head=(p,ch)=>{const q=p||pts[pts.length-1],c=p?ch:(q.v/pts[0].v-1)*100;
+    $("heroPx").innerHTML=nf(q.v)+`<small>${esc(cc)}</small>`;$("heroDelta").innerHTML=`<span class="${c<0?"down":"up"}">${c>=0?"+":""}${c.toFixed(2)}%</span> <span class="sub">${p?"":"over "+cur.range}</span>`;
+    $("heroWhen").textContent=p?q.d:"Latest "+q.d};
+  head(null);drawChart(el,{pts,ma,lines,fmtX:p=>S.real?p.d.slice(S.real&&days>366?2:5):p.d,label:a.name+" price",onMove:head});
+  $("chartNote").textContent=S.real?"Drag across the chart to read any date. Daily data for 1 year, weekly beyond.":"Full history appears after the next daily scan. Showing the last 60 days.";
+}
+function quick(a){
+  const r=RS[a.symbol],d=a.detail||{};const dr=r&&r.why&&r.why.drivers&&r.why.drivers[0];
+  const nodip=a.verdict==="No dip";
+  const why=nodip?`Not dumped right now: it moved ${a.ret30>0?"+":""}${a.ret30}% over 30 days, inside its normal range.`:dr?`Mainly ${dr.theme.toLowerCase()} (${dr.n_sources} source${dr.n_sources===1?"":"s"}, ${dr.evidence} evidence).`:
+    (a.cause==="Market-wide"?"Part of a broad market fall. No company-specific reason found.":a.cause==="Market-level move"?"A move in the market itself, not one company.":"No clear news reason found. The fall looks price-driven.");
+  const pros=[...(d.good_if||[]).slice(0,2).map(t=>clip(t,120))];if(r&&r.pros[0])pros.push(clip(r.pros[0].title,100)+" ("+r.pros[0].source+")");
+  const cons=[];if(r)r.cons.slice(0,2).forEach(c=>cons.push(clip(c.title,100)+" ("+c.source+")"));
+  const risks=[...(d.risks||[]).slice(0,3).map(t=>clip(t,120))];
+  const n=r?new Set(r.items.map(i=>i.domain)).size:0,lvl=n>=5?4:n>=3?3:n>=1?2:0;
+  return{why,pros:pros.length?pros:["Nothing in the data clearly supports a recovery yet."],cons:cons.length?cons:["No negative headlines found in the last scan."],risks:risks.length?risks:["No specific warning signs in the price data."],n,lvl,
+    evidence:["No news found","Thin","Moderate","","Strong"][lvl===0?0:lvl===2?1:lvl===3?2:4]};
+}
+const ul=a=>"<ul>"+a.map(t=>`<li>${esc(t)}</li>`).join("")+"</ul>";
+function summaryTab(a){
+  const q=quick(a),asm=SG&&SG.assessments&&SG.assessments.find(x=>x.symbol===a.symbol);
+  return `<div class="verdictbar"><div class="ringwrap">${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div>
+  <div class="t"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><div class="sub" style="margin-top:6px">${esc(a.cause)}.${asm?` Signal call: <b>${esc(asm.action)}</b>.`:""}</div></div></div>
+  <div class="qr"><div class="qcard why"><h4>${a.verdict==="No dip"?"Status":"Why it fell"}</h4><p>${esc(q.why)}</p>${a.verdict==="No dip"?"":`<div class="meter">${[1,2,3,4].map(i=>`<b class="${i<=q.lvl?"on":""}"></b>`).join("")}<span>${esc(q.evidence)} · ${q.n} source${q.n===1?"":"s"}</span></div>`}</div>
+  <div class="qcard pro"><h4>Pros</h4>${ul(q.pros)}</div><div class="qcard con"><h4>Cons</h4>${ul(q.cons)}</div><div class="qcard risk"><h4>Risks</h4>${ul(q.risks)}</div></div>
+  <p class="note"><b>Check next:</b> ${esc((a.detail||{}).check_next||"Confirm the price on a second source and read recent news.")}</p>
+  <button class="more" data-stab="details">See full details</button><p class="note">Research only. Not advice. Reasons come from keyword reading of headlines.</p>`;
+}
+function detailsTab(a){
+  const d=a.detail||{facts:[],good_if:[],risks:[]},r=RS[a.symbol],li=l=>l.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("");
+  let h=`<details open><summary>Price facts</summary>${li(d.facts||[])}</details><details open><summary>What would make it look good</summary>${li(d.good_if||[])}</details><details open><summary>Risks</summary>${li(d.risks||[])}</details>`;
+  if(r){h+=`<details open><summary>What the news says (${r.items.filter(i=>i.channel==="news").length})</summary><p class="sub">${esc(r.why.headline)}</p>`;
+    (r.why.drivers||[]).forEach(x=>{h+=`<p><b>${esc(x.theme)}</b> <span class="sub">${esc(x.evidence)} evidence, ${x.n_sources} source${x.n_sources===1?"":"s"}</span></p>`+x.examples.map(lnk).join("")});
+    if(r.why.red_flags.length)h+=`<div class="flag">Red-flag words: ${esc(r.why.red_flags.join(", "))}</div>`;if(r.why.disagreement)h+=`<p class="sub">${esc(r.why.disagreement)}</p>`;h+="</details>";
+    h+=`<details><summary>All pros (${r.pros.length})</summary>${r.pros.map(lnk).join("")||'<p class="sub">None found.</p>'}</details><details><summary>All cons (${r.cons.length})</summary>${r.cons.map(lnk).join("")||'<p class="sub">None found.</p>'}</details>`;
+    const s=r.social;h+=`<details><summary>Social mood (${s.n} posts)</summary><p class="sub">${esc(s.note||"")}</p>${s.bullish_pct!=null?`<p class="sub">Bullish ${s.bullish_pct}% of tagged posts.</p>`:""}${(s.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join("")}</details>`;
+    if(r.ai_summary)h+=`<details><summary>AI summary (unverified)</summary><p>${esc(r.ai_summary.why||"")}</p><p class="sub">${esc(r.ai_summary.label||"")}</p></details>`;
+  }else h+=`<p class="note">No news or social research was collected for this asset in the last scan.</p>`;
+  if(d.own_history)h+=`<details><summary>Its own history</summary><p class="sub">${d.own_history.n} past falls this deep: next 63 days positive ${d.own_history.pct_positive}% (median ${d.own_history.median_pct}%).</p></details>`;
+  return h+`<p class="note">${esc(d.approach||"")}</p>`;
+}
+function sourcesTab(a){
+  const r=RS[a.symbol];if(!r||!r.items.length)return '<div class="soon">No sources collected for this asset.</div>';
+  const tiers=["All",...new Set(r.items.map(i=>i.tier))],f=cur.srcf||"All";
+  return `<div class="srcfilter">${tiers.map(t=>`<button class="fchip" data-srcf="${esc(t)}" aria-pressed="${t===f}">${esc(t)}</button>`).join("")}</div>`+
+  r.items.filter(i=>f==="All"||i.tier===f).map(i=>`<div class="src"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a><div class="sub">${esc(i.source)}<span class="tier">${esc(i.tier)}</span> · ${esc((i.date||"").slice(0,10))} · ${i.stance>0?"positive":i.stance<0?"negative":"neutral"}</div></div>`).join("")+
+  `<p class="sub">${Object.entries(r.channel_status).map(([k,x])=>esc(k)+": "+esc(x)).join(" · ")}</p>`;
+}
+function signalTab(a){
+  if(!SG||SG.error)return '<div class="soon">No signal data yet.</div>';
+  const live=SG.signals.filter(s=>s.original.symbol===a.symbol),asm=SG.assessments.find(x=>x.symbol===a.symbol);
+  let h="";if(asm){const cl={BUY:"strong",WATCH:"watch","NO TRADE":"avoid"}[asm.action];
+    h+=`<div class="asset"><div class="a-top"><div class="nm">Current call</div><span class="chip ${cl}">${esc(asm.action)}</span></div><div class="sub" style="margin-top:8px">Confidence ${asm.confidence} · past similar setups positive ${asm.hist_entry.score}% (n=${asm.hist_entry.n}) · ${esc(asm.regime)}</div>`+
+    (asm.levels?`<div class="sub" style="margin-top:6px">${lv(asm.levels)}</div>`:"")+(asm.blockers.length?`<div class="flag">Blocked: ${esc(asm.blockers.join("; "))}</div>`:"")+(asm.missing.length?`<div class="sub" style="margin-top:6px">Missing: ${esc(asm.missing.join("; "))}</div>`:"")+`</div>`}
+  if(live.length)h+=`<h3>Signals on this asset</h3>`+live.map(sigRow).join("");
+  return h||'<div class="soon">Not flagged for a signal right now. Signals only appear for sizeable dips that pass every gate.</div>';
+}
+function renderSheetBody(){
+  const a=D.assets.find(x=>x.symbol===cur.sym),t=cur.tab,body={summary:summaryTab,details:detailsTab,sources:sourcesTab,signal:signalTab}[t](a);
+  $("sTabs").innerHTML=[["summary","Summary"],["details","Details"],["sources","Sources"],["signal","Signal"]].map(([k,n])=>`<button data-stab="${k}" aria-pressed="${t===k}">${n}</button>`).join("");
+  $("sTab").innerHTML=body;
+}
+function renderSheet(){
+  const a=D.assets.find(x=>x.symbol===cur.sym),lvx=levelsFor(cur.sym),S=cur.range;
+  $("sTitle").innerHTML=`<div class="nm" style="font-size:15px">${esc(a.name)}</div><div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div>`;
+  $("sBody").innerHTML=`<div class="hero"><div class="big num" id="heroPx"></div><div class="delta num" id="heroDelta"></div><div class="when" id="heroWhen"></div></div>
+  <div class="chartbox"><div class="rng" role="group" aria-label="Range">${["1M","3M","6M","1Y","3Y"].map(r=>`<button data-range="${r}" aria-pressed="${r===S}">${r}</button>`).join("")}</div><div id="chartBox"></div>
+  <div class="togs"><button class="tog" data-tog="ma" aria-pressed="${cur.tog.ma}"><i style="color:var(--accent);border-top-style:dashed"></i>200-day avg</button><button class="tog" data-tog="r52" aria-pressed="${cur.tog.r52}"><i style="color:var(--faint);border-top-style:dotted"></i>52-week range</button>${lvx?`<button class="tog" data-tog="lv" aria-pressed="${cur.tog.lv}"><i style="color:var(--strong)"></i>${esc(lvx.src)} levels</button>`:""}</div>
+  <div class="chart-note" id="chartNote"></div></div><div class="seg" id="sTabs" role="group"></div><div id="sTab" class="sbody"></div>`;
+  renderSheetBody();drawSheetChart();
+}
+async function openAsset(sym){
+  if(!D)return;cur={sym,range:"6M",tab:"summary",tog:{ma:true,r52:false,lv:true},srcf:"All"};
+  $("sheet").classList.add("open");document.body.classList.add("lock");$("sheet").scrollTop=0;renderSheet();
+  if(typeof history!=="undefined"&&history.pushState)history.pushState({s:1},"");
+  if(!H){await loadHist();if(cur&&cur.sym===sym)drawSheetChart()}
+}
+function closeSheet(fromPop){$("sheet").classList.remove("open");document.body.classList.remove("lock");cur=null;
+  if(!fromPop&&typeof history!=="undefined"&&history.state&&history.state.s)history.back()}
+function drawEquity(){
+  const el=$("eqBox");if(!el||!SG||!SG.signals)return;
+  const done=SG.signals.filter(s=>s.status==="CLOSED"&&s.fill!=null&&s.net_return!=null).sort((a,b)=>a.closed_date<b.closed_date?-1:1);
+  if(!done.length){el.innerHTML='<div class="soon">The equity curve appears after the first closed signal. No past results are invented.</div>';return}
+  let eq=100;const first=Math.round(new Date(done[0].fill_date)/864e5),pts=[{x:first,v:100,d:done[0].fill_date}];
+  done.forEach(s=>{eq*=1+s.net_return/100*s.original.position_pct/100;pts.push({x:Math.round(new Date(s.closed_date)/864e5),v:+eq.toFixed(3),d:s.closed_date})});
+  drawChart(el,{pts,lines:[{y:100,label:"Start",color:"var(--faint)",dash:"2 4"}],fmtX:p=>p.d.slice(2),h:200,label:"Equity curve",onMove:p=>{$("eqHead").textContent=p?`${p.d}: ${nf(p.v)}`:`Latest: ${nf(pts[pts.length-1].v)} (start 100)`}});
+  $("eqHead").textContent=`Latest: ${nf(pts[pts.length-1].v)} (start 100)`;
 }
 
 function liveView(){
@@ -257,7 +438,7 @@ function drawList(){
   if(q)list=list.filter(a=>(a.name+" "+a.symbol).toLowerCase().includes(q.toLowerCase()));
   const key={rank:a=>-(a.dip*a.quality),dip:a=>-a.dip,quality:a=>-a.quality,ret30:a=>a.ret30}[sortBy];
   list.sort((a,b)=>key(a)-key(b));
-  el.innerHTML=`<div class="note">${list.length} asset${list.length===1?"":"s"}</div>`+(list.slice(0,60).map(a=>assetCard(a,true)).join("")||'<div class="soon">Nothing matches right now.</div>')+(list.length>60?`<div class="note">Showing the first 60. Use search or filters to narrow.</div>`:"");
+  el.innerHTML=`<div class="note">${list.length} asset${list.length===1?"":"s"}</div>`+(list.slice(0,60).map(a=>assetCard(a)).join("")||'<div class="soon">Nothing matches right now.</div>')+(list.length>60?`<div class="note">Showing the first 60. Use search or filters to narrow.</div>`:"");
 }
 function backtestView(){
   const b=D.backtest||{};
@@ -294,9 +475,18 @@ function render(){
   else body=sub.more==="backtest"?backtestView():settingsView();
   v.innerHTML=seg+body;
   if(view==="markets"){$("sortBy").value=sortBy;drawList()}
+  if(view==="record")drawEquity();
 }
 document.addEventListener("click",e=>{
+  if(e.target.closest("a,summary"))return;
+  const op=e.target.closest("[data-open]");
+  if(op&&!e.target.closest("button,details")){openAsset(op.dataset.open);return}
   const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.close){closeSheet();return}
+  if(cur&&t.dataset.range){cur.range=t.dataset.range;document.querySelectorAll&&document.querySelectorAll("[data-range]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.range===cur.range));drawSheetChart();return}
+  if(cur&&t.dataset.tog){cur.tog[t.dataset.tog]=!cur.tog[t.dataset.tog];t.setAttribute("aria-pressed",cur.tog[t.dataset.tog]);drawSheetChart();return}
+  if(cur&&t.dataset.stab){cur.tab=t.dataset.stab;renderSheetBody();return}
+  if(cur&&t.dataset.srcf){cur.srcf=t.dataset.srcf;renderSheetBody();return}
   if(t.dataset.view){view=t.dataset.view;render();scrollTo(0,0)}
   else if(t.dataset.sub){sub[view]=t.dataset.sub;render()}
   else if(t.dataset.cls!==undefined){cls=t.dataset.cls;render()}
@@ -317,6 +507,8 @@ function load(){
   });
 }
 $("refresh").onclick=load;
+window.addEventListener&&window.addEventListener("popstate",()=>{if(cur)closeSheet(true)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closeSheet();if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.open){e.preventDefault();openAsset(e.target.dataset.open)}});
 render();load();
 </script>
 </body>
