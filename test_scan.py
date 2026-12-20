@@ -105,4 +105,90 @@ class H(unittest.TestCase):
         self.assertEqual(dec[-1], dates[-1]); self.assertEqual(len(dec), len(s["c"])); self.assertEqual(len(s["ma"]), s["nd"])
         self.assertEqual(dec, sorted(dec)); self.assertAlmostEqual(s["c"][-1], closes[-1], 1); self.assertIsNotNone(s["ma"][-1])
 
+class U(unittest.TestCase):
+    def test_universe_integrity(self):
+        import collections
+        cfg = json.load(open("config.json")); a = cfg["assets"]
+        syms = [x["symbol"] for x in a]
+        self.assertEqual(len(syms), len(set(syms)), "duplicate symbols")
+        self.assertGreater(len(a), 500)
+        for x in a:
+            self.assertTrue(x.get("name") and x.get("tier") and x.get("class"), x)
+        for x in a:
+            if x.get("provider") == "binance":
+                self.assertTrue(x["pair"].endswith("USDT") and x.get("cg"), x)
+        c = collections.Counter((x["class"], x["tier"]) for x in a)
+        for k in (("Stock (India)", "Blue chip"), ("Stock (India)", "Large cap"), ("Stock (India)", "Mid cap"), ("Stock (India)", "Small cap"),
+                  ("Stock (US)", "Blue chip"), ("Stock (US)", "Large cap"), ("Stock (US)", "Mid cap"), ("Stock (US)", "Small cap")):
+            self.assertGreaterEqual(c[k], 25, k)
+        # core assets must come before stocks so a time-budget cut drops small caps first
+        first_stock = next(i for i, x in enumerate(a) if x["class"].startswith("Stock"))
+        self.assertTrue(all(x["class"] not in ("Index", "Crypto", "ETF") for x in a[first_stock:]))
+        self.assertEqual(cfg["assets"][0]["class"], "Index")
+
+class F(unittest.TestCase):
+    def test_binance_parse_and_paging(self):
+        import scan as S
+        def mk(start_ms, n):
+            return [[start_ms + i * 86400000, "10", "12", "9", str(10 + i), "5", 0, "0", 0] for i in range(n)]
+        calls = []
+        def fake_http(url, tries=3, timeout=15):
+            calls.append(url)
+            return json.dumps(mk(1_600_000_000_000, 1000) if "endTime" not in url else mk(1_500_000_000_000, 400))
+        old = S.http; S.http = fake_http
+        try:
+            h = S.fetch_binance("BTCUSDT")
+        finally:
+            S.http = old
+        self.assertEqual(len(h["closes"]), 1400); self.assertEqual(h["currency"], "USDT")
+        self.assertEqual(h["dates"], sorted(h["dates"])); self.assertEqual(len(calls), 2)
+        self.assertIn("data-api.binance.vision", calls[0])
+    def test_fetch_history_fallback(self):
+        import scan as S
+        oldb, oldy = S.fetch_binance, S.fetch_yahoo
+        S.fetch_binance = lambda p: (_ for _ in ()).throw(RuntimeError("451"))
+        S.fetch_yahoo = lambda s: {"dates": [], "closes": [1], "currency": "USD"}
+        try:
+            h = S.fetch_history({"symbol": "BTC-USD", "provider": "binance", "pair": "BTCUSDT", "yahoo": "BTC-USD"})
+            self.assertIn("Binance failed", h["source"])
+            with self.assertRaises(RuntimeError):
+                S.fetch_history({"symbol": "PEPE-USD", "provider": "binance", "pair": "PEPEUSDT"})
+        finally:
+            S.fetch_binance, S.fetch_yahoo = oldb, oldy
+    def test_stooq_off_without_key_and_breaker(self):
+        import os, scan as S
+        calls = []
+        old = S.http; S.http = lambda *a, **k: calls.append(a) or "<html>captcha</html>"
+        os.environ.pop("STOOQ_API_KEY", None); S.STOOQ["fails"] = 0
+        try:
+            self.assertIsNone(S.fetch_stooq_last("aapl.us")); self.assertEqual(calls, [])      # no key: no request at all
+            os.environ["STOOQ_API_KEY"] = "k"
+            for _ in range(3):
+                with self.assertRaises(ValueError):
+                    S.fetch_stooq_last("aapl.us")
+            self.assertIsNone(S.fetch_stooq_last("aapl.us")); self.assertEqual(len(calls), 3)  # breaker stops further requests
+        finally:
+            S.http = old; os.environ.pop("STOOQ_API_KEY", None); S.STOOQ["fails"] = 0
+    def test_fetch_all_retry_and_budget(self):
+        import scan as S
+        S.time.sleep = lambda s: None
+        n = {"flaky": 0}
+        def fh(a):
+            if a["symbol"] == "BAD": raise RuntimeError("404")
+            if a["symbol"] == "FLAKY":
+                n["flaky"] += 1
+                if n["flaky"] == 1: raise RuntimeError("429")
+            return {"dates": ["2026-01-01"], "closes": [1.0]}
+        old, S.fetch_history = S.fetch_history, fh; S.ERRORS.clear()
+        try:
+            cfg = {"assets": [{"symbol": s} for s in ("A", "FLAKY", "BAD", "B")], "scan": {"fetch_workers": 2}}
+            hist = S.fetch_all(cfg)
+            self.assertEqual(sorted(hist), ["A", "B", "FLAKY"])                 # flaky one recovered on the retry pass
+            self.assertTrue(any("BAD" in e for e in S.ERRORS))                    # permanent failure is reported
+            S.ERRORS.clear()
+            hist = S.fetch_all({"assets": [{"symbol": "X"}, {"symbol": "Y"}], "scan": {"fetch_budget_seconds": -1}})
+            self.assertEqual(hist, {}); self.assertTrue(all("time budget" in e for e in S.ERRORS))
+        finally:
+            S.fetch_history = old; S.ERRORS.clear()
+
 if __name__ == "__main__": unittest.main()

@@ -15,9 +15,10 @@ from email.utils import parsedate_to_datetime
 
 UA = {"User-Agent": "Mozilla/5.0 (DipRadar personal research tool)"}
 SOCIAL = {"stocktwits", "reddit", "x", "hackernews"}
+CHAN_FAILS = {}
 
 
-def http_get(url, headers=None, timeout=20):
+def http_get(url, headers=None, timeout=12):
     h = dict(UA)
     h.update(headers or {})
     req = urllib.request.Request(url, headers=h)
@@ -197,11 +198,16 @@ def collect(a, cfg, env=None):
     days = rc["lookback_days"]
 
     def run(name, fn):
+        if CHAN_FAILS.get(name, 0) >= 3:      # circuit breaker: a blocked channel is skipped for the rest of the run
+            status[name] = "skipped: failed 3 times in a row this run"
+            return
         try:
             got = fn()
             items.extend(got)
             status[name] = "ok (%d)" % len(got)
+            CHAN_FAILS[name] = 0
         except Exception as e:
+            CHAN_FAILS[name] = CHAN_FAILS.get(name, 0) + 1
             status[name] = "error: %s" % str(e)[:80]
 
     if ch.get("google_news"):

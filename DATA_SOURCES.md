@@ -7,6 +7,17 @@ Limits and terms change, so re-check before relying on any row. Items marked **U
 Not legal advice. Dip Radar's repository and web page are public. Several providers allow personal use only, so
 publishing their raw data on a public page may break their terms. See "Licensing risk" at the end.
 
+## Probe results (20 Dec 2026, run from a GitHub-hosted runner)
+
+Works: Yahoo (chart endpoint), BSE bhavcopy (returned data), AMFI NAV file (about 5 s), Binance Vision static files, data-api.binance.vision REST,
+CoinGecko keyless (one call), DexScreener, GeckoTerminal, Frankfurter v1 and v2.
+Blocked (HTTP 403 Access Denied): NSE archives bhavcopy (0 of 5 dates), NSE all-index closes, niftyindices.com historical.
+Blocked (HTTP 451): api.binance.com, as expected for US-hosted servers.
+Stooq without a key: no reply after about 50 seconds, so it is unusable keyless (a free key is untested).
+Not tested yet (no keys added): Stooq with key, CoinGecko Demo, FRED.
+Consequence: NSE data cannot be fetched from GitHub. Yahoo remains the primary source for Indian stocks and indices for now; BSE bhavcopy is the
+only verified official Indian exchange file and is a candidate second source (matched by ISIN, shown as BSE prices).
+
 ## Summary table
 
 | Provider | Key? | Free limits (verified) | History | Terms / licence | Use in Dip Radar |

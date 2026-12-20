@@ -1,29 +1,46 @@
+"""Regenerates config.json from universe.py (assets, tiers) plus the settings below.
+Run:  python make_config.py     (then upload the new config.json)"""
 import json
-A=[]
-def add(sym,name,cls,bench=None,stooq=None,cg=None,isin=None,group=None):
-    d={"symbol":sym,"name":name,"class":cls}
-    for k,v in (("bench",bench),("stooq",stooq),("cg",cg),("isin",isin),("group",group)):
-        if v: d[k]=v
+import universe as U
+
+A = []
+SEEN = set()
+
+
+def add(sym, name, cls, tier, **kw):
+    if sym in SEEN:
+        print("duplicate skipped:", sym)
+        return
+    SEEN.add(sym)
+    d = {"symbol": sym, "name": name, "class": cls, "tier": tier}
+    d.update({k: v for k, v in kw.items() if v})
     A.append(d)
-for s,n,st in [("^NSEI","Nifty 50",None),("^BSESN","Sensex",None),("^GSPC","S&P 500","^spx"),("^NDX","Nasdaq 100","^ndx"),
- ("^DJI","Dow Jones","^dji"),("^FTSE","FTSE 100","^ukx"),("^GDAXI","DAX","^dax"),("^N225","Nikkei 225","^nkx"),
- ("^HSI","Hang Seng","^hsi"),("000001.SS","Shanghai Composite",None),("^STOXX50E","Euro Stoxx 50",None),("^VIX","VIX (US fear index)",None)]:
-    add(s,n,"Index",stooq=st)
-for s,n,i in [("MON100.NS","Motilal Oswal Nasdaq 100 ETF","INF247L01AP3"),("MAHKTECH.NS","Mirae Hang Seng TECH ETF","INF769K01HS7"),
- ("HNGSNGBEES.NS","Nippon Hang Seng BeES","INF204KB19I1"),("NIFTYBEES.NS","Nippon Nifty BeES",None),("GOLDBEES.NS","Nippon Gold BeES",None)]:
-    add(s,n,"ETF",isin=i)
-for s,n in [("SPY","SPDR S&P 500 ETF"),("QQQ","Invesco QQQ"),("EEM","iShares Emerging Markets"),("VGK","Vanguard Europe")]:
-    add(s,n,"ETF",stooq=s.lower()+".us")
-IN="RELIANCE TCS HDFCBANK INFY ICICIBANK HINDUNILVR ITC SBIN BHARTIARTL KOTAKBANK LT AXISBANK BAJFINANCE ASIANPAINT MARUTI SUNPHARMA TITAN ULTRACEMCO NESTLEIND WIPRO HCLTECH ONGC NTPC POWERGRID TATASTEEL M&M ADANIENT ADANIPORTS JSWSTEEL COALINDIA BAJAJFINSV TECHM INDUSINDBK HINDALCO DRREDDY CIPLA EICHERMOT GRASIM BPCL BRITANNIA DIVISLAB APOLLOHOSP HEROMOTOCO TATACONSUM SBILIFE HDFCLIFE BAJAJ-AUTO".split()
-for s in IN: add(s+".NS",s,"Stock (India)",bench="^NSEI")
-US="AAPL MSFT NVDA AMZN GOOGL META TSLA BRK-B AVGO LLY JPM V UNH XOM MA COST HD PG JNJ NFLX ORCL BAC ABBV CRM AMD KO WMT CVX MRK PEP TMO ADBE CSCO ACN MCD LIN ABT DIS QCOM TXN INTC CAT IBM GE PFE NKE UBER".split()
-for s in US: add(s,s,"Stock (US)",bench="^GSPC",stooq=s.lower()+".us")
-CR=[("BTC","Bitcoin","bitcoin"),("ETH","Ethereum","ethereum"),("BNB","BNB","binancecoin"),("XRP","XRP","ripple"),("SOL","Solana","solana"),
- ("ADA","Cardano","cardano"),("DOGE","Dogecoin","dogecoin"),("TRX","TRON","tron"),("AVAX","Avalanche","avalanche-2"),("LINK","Chainlink","chainlink"),
- ("DOT","Polkadot","polkadot"),("LTC","Litecoin","litecoin"),("BCH","Bitcoin Cash","bitcoin-cash"),("XLM","Stellar","stellar"),("ATOM","Cosmos","cosmos")]
-for s,n,c in CR: add(s+"-USD",n,"Crypto",bench=None if s=="BTC" else "BTC-USD",cg=c)
-for s,n in [("GC=F","Gold"),("SI=F","Silver"),("CL=F","Crude oil"),("NG=F","Natural gas"),("HG=F","Copper")]: add(s,n,"Commodity")
-add("INR=X","USD/INR","Currency"); add("DX-Y.NYB","US Dollar Index","Currency")
+
+
+# Core first (so a time-budget cut-off drops small caps, not indices): indices, commodities, FX, ETFs, crypto, then stocks.
+for s, n, region, st in U.rows(U.INDICES, 4):
+    add(s, n, "Index", region, stooq=None if st == "-" else st)
+for s, n, grp in U.rows(U.COMMODITIES, 3):
+    add(s, n, "Commodity", grp)
+for s, n, grp in U.rows(U.CURRENCIES, 3):
+    add(s, n, "Currency", grp)
+for s, n, cat, isin in U.ETFS_IN_ISIN:
+    add(s, n, "ETF", cat, isin=isin, bench="^NSEI")
+for s, n, cat in U.rows(U.ETFS_IN, 3):
+    add(s, n, "ETF", cat, bench="^NSEI")
+for s, n, cat in U.rows(U.ETFS_US, 3):
+    add(s, n, "ETF", cat, stooq=s.lower() + ".us", bench="^GSPC")
+for tier, block in U.CRYPTO.items():
+    for s, n, cg, pair, yh in U.rows(block, 5):
+        add(s + "-USD", n, "Crypto", tier, bench=None if s == "BTC" else "BTC-USD", cg=cg, provider="binance", pair=pair,
+            yahoo=None if yh == "-" else yh)
+for tier, block in (("Blue chip", U.IN_BLUE), ("Large cap", U.IN_LARGE), ("Mid cap", U.IN_MID), ("Small cap", U.IN_SMALL)):
+    for s, n in U.rows(block, 2):
+        add(s + ".NS", n, "Stock (India)", tier, bench="^NSEI")
+for tier, block in (("Blue chip", U.US_BLUE), ("Large cap", U.US_LARGE), ("Mid cap", U.US_MID), ("Small cap", U.US_SMALL)):
+    for s, n in U.rows(block, 2):
+        add(s, n, "Stock (US)", tier, bench="^RUT" if tier == "Small cap" else "^GSPC", stooq=s.lower() + ".us")
+
 RESEARCH={"enabled":True,"lookback_days":14,"max_assets":25,"max_items_per_asset":40,"sleep_seconds":1.0,
  "channels":{"google_news":True,"yahoo_news":True,"stocktwits":True,"reddit":True,"hackernews":True,"x":False},
  "llm_enabled":False,"llm_model":"claude-sonnet-5-5",
@@ -40,6 +57,7 @@ cfg={"thresholds":{"dip_flag":50,"strong_quality":60,"watch_quality":45,"market_
  "price_mismatch_pct":2.0,"data_error_daily_drop_pct":40,"etf_premium_max_pct":3.0},
  "research":RESEARCH,"signals":SIGNALS,
  "backtest":{"check_every_days":5,"cooldown_days":21,"round_trip_cost_pct":0.2,"horizons":[63,126,252]},
+ "scan":{"fetch_workers":3,"fetch_pause_seconds":0.3,"fetch_budget_seconds":1500},
  "assets":A}
 json.dump(cfg,open("config.json","w"),indent=1)
 print(len(A))

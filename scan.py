@@ -12,7 +12,7 @@ ERRORS = []
 
 
 # ---------------------------------------------------------------- fetching
-def http(url, tries=3, timeout=25):
+def http(url, tries=3, timeout=15):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
@@ -47,14 +47,111 @@ def fetch_yahoo(sym):
             "currency": r["meta"].get("currency", ""), "live": r["meta"].get("regularMarketPrice")}
 
 
+STOOQ = {"fails": 0}
+
+
 def fetch_stooq_last(code):
-    """Second source for US stocks/indices: last daily close (date, close)."""
-    txt = http("https://stooq.com/q/d/l/?s=%s&i=d" % urllib.parse.quote(code))
+    """Second source for US stocks/indices: last daily close (date, close).
+    Stooq now needs a free API key (secret STOOQ_API_KEY). Without one this returns None immediately: the probe showed
+    keyless requests hang for ~50 s each, which would stall the scan. After 3 failures it stops for the rest of the run."""
+    key = os.environ.get("STOOQ_API_KEY")
+    if not key or STOOQ["fails"] >= 3:
+        return None
+    try:
+        txt = http("https://stooq.com/q/d/l/?s=%s&i=d&apikey=%s" % (urllib.parse.quote(code), key), tries=1, timeout=10)
+    except Exception:
+        STOOQ["fails"] += 1
+        raise
+    if not txt.lstrip().lower().startswith("date,"):
+        STOOQ["fails"] += 1
+        raise ValueError("Stooq returned no CSV (quota reached or bad key)")
     rows = list(csv.DictReader(io.StringIO(txt)))
     rows = [r for r in rows if r.get("Close") not in (None, "", "null")]
     if not rows:
         return None
     return rows[-1]["Date"], float(rows[-1]["Close"])
+
+
+def fetch_binance(pair, years=10):
+    """Crypto daily candles from Binance's public market-data host (works from GitHub; api.binance.com does not).
+    Prices are USDT pairs and are labelled USDT, never as USD. Volume is base-asset volume."""
+    base = "https://data-api.binance.vision/api/v3/klines?symbol=%s&interval=1d&limit=1000" % pair
+    rows, end = [], None
+    for _ in range(years * 365 // 1000 + 2):
+        chunk = json.loads(http(base + ("&endTime=%d" % end if end else ""), tries=2, timeout=15))
+        if not chunk:
+            break
+        rows = chunk + rows
+        if len(chunk) < 1000:
+            break
+        end = chunk[0][0] - 1
+    if len(rows) < 60:
+        raise ValueError("only %d daily candles" % len(rows))
+    f = lambda i: [float(r[i]) for r in rows]
+    closes = f(4)
+    return {"dates": [datetime.fromtimestamp(r[0] / 1000, timezone.utc).strftime("%Y-%m-%d") for r in rows],
+            "closes": closes, "opens": f(1), "highs": f(2), "lows": f(3), "vols": f(5), "currency": "USDT", "live": closes[-1]}
+
+
+def fetch_history(a):
+    """Provider dispatch: Binance for crypto (Yahoo fallback if the asset has one), Yahoo for everything else."""
+    if a.get("provider") == "binance":
+        try:
+            h = fetch_binance(a["pair"])
+            h["source"] = "Binance (%s)" % a["pair"]
+            return h
+        except Exception as e:
+            if a.get("yahoo"):
+                h = fetch_yahoo(a["yahoo"])
+                h["source"] = "Yahoo Finance (Binance failed: %s)" % str(e)[:50]
+                return h
+            raise
+    h = fetch_yahoo(a["symbol"])
+    h["source"] = "Yahoo Finance"
+    return h
+
+
+def fetch_all(cfg):
+    """Downloads every asset with a small worker pool, a time budget and one retry pass. Core assets come first in config.json,
+    so if the budget runs out the small caps are dropped, not the indices. Failures are listed, never hidden."""
+    from concurrent.futures import ThreadPoolExecutor
+    sc = cfg.get("scan", {})
+    workers, budget, pause = sc.get("fetch_workers", 3), sc.get("fetch_budget_seconds", 1500), sc.get("fetch_pause_seconds", 0.3)
+    start = time.time()
+    hist, failed = {}, []
+
+    def work(a):
+        if time.time() - start > budget:
+            return a, None, "skipped: time budget reached"
+        try:
+            return a, fetch_history(a), None
+        except Exception as e:
+            return a, None, str(e)[:100]
+        finally:
+            time.sleep(pause)
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for a, h, err in ex.map(work, cfg["assets"]):
+            if h:
+                hist[a["symbol"]] = h
+            else:
+                failed.append((a, err))
+    if failed and time.time() - start < budget:
+        time.sleep(10)      # let any rate limit cool down, then retry each failure once
+        still = []
+        for a, err in failed:
+            if err.startswith("skipped"):
+                still.append((a, err))
+                continue
+            try:
+                hist[a["symbol"]] = fetch_history(a)
+            except Exception as e:
+                still.append((a, str(e)[:100]))
+            time.sleep(0.5)
+        failed = still
+    for a, err in failed:
+        ERRORS.append("%s: %s" % (a["symbol"], err))
+    return hist
 
 
 def fetch_coingecko(ids):
@@ -201,11 +298,11 @@ def asset_detail(acfg, row, h, rows, assets_by_sym, th):
         rel = row["ret30"] - bh["ret30"]
         facts.append("Its benchmark (%s) moved %+.1f%% over the same 30 days, so %s is %.1f points %s." % (
             bh["name"], bh["ret30"], name, abs(rel), "worse" if rel < 0 else "better"))
-    peers = [r for r in rows if r["class"] == row["class"]]
+    peers = [r for r in rows if r["class"] == row["class"] and r.get("tier") == row.get("tier")]
     down = [r for r in peers if r["ret30"] <= -8]
     breadth = 100 * len(down) / len(peers) if peers else 0
     facts.append("%d of %d %s assets in this scan are down 8%% or more over 30 days (%.0f%%): a %s move." % (
-        len(down), len(peers), row["class"], breadth, "broad" if breadth >= 30 else "narrow"))
+        len(down), len(peers), ((row.get("tier") + " ") if row.get("tier") else "") + row["class"], breadth, "broad" if breadth >= 30 else "narrow"))
     # own history: past times its 30-day return was at least this bad, and what followed
     r30 = row["ret30"] / 100
     last_i, outs = -99, []
@@ -258,7 +355,7 @@ def asset_detail(acfg, row, h, rows, assets_by_sym, th):
             "approach": "If you decide to act, consider staging purchases over weeks and sizing so a further 20-30% fall would not hurt you. Not personal advice."}
 
 
-def encode_history(hist, today):
+def encode_history(hist, today, keep=None):
     """Compact price history for the app's charts: ~3 years weekly + 1 year daily, dates delta-coded
     (days since 1970), plus the 200-day average for the daily part. Decoded in docs/index.html."""
     from datetime import date as _d
@@ -267,7 +364,7 @@ def encode_history(hist, today):
     series = {}
     for sym, h in hist.items():
         d, c = h["dates"], h["closes"]
-        if len(c) < 60:
+        if len(c) < 60 or (keep is not None and sym not in keep):
             continue
         nd = min(252, len(c))
         older = range(max(0, len(c) - nd - 780), len(c) - nd, 5)
@@ -370,13 +467,7 @@ def backtest(series, cfg):
 def main():
     cfg = json.load(open(os.path.join(HERE, "config.json")))
     th = cfg["thresholds"]
-    hist = {}
-    for a in cfg["assets"]:
-        try:
-            hist[a["symbol"]] = fetch_yahoo(a["symbol"])
-        except Exception as e:
-            ERRORS.append("%s: %s" % (a["symbol"], e))
-        time.sleep(0.4)
+    hist = fetch_all(cfg)
 
     fx = hist.get("INR=X")
     usdinr = fx["live"] or fx["closes"][-1] if fx else None
@@ -438,8 +529,8 @@ def main():
                "price": round(h["closes"][-1], 4), "price_date": h["dates"][-1],
                "ret7": d["ret7"], "ret30": d["ret30"], "ret90": d["ret90"], "dd52": d["dd52"],
                "dip": d["score"], "quality": q, "cause": cause, "verdict": v,
-               "price_check": pc, "flags": flags, "nav_premium_pct": prem,
-               "spark": [round(x, 4) for x in h["closes"][-60:]]}
+               "price_check": pc, "flags": flags, "nav_premium_pct": prem, "tier": a.get("tier"), "source": h.get("source", "Yahoo Finance"),
+               "spark": [round(x, 4) for x in h["closes"][-45:]]}
         if h["currency"] == "USD" and usdinr and a["class"] not in ("Index", "Currency"):
             row["price_inr"] = round(row["price"] * usdinr, 2)
             row["fx_date"] = fx_date
@@ -449,7 +540,7 @@ def main():
     amap = {a["symbol"]: a for a in cfg["assets"]}
     named = by_sym_names(by_sym, amap)
     for r in assets:
-        if True:   # every asset gets a detail block so the app's Details tab is never empty
+        if r["verdict"] != "No dip":   # detail is computed only for dumped assets (keeps latest.json small with 600+ assets)
             try:
                 r["detail"] = asset_detail(amap[r["symbol"]], r, hist[r["symbol"]], assets, named, th)
             except Exception as e:
@@ -503,7 +594,10 @@ def main():
     if not fresh:
         try:
             with open(hpath, "w") as f:
-                json.dump(encode_history(hist, today), f, separators=(",", ":"))
+                core = {r["symbol"] for r in assets if r["verdict"] != "No dip" or r["class"] in ("Index", "Commodity", "Currency", "ETF")
+                        or (r["class"] == "Crypto" and r["tier"] in ("Major", "Large"))
+                        or (r["class"].startswith("Stock") and r["tier"] in ("Blue chip", "Large cap"))}
+                json.dump(encode_history(hist, today, core), f, separators=(",", ":"))
         except Exception as e:
             ERRORS.append("history: %s" % e)
     print("assets:", len(assets), "errors:", len(ERRORS))

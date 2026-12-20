@@ -172,6 +172,14 @@ class Research(unittest.TestCase):
         d = R.parse_llm_json('Here: {"why":"Because [1]","pros":["a"],"cons":["b"],"open_questions":[]}')
         self.assertEqual(d["pros"], ["a"])
 
+class Breaker(unittest.TestCase):
+    def test_channel_skipped_after_three_failures(self):
+        R.CHAN_FAILS.clear(); R.time.sleep = lambda s: None
+        R.http_get = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("blocked"))
+        a = {"symbol": "AAPL", "name": "Apple", "class": "Stock (US)"}
+        for _ in range(4): items, st = R.collect(a, CFG, env={})
+        self.assertIn("skipped", st["reddit"]); self.assertIn("skipped", st["google_news"]); R.CHAN_FAILS.clear()
+
 class Pipeline(unittest.TestCase):
     def test_engine_end_to_end_fake(self):
         random.seed(5)

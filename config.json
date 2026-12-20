@@ -99,412 +99,3141 @@
    252
   ]
  },
+ "scan": {
+  "fetch_workers": 3,
+  "fetch_pause_seconds": 0.3,
+  "fetch_budget_seconds": 1500
+ },
  "assets": [
   {
    "symbol": "^NSEI",
    "name": "Nifty 50",
-   "class": "Index"
+   "class": "Index",
+   "tier": "India"
   },
   {
    "symbol": "^BSESN",
    "name": "Sensex",
-   "class": "Index"
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^NSEBANK",
+   "name": "Nifty Bank",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXIT",
+   "name": "Nifty IT",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXAUTO",
+   "name": "Nifty Auto",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXPHARMA",
+   "name": "Nifty Pharma",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXFMCG",
+   "name": "Nifty FMCG",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXMETAL",
+   "name": "Nifty Metal",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXENERGY",
+   "name": "Nifty Energy",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^CNXREALTY",
+   "name": "Nifty Realty",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^NSMIDCP",
+   "name": "Nifty Next 50",
+   "class": "Index",
+   "tier": "India"
+  },
+  {
+   "symbol": "^INDIAVIX",
+   "name": "India VIX",
+   "class": "Index",
+   "tier": "Volatility"
   },
   {
    "symbol": "^GSPC",
    "name": "S&P 500",
    "class": "Index",
+   "tier": "US",
    "stooq": "^spx"
   },
   {
    "symbol": "^NDX",
    "name": "Nasdaq 100",
    "class": "Index",
+   "tier": "US",
    "stooq": "^ndx"
   },
   {
    "symbol": "^DJI",
-   "name": "Dow Jones",
+   "name": "Dow Jones Industrial Average",
    "class": "Index",
+   "tier": "US",
    "stooq": "^dji"
+  },
+  {
+   "symbol": "^IXIC",
+   "name": "Nasdaq Composite",
+   "class": "Index",
+   "tier": "US"
+  },
+  {
+   "symbol": "^RUT",
+   "name": "Russell 2000",
+   "class": "Index",
+   "tier": "US"
+  },
+  {
+   "symbol": "^VIX",
+   "name": "VIX (US fear index)",
+   "class": "Index",
+   "tier": "Volatility"
   },
   {
    "symbol": "^FTSE",
    "name": "FTSE 100",
    "class": "Index",
+   "tier": "Europe",
    "stooq": "^ukx"
   },
   {
    "symbol": "^GDAXI",
    "name": "DAX",
    "class": "Index",
+   "tier": "Europe",
    "stooq": "^dax"
+  },
+  {
+   "symbol": "^FCHI",
+   "name": "CAC 40",
+   "class": "Index",
+   "tier": "Europe"
+  },
+  {
+   "symbol": "^STOXX50E",
+   "name": "Euro Stoxx 50",
+   "class": "Index",
+   "tier": "Europe"
   },
   {
    "symbol": "^N225",
    "name": "Nikkei 225",
    "class": "Index",
+   "tier": "Asia-Pacific",
    "stooq": "^nkx"
   },
   {
    "symbol": "^HSI",
    "name": "Hang Seng",
    "class": "Index",
+   "tier": "Asia-Pacific",
    "stooq": "^hsi"
   },
   {
    "symbol": "000001.SS",
    "name": "Shanghai Composite",
-   "class": "Index"
+   "class": "Index",
+   "tier": "Asia-Pacific"
   },
   {
-   "symbol": "^STOXX50E",
-   "name": "Euro Stoxx 50",
-   "class": "Index"
+   "symbol": "^KS11",
+   "name": "KOSPI",
+   "class": "Index",
+   "tier": "Asia-Pacific"
   },
   {
-   "symbol": "^VIX",
-   "name": "VIX (US fear index)",
-   "class": "Index"
+   "symbol": "^AXJO",
+   "name": "ASX 200",
+   "class": "Index",
+   "tier": "Asia-Pacific"
+  },
+  {
+   "symbol": "GC=F",
+   "name": "Gold (futures)",
+   "class": "Commodity",
+   "tier": "Metals"
+  },
+  {
+   "symbol": "SI=F",
+   "name": "Silver (futures)",
+   "class": "Commodity",
+   "tier": "Metals"
+  },
+  {
+   "symbol": "HG=F",
+   "name": "Copper (futures)",
+   "class": "Commodity",
+   "tier": "Metals"
+  },
+  {
+   "symbol": "PL=F",
+   "name": "Platinum (futures)",
+   "class": "Commodity",
+   "tier": "Metals"
+  },
+  {
+   "symbol": "CL=F",
+   "name": "WTI crude oil (futures)",
+   "class": "Commodity",
+   "tier": "Energy"
+  },
+  {
+   "symbol": "BZ=F",
+   "name": "Brent crude oil (futures)",
+   "class": "Commodity",
+   "tier": "Energy"
+  },
+  {
+   "symbol": "NG=F",
+   "name": "Natural gas (futures)",
+   "class": "Commodity",
+   "tier": "Energy"
+  },
+  {
+   "symbol": "INR=X",
+   "name": "USD/INR",
+   "class": "Currency",
+   "tier": "Major pairs"
+  },
+  {
+   "symbol": "EURUSD=X",
+   "name": "EUR/USD",
+   "class": "Currency",
+   "tier": "Major pairs"
+  },
+  {
+   "symbol": "GBPUSD=X",
+   "name": "GBP/USD",
+   "class": "Currency",
+   "tier": "Major pairs"
+  },
+  {
+   "symbol": "JPY=X",
+   "name": "USD/JPY",
+   "class": "Currency",
+   "tier": "Major pairs"
+  },
+  {
+   "symbol": "EURINR=X",
+   "name": "EUR/INR",
+   "class": "Currency",
+   "tier": "Major pairs"
+  },
+  {
+   "symbol": "DX-Y.NYB",
+   "name": "US Dollar Index (DXY)",
+   "class": "Currency",
+   "tier": "Major pairs"
   },
   {
    "symbol": "MON100.NS",
    "name": "Motilal Oswal Nasdaq 100 ETF",
    "class": "ETF",
-   "isin": "INF247L01AP3"
+   "tier": "International",
+   "isin": "INF247L01AP3",
+   "bench": "^NSEI"
   },
   {
    "symbol": "MAHKTECH.NS",
-   "name": "Mirae Hang Seng TECH ETF",
+   "name": "Mirae Asset Hang Seng TECH ETF",
    "class": "ETF",
-   "isin": "INF769K01HS7"
+   "tier": "International",
+   "isin": "INF769K01HS7",
+   "bench": "^NSEI"
   },
   {
    "symbol": "HNGSNGBEES.NS",
-   "name": "Nippon Hang Seng BeES",
+   "name": "Nippon India Hang Seng BeES",
    "class": "ETF",
-   "isin": "INF204KB19I1"
+   "tier": "International",
+   "isin": "INF204KB19I1",
+   "bench": "^NSEI"
   },
   {
    "symbol": "NIFTYBEES.NS",
-   "name": "Nippon Nifty BeES",
-   "class": "ETF"
+   "name": "Nippon India Nifty 50 BeES",
+   "class": "ETF",
+   "tier": "Broad index",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JUNIORBEES.NS",
+   "name": "Nippon India Nifty Next 50 Junior BeES",
+   "class": "ETF",
+   "tier": "Broad index",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MID150BEES.NS",
+   "name": "Nippon India Nifty Midcap 150 ETF",
+   "class": "ETF",
+   "tier": "Broad index",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BANKBEES.NS",
+   "name": "Nippon India Nifty Bank BeES",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ITBEES.NS",
+   "name": "Nippon India Nifty IT ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PHARMABEES.NS",
+   "name": "Nippon India Nifty Pharma ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PSUBNKBEES.NS",
+   "name": "Nippon India Nifty PSU Bank BeES",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CPSEETF.NS",
+   "name": "CPSE ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "bench": "^NSEI"
   },
   {
    "symbol": "GOLDBEES.NS",
-   "name": "Nippon Gold BeES",
-   "class": "ETF"
+   "name": "Nippon India Gold BeES",
+   "class": "ETF",
+   "tier": "Gold & silver",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SILVERBEES.NS",
+   "name": "Nippon India Silver ETF",
+   "class": "ETF",
+   "tier": "Gold & silver",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LIQUIDBEES.NS",
+   "name": "Nippon India Liquid BeES",
+   "class": "ETF",
+   "tier": "Bonds & cash",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MAFANG.NS",
+   "name": "Mirae Asset NYSE FANG+ ETF",
+   "class": "ETF",
+   "tier": "International",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MASPTOP50.NS",
+   "name": "Mirae Asset S&P 500 Top 50 ETF",
+   "class": "ETF",
+   "tier": "International",
+   "bench": "^NSEI"
   },
   {
    "symbol": "SPY",
    "name": "SPDR S&P 500 ETF",
    "class": "ETF",
-   "stooq": "spy.us"
+   "tier": "Broad index",
+   "stooq": "spy.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "VOO",
+   "name": "Vanguard S&P 500 ETF",
+   "class": "ETF",
+   "tier": "Broad index",
+   "stooq": "voo.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "VTI",
+   "name": "Vanguard Total Stock Market ETF",
+   "class": "ETF",
+   "tier": "Broad index",
+   "stooq": "vti.us",
+   "bench": "^GSPC"
   },
   {
    "symbol": "QQQ",
-   "name": "Invesco QQQ",
+   "name": "Invesco QQQ (Nasdaq 100)",
    "class": "ETF",
-   "stooq": "qqq.us"
+   "tier": "Broad index",
+   "stooq": "qqq.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "DIA",
+   "name": "SPDR Dow Jones Industrial Average ETF",
+   "class": "ETF",
+   "tier": "Broad index",
+   "stooq": "dia.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "IWM",
+   "name": "iShares Russell 2000 ETF",
+   "class": "ETF",
+   "tier": "Broad index",
+   "stooq": "iwm.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLK",
+   "name": "Technology Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlk.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLF",
+   "name": "Financial Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlf.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLE",
+   "name": "Energy Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xle.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLV",
+   "name": "Health Care Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlv.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLY",
+   "name": "Consumer Discretionary Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xly.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLP",
+   "name": "Consumer Staples Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlp.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLI",
+   "name": "Industrial Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xli.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLU",
+   "name": "Utilities Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlu.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLB",
+   "name": "Materials Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlb.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLRE",
+   "name": "Real Estate Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlre.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "XLC",
+   "name": "Communication Services Select Sector SPDR",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "xlc.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "SMH",
+   "name": "VanEck Semiconductor ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "smh.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "ARKK",
+   "name": "ARK Innovation ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "arkk.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "URA",
+   "name": "Global X Uranium ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "ura.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "ICLN",
+   "name": "iShares Global Clean Energy ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "icln.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "VNQ",
+   "name": "Vanguard Real Estate ETF",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "vnq.us",
+   "bench": "^GSPC"
   },
   {
    "symbol": "EEM",
-   "name": "iShares Emerging Markets",
+   "name": "iShares MSCI Emerging Markets ETF",
    "class": "ETF",
-   "stooq": "eem.us"
+   "tier": "International",
+   "stooq": "eem.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "VWO",
+   "name": "Vanguard FTSE Emerging Markets ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "vwo.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "EFA",
+   "name": "iShares MSCI EAFE ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "efa.us",
+   "bench": "^GSPC"
   },
   {
    "symbol": "VGK",
-   "name": "Vanguard Europe",
+   "name": "Vanguard FTSE Europe ETF",
    "class": "ETF",
-   "stooq": "vgk.us"
+   "tier": "International",
+   "stooq": "vgk.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "EWJ",
+   "name": "iShares MSCI Japan ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "ewj.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "EWZ",
+   "name": "iShares MSCI Brazil ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "ewz.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "FXI",
+   "name": "iShares China Large-Cap ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "fxi.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "KWEB",
+   "name": "KraneShares China Internet ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "kweb.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "INDA",
+   "name": "iShares MSCI India ETF",
+   "class": "ETF",
+   "tier": "International",
+   "stooq": "inda.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "GLD",
+   "name": "SPDR Gold Shares",
+   "class": "ETF",
+   "tier": "Gold & silver",
+   "stooq": "gld.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "SLV",
+   "name": "iShares Silver Trust",
+   "class": "ETF",
+   "tier": "Gold & silver",
+   "stooq": "slv.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "TLT",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "class": "ETF",
+   "tier": "Bonds & cash",
+   "stooq": "tlt.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "IEF",
+   "name": "iShares 7-10 Year Treasury Bond ETF",
+   "class": "ETF",
+   "tier": "Bonds & cash",
+   "stooq": "ief.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "HYG",
+   "name": "iShares High Yield Corporate Bond ETF",
+   "class": "ETF",
+   "tier": "Bonds & cash",
+   "stooq": "hyg.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "LQD",
+   "name": "iShares Investment Grade Corporate Bond ETF",
+   "class": "ETF",
+   "tier": "Bonds & cash",
+   "stooq": "lqd.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "USO",
+   "name": "United States Oil Fund",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "uso.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "UNG",
+   "name": "United States Natural Gas Fund",
+   "class": "ETF",
+   "tier": "Sector & theme",
+   "stooq": "ung.us",
+   "bench": "^GSPC"
+  },
+  {
+   "symbol": "BTC-USD",
+   "name": "Bitcoin",
+   "class": "Crypto",
+   "tier": "Major",
+   "cg": "bitcoin",
+   "provider": "binance",
+   "pair": "BTCUSDT",
+   "yahoo": "BTC-USD"
+  },
+  {
+   "symbol": "ETH-USD",
+   "name": "Ethereum",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "ethereum",
+   "provider": "binance",
+   "pair": "ETHUSDT",
+   "yahoo": "ETH-USD"
+  },
+  {
+   "symbol": "BNB-USD",
+   "name": "BNB",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "binancecoin",
+   "provider": "binance",
+   "pair": "BNBUSDT",
+   "yahoo": "BNB-USD"
+  },
+  {
+   "symbol": "XRP-USD",
+   "name": "XRP",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "ripple",
+   "provider": "binance",
+   "pair": "XRPUSDT",
+   "yahoo": "XRP-USD"
+  },
+  {
+   "symbol": "SOL-USD",
+   "name": "Solana",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "solana",
+   "provider": "binance",
+   "pair": "SOLUSDT",
+   "yahoo": "SOL-USD"
+  },
+  {
+   "symbol": "DOGE-USD",
+   "name": "Dogecoin",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "dogecoin",
+   "provider": "binance",
+   "pair": "DOGEUSDT",
+   "yahoo": "DOGE-USD"
+  },
+  {
+   "symbol": "ADA-USD",
+   "name": "Cardano",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "cardano",
+   "provider": "binance",
+   "pair": "ADAUSDT",
+   "yahoo": "ADA-USD"
+  },
+  {
+   "symbol": "TRX-USD",
+   "name": "TRON",
+   "class": "Crypto",
+   "tier": "Major",
+   "bench": "BTC-USD",
+   "cg": "tron",
+   "provider": "binance",
+   "pair": "TRXUSDT",
+   "yahoo": "TRX-USD"
+  },
+  {
+   "symbol": "AVAX-USD",
+   "name": "Avalanche",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "avalanche-2",
+   "provider": "binance",
+   "pair": "AVAXUSDT",
+   "yahoo": "AVAX-USD"
+  },
+  {
+   "symbol": "LINK-USD",
+   "name": "Chainlink",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "chainlink",
+   "provider": "binance",
+   "pair": "LINKUSDT",
+   "yahoo": "LINK-USD"
+  },
+  {
+   "symbol": "DOT-USD",
+   "name": "Polkadot",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "polkadot",
+   "provider": "binance",
+   "pair": "DOTUSDT",
+   "yahoo": "DOT-USD"
+  },
+  {
+   "symbol": "LTC-USD",
+   "name": "Litecoin",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "litecoin",
+   "provider": "binance",
+   "pair": "LTCUSDT",
+   "yahoo": "LTC-USD"
+  },
+  {
+   "symbol": "BCH-USD",
+   "name": "Bitcoin Cash",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "bitcoin-cash",
+   "provider": "binance",
+   "pair": "BCHUSDT",
+   "yahoo": "BCH-USD"
+  },
+  {
+   "symbol": "XLM-USD",
+   "name": "Stellar",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "stellar",
+   "provider": "binance",
+   "pair": "XLMUSDT",
+   "yahoo": "XLM-USD"
+  },
+  {
+   "symbol": "ATOM-USD",
+   "name": "Cosmos",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "cosmos",
+   "provider": "binance",
+   "pair": "ATOMUSDT",
+   "yahoo": "ATOM-USD"
+  },
+  {
+   "symbol": "SHIB-USD",
+   "name": "Shiba Inu",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "shiba-inu",
+   "provider": "binance",
+   "pair": "SHIBUSDT",
+   "yahoo": "SHIB-USD"
+  },
+  {
+   "symbol": "TON-USD",
+   "name": "Toncoin",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "the-open-network",
+   "provider": "binance",
+   "pair": "TONUSDT"
+  },
+  {
+   "symbol": "SUI-USD",
+   "name": "Sui",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "sui",
+   "provider": "binance",
+   "pair": "SUIUSDT"
+  },
+  {
+   "symbol": "HBAR-USD",
+   "name": "Hedera",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "hedera-hashgraph",
+   "provider": "binance",
+   "pair": "HBARUSDT"
+  },
+  {
+   "symbol": "NEAR-USD",
+   "name": "NEAR Protocol",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "near",
+   "provider": "binance",
+   "pair": "NEARUSDT"
+  },
+  {
+   "symbol": "APT-USD",
+   "name": "Aptos",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "aptos",
+   "provider": "binance",
+   "pair": "APTUSDT"
+  },
+  {
+   "symbol": "UNI-USD",
+   "name": "Uniswap",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "uniswap",
+   "provider": "binance",
+   "pair": "UNIUSDT"
+  },
+  {
+   "symbol": "ETC-USD",
+   "name": "Ethereum Classic",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "ethereum-classic",
+   "provider": "binance",
+   "pair": "ETCUSDT"
+  },
+  {
+   "symbol": "FIL-USD",
+   "name": "Filecoin",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "filecoin",
+   "provider": "binance",
+   "pair": "FILUSDT"
+  },
+  {
+   "symbol": "AAVE-USD",
+   "name": "Aave",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "aave",
+   "provider": "binance",
+   "pair": "AAVEUSDT"
+  },
+  {
+   "symbol": "ARB-USD",
+   "name": "Arbitrum",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "arbitrum",
+   "provider": "binance",
+   "pair": "ARBUSDT"
+  },
+  {
+   "symbol": "OP-USD",
+   "name": "Optimism",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "optimism",
+   "provider": "binance",
+   "pair": "OPUSDT"
+  },
+  {
+   "symbol": "INJ-USD",
+   "name": "Injective",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "injective-protocol",
+   "provider": "binance",
+   "pair": "INJUSDT"
+  },
+  {
+   "symbol": "ICP-USD",
+   "name": "Internet Computer",
+   "class": "Crypto",
+   "tier": "Large",
+   "bench": "BTC-USD",
+   "cg": "internet-computer",
+   "provider": "binance",
+   "pair": "ICPUSDT"
+  },
+  {
+   "symbol": "MKR-USD",
+   "name": "Maker",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "maker",
+   "provider": "binance",
+   "pair": "MKRUSDT"
+  },
+  {
+   "symbol": "RUNE-USD",
+   "name": "THORChain",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "thorchain",
+   "provider": "binance",
+   "pair": "RUNEUSDT"
+  },
+  {
+   "symbol": "STX-USD",
+   "name": "Stacks",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "blockstack",
+   "provider": "binance",
+   "pair": "STXUSDT"
+  },
+  {
+   "symbol": "IMX-USD",
+   "name": "Immutable",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "immutable-x",
+   "provider": "binance",
+   "pair": "IMXUSDT"
+  },
+  {
+   "symbol": "GRT-USD",
+   "name": "The Graph",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "the-graph",
+   "provider": "binance",
+   "pair": "GRTUSDT"
+  },
+  {
+   "symbol": "ALGO-USD",
+   "name": "Algorand",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "algorand",
+   "provider": "binance",
+   "pair": "ALGOUSDT"
+  },
+  {
+   "symbol": "EGLD-USD",
+   "name": "MultiversX",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "elrond-erd-2",
+   "provider": "binance",
+   "pair": "EGLDUSDT"
+  },
+  {
+   "symbol": "SAND-USD",
+   "name": "The Sandbox",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "the-sandbox",
+   "provider": "binance",
+   "pair": "SANDUSDT"
+  },
+  {
+   "symbol": "MANA-USD",
+   "name": "Decentraland",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "decentraland",
+   "provider": "binance",
+   "pair": "MANAUSDT"
+  },
+  {
+   "symbol": "AXS-USD",
+   "name": "Axie Infinity",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "axie-infinity",
+   "provider": "binance",
+   "pair": "AXSUSDT"
+  },
+  {
+   "symbol": "XTZ-USD",
+   "name": "Tezos",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "tezos",
+   "provider": "binance",
+   "pair": "XTZUSDT"
+  },
+  {
+   "symbol": "CRV-USD",
+   "name": "Curve DAO",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "curve-dao-token",
+   "provider": "binance",
+   "pair": "CRVUSDT"
+  },
+  {
+   "symbol": "LDO-USD",
+   "name": "Lido DAO",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "lido-dao",
+   "provider": "binance",
+   "pair": "LDOUSDT"
+  },
+  {
+   "symbol": "ENS-USD",
+   "name": "Ethereum Name Service",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "ethereum-name-service",
+   "provider": "binance",
+   "pair": "ENSUSDT"
+  },
+  {
+   "symbol": "GALA-USD",
+   "name": "Gala",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "gala",
+   "provider": "binance",
+   "pair": "GALAUSDT"
+  },
+  {
+   "symbol": "CHZ-USD",
+   "name": "Chiliz",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "chiliz",
+   "provider": "binance",
+   "pair": "CHZUSDT"
+  },
+  {
+   "symbol": "FLOW-USD",
+   "name": "Flow",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "flow",
+   "provider": "binance",
+   "pair": "FLOWUSDT"
+  },
+  {
+   "symbol": "ZEC-USD",
+   "name": "Zcash",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "zcash",
+   "provider": "binance",
+   "pair": "ZECUSDT"
+  },
+  {
+   "symbol": "DASH-USD",
+   "name": "Dash",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "dash",
+   "provider": "binance",
+   "pair": "DASHUSDT"
+  },
+  {
+   "symbol": "NEO-USD",
+   "name": "NEO",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "neo",
+   "provider": "binance",
+   "pair": "NEOUSDT"
+  },
+  {
+   "symbol": "VET-USD",
+   "name": "VeChain",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "vechain",
+   "provider": "binance",
+   "pair": "VETUSDT"
+  },
+  {
+   "symbol": "THETA-USD",
+   "name": "Theta Network",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "theta-token",
+   "provider": "binance",
+   "pair": "THETAUSDT"
+  },
+  {
+   "symbol": "QNT-USD",
+   "name": "Quant",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "quant-network",
+   "provider": "binance",
+   "pair": "QNTUSDT"
+  },
+  {
+   "symbol": "RENDER-USD",
+   "name": "Render",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "render-token",
+   "provider": "binance",
+   "pair": "RENDERUSDT"
+  },
+  {
+   "symbol": "FET-USD",
+   "name": "Fetch.ai",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "fetch-ai",
+   "provider": "binance",
+   "pair": "FETUSDT"
+  },
+  {
+   "symbol": "TIA-USD",
+   "name": "Celestia",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "celestia",
+   "provider": "binance",
+   "pair": "TIAUSDT"
+  },
+  {
+   "symbol": "SEI-USD",
+   "name": "Sei",
+   "class": "Crypto",
+   "tier": "Mid",
+   "bench": "BTC-USD",
+   "cg": "sei-network",
+   "provider": "binance",
+   "pair": "SEIUSDT"
+  },
+  {
+   "symbol": "PEPE-USD",
+   "name": "Pepe",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "pepe",
+   "provider": "binance",
+   "pair": "PEPEUSDT"
+  },
+  {
+   "symbol": "BONK-USD",
+   "name": "Bonk",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "bonk",
+   "provider": "binance",
+   "pair": "BONKUSDT"
+  },
+  {
+   "symbol": "WIF-USD",
+   "name": "dogwifhat",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "dogwifcoin",
+   "provider": "binance",
+   "pair": "WIFUSDT"
+  },
+  {
+   "symbol": "FLOKI-USD",
+   "name": "Floki",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "floki",
+   "provider": "binance",
+   "pair": "FLOKIUSDT"
+  },
+  {
+   "symbol": "JASMY-USD",
+   "name": "JasmyCoin",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "jasmycoin",
+   "provider": "binance",
+   "pair": "JASMYUSDT"
+  },
+  {
+   "symbol": "JUP-USD",
+   "name": "Jupiter (Solana)",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "jupiter-exchange-solana",
+   "provider": "binance",
+   "pair": "JUPUSDT"
+  },
+  {
+   "symbol": "PYTH-USD",
+   "name": "Pyth Network",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "pyth-network",
+   "provider": "binance",
+   "pair": "PYTHUSDT"
+  },
+  {
+   "symbol": "RAY-USD",
+   "name": "Raydium (Solana)",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "raydium",
+   "provider": "binance",
+   "pair": "RAYUSDT"
+  },
+  {
+   "symbol": "JTO-USD",
+   "name": "Jito (Solana)",
+   "class": "Crypto",
+   "tier": "Small & meme",
+   "bench": "BTC-USD",
+   "cg": "jito-governance-token",
+   "provider": "binance",
+   "pair": "JTOUSDT"
   },
   {
    "symbol": "RELIANCE.NS",
    "name": "Reliance Industries",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "TCS.NS",
    "name": "Tata Consultancy Services",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "HDFCBANK.NS",
    "name": "HDFC Bank",
    "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "INFY.NS",
-   "name": "Infosys",
-   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "ICICIBANK.NS",
    "name": "ICICI Bank",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
-   "symbol": "HINDUNILVR.NS",
-   "name": "Hindustan Unilever",
+   "symbol": "INFY.NS",
+   "name": "Infosys",
    "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "ITC.NS",
-   "name": "ITC Limited",
-   "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "SBIN.NS",
-   "name": "State Bank of India",
-   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "BHARTIARTL.NS",
    "name": "Bharti Airtel",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
-   "symbol": "KOTAKBANK.NS",
-   "name": "Kotak Mahindra Bank",
+   "symbol": "SBIN.NS",
+   "name": "State Bank of India",
    "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ITC.NS",
+   "name": "ITC Limited",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HINDUNILVR.NS",
+   "name": "Hindustan Unilever",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "LT.NS",
    "name": "Larsen & Toubro",
    "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KOTAKBANK.NS",
+   "name": "Kotak Mahindra Bank",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "AXISBANK.NS",
    "name": "Axis Bank",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "BAJFINANCE.NS",
    "name": "Bajaj Finance",
    "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "ASIANPAINT.NS",
-   "name": "Asian Paints",
-   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "MARUTI.NS",
    "name": "Maruti Suzuki",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "SUNPHARMA.NS",
    "name": "Sun Pharma",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "TITAN.NS",
    "name": "Titan Company",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "ULTRACEMCO.NS",
    "name": "UltraTech Cement",
    "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ASIANPAINT.NS",
+   "name": "Asian Paints",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "NESTLEIND.NS",
    "name": "Nestle India",
    "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "WIPRO.NS",
-   "name": "Wipro",
-   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "HCLTECH.NS",
    "name": "HCLTech",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
-   "symbol": "ONGC.NS",
-   "name": "ONGC",
+   "symbol": "WIPRO.NS",
+   "name": "Wipro",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "NTPC.NS",
    "name": "NTPC",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "POWERGRID.NS",
    "name": "Power Grid Corporation",
    "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ONGC.NS",
+   "name": "ONGC",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "TATASTEEL.NS",
    "name": "Tata Steel",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "M&M.NS",
    "name": "Mahindra & Mahindra",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "ADANIENT.NS",
    "name": "Adani Enterprises",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "ADANIPORTS.NS",
    "name": "Adani Ports",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "JSWSTEEL.NS",
    "name": "JSW Steel",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "COALINDIA.NS",
    "name": "Coal India",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "BAJAJFINSV.NS",
    "name": "Bajaj Finserv",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "TECHM.NS",
    "name": "Tech Mahindra",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "INDUSINDBK.NS",
    "name": "IndusInd Bank",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "HINDALCO.NS",
    "name": "Hindalco",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "DRREDDY.NS",
    "name": "Dr Reddy's Laboratories",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "CIPLA.NS",
    "name": "Cipla",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "EICHERMOT.NS",
    "name": "Eicher Motors",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "GRASIM.NS",
    "name": "Grasim Industries",
    "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "BPCL.NS",
-   "name": "Bharat Petroleum",
-   "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "BRITANNIA.NS",
-   "name": "Britannia Industries",
-   "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "DIVISLAB.NS",
-   "name": "Divi's Laboratories",
-   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "APOLLOHOSP.NS",
    "name": "Apollo Hospitals",
    "class": "Stock (India)",
-   "bench": "^NSEI"
-  },
-  {
-   "symbol": "HEROMOTOCO.NS",
-   "name": "Hero MotoCorp",
-   "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "TATACONSUM.NS",
    "name": "Tata Consumer Products",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "SBILIFE.NS",
    "name": "SBI Life Insurance",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "HDFCLIFE.NS",
    "name": "HDFC Life Insurance",
    "class": "Stock (India)",
+   "tier": "Blue chip",
    "bench": "^NSEI"
   },
   {
    "symbol": "BAJAJ-AUTO.NS",
    "name": "Bajaj Auto",
    "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ETERNAL.NS",
+   "name": "Eternal (Zomato)",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TRENT.NS",
+   "name": "Trent",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BEL.NS",
+   "name": "Bharat Electronics",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SHRIRAMFIN.NS",
+   "name": "Shriram Finance",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JIOFIN.NS",
+   "name": "Jio Financial Services",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "INDIGO.NS",
+   "name": "InterGlobe Aviation (IndiGo)",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MAXHEALTH.NS",
+   "name": "Max Healthcare",
+   "class": "Stock (India)",
+   "tier": "Blue chip",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ADANIGREEN.NS",
+   "name": "Adani Green Energy",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ADANIPOWER.NS",
+   "name": "Adani Power",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ADANIENSOL.NS",
+   "name": "Adani Energy Solutions",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AMBUJACEM.NS",
+   "name": "Ambuja Cements",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BAJAJHLDNG.NS",
+   "name": "Bajaj Holdings",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BANKBARODA.NS",
+   "name": "Bank of Baroda",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BOSCHLTD.NS",
+   "name": "Bosch",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BPCL.NS",
+   "name": "Bharat Petroleum",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BRITANNIA.NS",
+   "name": "Britannia Industries",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CANBK.NS",
+   "name": "Canara Bank",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CGPOWER.NS",
+   "name": "CG Power",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CHOLAFIN.NS",
+   "name": "Cholamandalam Investment",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DABUR.NS",
+   "name": "Dabur India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DIVISLAB.NS",
+   "name": "Divi's Laboratories",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DLF.NS",
+   "name": "DLF",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DMART.NS",
+   "name": "Avenue Supermarts (DMart)",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GAIL.NS",
+   "name": "GAIL India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GODREJCP.NS",
+   "name": "Godrej Consumer Products",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HAVELLS.NS",
+   "name": "Havells India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HEROMOTOCO.NS",
+   "name": "Hero MotoCorp",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HAL.NS",
+   "name": "Hindustan Aeronautics",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HDFCAMC.NS",
+   "name": "HDFC Asset Management",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HYUNDAI.NS",
+   "name": "Hyundai Motor India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ICICIGI.NS",
+   "name": "ICICI Lombard",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ICICIPRULI.NS",
+   "name": "ICICI Prudential Life",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "INDHOTEL.NS",
+   "name": "Indian Hotels Company",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IOC.NS",
+   "name": "Indian Oil Corporation",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IRCTC.NS",
+   "name": "IRCTC",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IRFC.NS",
+   "name": "Indian Railway Finance Corporation",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JINDALSTEL.NS",
+   "name": "Jindal Steel & Power",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LICI.NS",
+   "name": "Life Insurance Corporation of India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LODHA.NS",
+   "name": "Macrotech Developers (Lodha)",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LTIM.NS",
+   "name": "LTIMindtree",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MARICO.NS",
+   "name": "Marico",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MOTHERSON.NS",
+   "name": "Samvardhana Motherson",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NAUKRI.NS",
+   "name": "Info Edge (Naukri)",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NHPC.NS",
+   "name": "NHPC",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PIDILITIND.NS",
+   "name": "Pidilite Industries",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PFC.NS",
+   "name": "Power Finance Corporation",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PNB.NS",
+   "name": "Punjab National Bank",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "POLYCAB.NS",
+   "name": "Polycab India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "RECLTD.NS",
+   "name": "REC Limited",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SIEMENS.NS",
+   "name": "Siemens India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SRF.NS",
+   "name": "SRF",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SWIGGY.NS",
+   "name": "Swiggy",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TATAPOWER.NS",
+   "name": "Tata Power",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TMPV.NS",
+   "name": "Tata Motors Passenger Vehicles",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TORNTPHARM.NS",
+   "name": "Torrent Pharmaceuticals",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TVSMOTOR.NS",
+   "name": "TVS Motor Company",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "UNIONBANK.NS",
+   "name": "Union Bank of India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "VBL.NS",
+   "name": "Varun Beverages",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "VEDL.NS",
+   "name": "Vedanta",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ZYDUSLIFE.NS",
+   "name": "Zydus Lifesciences",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ABB.NS",
+   "name": "ABB India",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BHEL.NS",
+   "name": "Bharat Heavy Electricals",
+   "class": "Stock (India)",
+   "tier": "Large cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ABCAPITAL.NS",
+   "name": "Aditya Birla Capital",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ACC.NS",
+   "name": "ACC",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ALKEM.NS",
+   "name": "Alkem Laboratories",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "APLAPOLLO.NS",
+   "name": "APL Apollo Tubes",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ASHOKLEY.NS",
+   "name": "Ashok Leyland",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ASTRAL.NS",
+   "name": "Astral",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AUBANK.NS",
+   "name": "AU Small Finance Bank",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AUROPHARMA.NS",
+   "name": "Aurobindo Pharma",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BALKRISIND.NS",
+   "name": "Balkrishna Industries",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BANDHANBNK.NS",
+   "name": "Bandhan Bank",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BANKINDIA.NS",
+   "name": "Bank of India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BDL.NS",
+   "name": "Bharat Dynamics",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BHARATFORG.NS",
+   "name": "Bharat Forge",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BIOCON.NS",
+   "name": "Biocon",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BSE.NS",
+   "name": "BSE Limited",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "COFORGE.NS",
+   "name": "Coforge",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "COLPAL.NS",
+   "name": "Colgate-Palmolive India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CONCOR.NS",
+   "name": "Container Corporation of India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CUMMINSIND.NS",
+   "name": "Cummins India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DALBHARAT.NS",
+   "name": "Dalmia Bharat",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DIXON.NS",
+   "name": "Dixon Technologies",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ESCORTS.NS",
+   "name": "Escorts Kubota",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "EXIDEIND.NS",
+   "name": "Exide Industries",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "FEDERALBNK.NS",
+   "name": "Federal Bank",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "FORTIS.NS",
+   "name": "Fortis Healthcare",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GLENMARK.NS",
+   "name": "Glenmark Pharmaceuticals",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GMRAIRPORT.NS",
+   "name": "GMR Airports",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GODREJPROP.NS",
+   "name": "Godrej Properties",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HINDPETRO.NS",
+   "name": "Hindustan Petroleum",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HINDZINC.NS",
+   "name": "Hindustan Zinc",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HUDCO.NS",
+   "name": "HUDCO",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IDEA.NS",
+   "name": "Vodafone Idea",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IDFCFIRSTB.NS",
+   "name": "IDFC First Bank",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IGL.NS",
+   "name": "Indraprastha Gas",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "INDIANB.NS",
+   "name": "Indian Bank",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "INDUSTOWER.NS",
+   "name": "Indus Towers",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IPCALAB.NS",
+   "name": "IPCA Laboratories",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JKCEMENT.NS",
+   "name": "JK Cement",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JSWENERGY.NS",
+   "name": "JSW Energy",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JUBLFOOD.NS",
+   "name": "Jubilant FoodWorks",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KALYANKJIL.NS",
+   "name": "Kalyan Jewellers",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KPITTECH.NS",
+   "name": "KPIT Technologies",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LAURUSLABS.NS",
+   "name": "Laurus Labs",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LICHSGFIN.NS",
+   "name": "LIC Housing Finance",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LTF.NS",
+   "name": "L&T Finance",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LUPIN.NS",
+   "name": "Lupin",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "M&MFIN.NS",
+   "name": "Mahindra & Mahindra Financial Services",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MANKIND.NS",
+   "name": "Mankind Pharma",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MAZDOCK.NS",
+   "name": "Mazagon Dock Shipbuilders",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MCX.NS",
+   "name": "Multi Commodity Exchange",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MFSL.NS",
+   "name": "Max Financial Services",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MPHASIS.NS",
+   "name": "Mphasis",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MRF.NS",
+   "name": "MRF",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MUTHOOTFIN.NS",
+   "name": "Muthoot Finance",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NMDC.NS",
+   "name": "NMDC",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NYKAA.NS",
+   "name": "FSN E-Commerce (Nykaa)",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "OBEROIRLTY.NS",
+   "name": "Oberoi Realty",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "OFSS.NS",
+   "name": "Oracle Financial Services Software",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "OIL.NS",
+   "name": "Oil India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PAGEIND.NS",
+   "name": "Page Industries",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PATANJALI.NS",
+   "name": "Patanjali Foods",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PAYTM.NS",
+   "name": "One97 Communications (Paytm)",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PERSISTENT.NS",
+   "name": "Persistent Systems",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PETRONET.NS",
+   "name": "Petronet LNG",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PHOENIXLTD.NS",
+   "name": "Phoenix Mills",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PIIND.NS",
+   "name": "PI Industries",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "POLICYBZR.NS",
+   "name": "PB Fintech (Policybazaar)",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PRESTIGE.NS",
+   "name": "Prestige Estates Projects",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "RVNL.NS",
+   "name": "Rail Vikas Nigam",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SAIL.NS",
+   "name": "Steel Authority of India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SBICARD.NS",
+   "name": "SBI Cards and Payment Services",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SHREECEM.NS",
+   "name": "Shree Cement",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SOLARINDS.NS",
+   "name": "Solar Industries India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SONACOMS.NS",
+   "name": "Sona BLW Precision Forgings",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SUNDARMFIN.NS",
+   "name": "Sundaram Finance",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SUPREMEIND.NS",
+   "name": "Supreme Industries",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SUZLON.NS",
+   "name": "Suzlon Energy",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SYNGENE.NS",
+   "name": "Syngene International",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TATACOMM.NS",
+   "name": "Tata Communications",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TATAELXSI.NS",
+   "name": "Tata Elxsi",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TATATECH.NS",
+   "name": "Tata Technologies",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TIINDIA.NS",
+   "name": "Tube Investments of India",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TORNTPOWER.NS",
+   "name": "Torrent Power",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "UPL.NS",
+   "name": "UPL",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "UNOMINDA.NS",
+   "name": "Uno Minda",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "VOLTAS.NS",
+   "name": "Voltas",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "WAAREEENER.NS",
+   "name": "Waaree Energies",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "YESBANK.NS",
+   "name": "Yes Bank",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "COCHINSHIP.NS",
+   "name": "Cochin Shipyard",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CDSL.NS",
+   "name": "Central Depository Services",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ANGELONE.NS",
+   "name": "Angel One",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IREDA.NS",
+   "name": "Indian Renewable Energy Development Agency",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "OLAELEC.NS",
+   "name": "Ola Electric Mobility",
+   "class": "Stock (India)",
+   "tier": "Mid cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AARTIIND.NS",
+   "name": "Aarti Industries",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AFFLE.NS",
+   "name": "Affle India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AJANTPHARM.NS",
+   "name": "Ajanta Pharma",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "AMBER.NS",
+   "name": "Amber Enterprises",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ANANDRATHI.NS",
+   "name": "Anand Rathi Wealth",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "APTUS.NS",
+   "name": "Aptus Value Housing Finance",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "BSOFT.NS",
+   "name": "Birlasoft",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CAMS.NS",
+   "name": "Computer Age Management Services",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CASTROLIND.NS",
+   "name": "Castrol India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CEATLTD.NS",
+   "name": "CEAT",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CENTRALBK.NS",
+   "name": "Central Bank of India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CESC.NS",
+   "name": "CESC",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CHAMBLFERT.NS",
+   "name": "Chambal Fertilisers",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "CROMPTON.NS",
+   "name": "Crompton Greaves Consumer Electricals",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DEEPAKNTR.NS",
+   "name": "Deepak Nitrite",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "DEVYANI.NS",
+   "name": "Devyani International",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "EIDPARRY.NS",
+   "name": "EID Parry India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ENGINERSIN.NS",
+   "name": "Engineers India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "FINCABLES.NS",
+   "name": "Finolex Cables",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "FSL.NS",
+   "name": "Firstsource Solutions",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GRANULES.NS",
+   "name": "Granules India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "GSPL.NS",
+   "name": "Gujarat State Petronet",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "HFCL.NS",
+   "name": "HFCL",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IEX.NS",
+   "name": "Indian Energy Exchange",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "IRCON.NS",
+   "name": "IRCON International",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JBCHEPHARM.NS",
+   "name": "JB Chemicals & Pharmaceuticals",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JKTYRE.NS",
+   "name": "JK Tyre & Industries",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "JMFINANCIL.NS",
+   "name": "JM Financial",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KAJARIACER.NS",
+   "name": "Kajaria Ceramics",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KEC.NS",
+   "name": "KEC International",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KIMS.NS",
+   "name": "Krishna Institute of Medical Sciences",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "KNRCON.NS",
+   "name": "KNR Constructions",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LATENTVIEW.NS",
+   "name": "Latent View Analytics",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "LEMONTREE.NS",
+   "name": "Lemon Tree Hotels",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MANAPPURAM.NS",
+   "name": "Manappuram Finance",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "MGL.NS",
+   "name": "Mahanagar Gas",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NATCOPHARM.NS",
+   "name": "Natco Pharma",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NAVINFLUOR.NS",
+   "name": "Navin Fluorine International",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NBCC.NS",
+   "name": "NBCC India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NCC.NS",
+   "name": "NCC Limited",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "NLCINDIA.NS",
+   "name": "NLC India",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "PNBHOUSING.NS",
+   "name": "PNB Housing Finance",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "POONAWALLA.NS",
+   "name": "Poonawalla Fincorp",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "RADICO.NS",
+   "name": "Radico Khaitan",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "RAILTEL.NS",
+   "name": "RailTel Corporation",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "REDINGTON.NS",
+   "name": "Redington",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "RITES.NS",
+   "name": "RITES",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SJVN.NS",
+   "name": "SJVN",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "SONATSOFTW.NS",
+   "name": "Sonata Software",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "STARHEALTH.NS",
+   "name": "Star Health and Allied Insurance",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TANLA.NS",
+   "name": "Tanla Platforms",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TRIDENT.NS",
+   "name": "Trident",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "TRITURBINE.NS",
+   "name": "Triveni Turbine",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "UJJIVANSFB.NS",
+   "name": "Ujjivan Small Finance Bank",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "WELCORP.NS",
+   "name": "Welspun Corp",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ZEEL.NS",
+   "name": "Zee Entertainment",
+   "class": "Stock (India)",
+   "tier": "Small cap",
+   "bench": "^NSEI"
+  },
+  {
+   "symbol": "ZENSARTECH.NS",
+   "name": "Zensar Technologies",
+   "class": "Stock (India)",
+   "tier": "Small cap",
    "bench": "^NSEI"
   },
   {
    "symbol": "AAPL",
    "name": "Apple",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "aapl.us"
   },
@@ -512,6 +3241,7 @@
    "symbol": "MSFT",
    "name": "Microsoft",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "msft.us"
   },
@@ -519,6 +3249,7 @@
    "symbol": "NVDA",
    "name": "Nvidia",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "nvda.us"
   },
@@ -526,6 +3257,7 @@
    "symbol": "AMZN",
    "name": "Amazon",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "amzn.us"
   },
@@ -533,6 +3265,7 @@
    "symbol": "GOOGL",
    "name": "Alphabet (Google)",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "googl.us"
   },
@@ -540,6 +3273,7 @@
    "symbol": "META",
    "name": "Meta Platforms",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "meta.us"
   },
@@ -547,6 +3281,7 @@
    "symbol": "TSLA",
    "name": "Tesla",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "tsla.us"
   },
@@ -554,6 +3289,7 @@
    "symbol": "BRK-B",
    "name": "Berkshire Hathaway",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "brk-b.us"
   },
@@ -561,6 +3297,7 @@
    "symbol": "AVGO",
    "name": "Broadcom",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "avgo.us"
   },
@@ -568,6 +3305,7 @@
    "symbol": "LLY",
    "name": "Eli Lilly",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "lly.us"
   },
@@ -575,6 +3313,7 @@
    "symbol": "JPM",
    "name": "JPMorgan Chase",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "jpm.us"
   },
@@ -582,6 +3321,7 @@
    "symbol": "V",
    "name": "Visa",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "v.us"
   },
@@ -589,6 +3329,7 @@
    "symbol": "UNH",
    "name": "UnitedHealth",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "unh.us"
   },
@@ -596,6 +3337,7 @@
    "symbol": "XOM",
    "name": "Exxon Mobil",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "xom.us"
   },
@@ -603,6 +3345,7 @@
    "symbol": "MA",
    "name": "Mastercard",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "ma.us"
   },
@@ -610,6 +3353,7 @@
    "symbol": "COST",
    "name": "Costco",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "cost.us"
   },
@@ -617,6 +3361,7 @@
    "symbol": "HD",
    "name": "Home Depot",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "hd.us"
   },
@@ -624,6 +3369,7 @@
    "symbol": "PG",
    "name": "Procter & Gamble",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "pg.us"
   },
@@ -631,13 +3377,23 @@
    "symbol": "JNJ",
    "name": "Johnson & Johnson",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "jnj.us"
+  },
+  {
+   "symbol": "WMT",
+   "name": "Walmart",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "wmt.us"
   },
   {
    "symbol": "NFLX",
    "name": "Netflix",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "nflx.us"
   },
@@ -645,6 +3401,7 @@
    "symbol": "ORCL",
    "name": "Oracle",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "orcl.us"
   },
@@ -652,69 +3409,167 @@
    "symbol": "BAC",
    "name": "Bank of America",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "bac.us"
-  },
-  {
-   "symbol": "ABBV",
-   "name": "AbbVie",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "abbv.us"
-  },
-  {
-   "symbol": "CRM",
-   "name": "Salesforce",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "crm.us"
-  },
-  {
-   "symbol": "AMD",
-   "name": "Advanced Micro Devices",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "amd.us"
   },
   {
    "symbol": "KO",
    "name": "Coca-Cola",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "ko.us"
-  },
-  {
-   "symbol": "WMT",
-   "name": "Walmart",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "wmt.us"
   },
   {
    "symbol": "CVX",
    "name": "Chevron",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "cvx.us"
-  },
-  {
-   "symbol": "MRK",
-   "name": "Merck",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "mrk.us"
   },
   {
    "symbol": "PEP",
    "name": "PepsiCo",
    "class": "Stock (US)",
+   "tier": "Blue chip",
    "bench": "^GSPC",
    "stooq": "pep.us"
+  },
+  {
+   "symbol": "MCD",
+   "name": "McDonald's",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "mcd.us"
+  },
+  {
+   "symbol": "DIS",
+   "name": "Disney",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "dis.us"
+  },
+  {
+   "symbol": "IBM",
+   "name": "IBM",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "ibm.us"
+  },
+  {
+   "symbol": "CAT",
+   "name": "Caterpillar",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "cat.us"
+  },
+  {
+   "symbol": "GS",
+   "name": "Goldman Sachs",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "gs.us"
+  },
+  {
+   "symbol": "AXP",
+   "name": "American Express",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "axp.us"
+  },
+  {
+   "symbol": "HON",
+   "name": "Honeywell",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "hon.us"
+  },
+  {
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "amgn.us"
+  },
+  {
+   "symbol": "CSCO",
+   "name": "Cisco",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "csco.us"
+  },
+  {
+   "symbol": "MRK",
+   "name": "Merck",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "mrk.us"
+  },
+  {
+   "symbol": "NKE",
+   "name": "Nike",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "nke.us"
+  },
+  {
+   "symbol": "VZ",
+   "name": "Verizon",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "vz.us"
+  },
+  {
+   "symbol": "TRV",
+   "name": "Travelers",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "trv.us"
+  },
+  {
+   "symbol": "CRM",
+   "name": "Salesforce",
+   "class": "Stock (US)",
+   "tier": "Blue chip",
+   "bench": "^GSPC",
+   "stooq": "crm.us"
+  },
+  {
+   "symbol": "ABBV",
+   "name": "AbbVie",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "abbv.us"
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "amd.us"
   },
   {
    "symbol": "TMO",
    "name": "Thermo Fisher Scientific",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "tmo.us"
   },
@@ -722,34 +3577,23 @@
    "symbol": "ADBE",
    "name": "Adobe",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "adbe.us"
-  },
-  {
-   "symbol": "CSCO",
-   "name": "Cisco",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "csco.us"
   },
   {
    "symbol": "ACN",
    "name": "Accenture",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "acn.us"
-  },
-  {
-   "symbol": "MCD",
-   "name": "McDonald's",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "mcd.us"
   },
   {
    "symbol": "LIN",
    "name": "Linde",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "lin.us"
   },
@@ -757,20 +3601,15 @@
    "symbol": "ABT",
    "name": "Abbott Laboratories",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "abt.us"
-  },
-  {
-   "symbol": "DIS",
-   "name": "Disney",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "dis.us"
   },
   {
    "symbol": "QCOM",
    "name": "Qualcomm",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "qcom.us"
   },
@@ -778,6 +3617,7 @@
    "symbol": "TXN",
    "name": "Texas Instruments",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "txn.us"
   },
@@ -785,27 +3625,15 @@
    "symbol": "INTC",
    "name": "Intel",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "intc.us"
-  },
-  {
-   "symbol": "CAT",
-   "name": "Caterpillar",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "cat.us"
-  },
-  {
-   "symbol": "IBM",
-   "name": "IBM",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "ibm.us"
   },
   {
    "symbol": "GE",
    "name": "GE Aerospace",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "ge.us"
   },
@@ -813,161 +3641,1113 @@
    "symbol": "PFE",
    "name": "Pfizer",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "pfe.us"
-  },
-  {
-   "symbol": "NKE",
-   "name": "Nike",
-   "class": "Stock (US)",
-   "bench": "^GSPC",
-   "stooq": "nke.us"
   },
   {
    "symbol": "UBER",
    "name": "Uber",
    "class": "Stock (US)",
+   "tier": "Large cap",
    "bench": "^GSPC",
    "stooq": "uber.us"
   },
   {
-   "symbol": "BTC-USD",
-   "name": "Bitcoin",
-   "class": "Crypto",
-   "cg": "bitcoin"
+   "symbol": "PM",
+   "name": "Philip Morris International",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "pm.us"
   },
   {
-   "symbol": "ETH-USD",
-   "name": "Ethereum",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "ethereum"
+   "symbol": "T",
+   "name": "AT&T",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "t.us"
   },
   {
-   "symbol": "BNB-USD",
-   "name": "BNB",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "binancecoin"
+   "symbol": "CMCSA",
+   "name": "Comcast",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "cmcsa.us"
   },
   {
-   "symbol": "XRP-USD",
-   "name": "XRP",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "ripple"
+   "symbol": "WFC",
+   "name": "Wells Fargo",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "wfc.us"
   },
   {
-   "symbol": "SOL-USD",
-   "name": "Solana",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "solana"
+   "symbol": "MS",
+   "name": "Morgan Stanley",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "ms.us"
   },
   {
-   "symbol": "ADA-USD",
-   "name": "Cardano",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "cardano"
+   "symbol": "C",
+   "name": "Citigroup",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "c.us"
   },
   {
-   "symbol": "DOGE-USD",
-   "name": "Dogecoin",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "dogecoin"
+   "symbol": "BLK",
+   "name": "BlackRock",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "blk.us"
   },
   {
-   "symbol": "TRX-USD",
-   "name": "TRON",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "tron"
+   "symbol": "SCHW",
+   "name": "Charles Schwab",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "schw.us"
   },
   {
-   "symbol": "AVAX-USD",
-   "name": "Avalanche",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "avalanche-2"
+   "symbol": "SPGI",
+   "name": "S&P Global",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "spgi.us"
   },
   {
-   "symbol": "LINK-USD",
-   "name": "Chainlink",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "chainlink"
+   "symbol": "AMAT",
+   "name": "Applied Materials",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "amat.us"
   },
   {
-   "symbol": "DOT-USD",
-   "name": "Polkadot",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "polkadot"
+   "symbol": "MU",
+   "name": "Micron Technology",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "mu.us"
   },
   {
-   "symbol": "LTC-USD",
-   "name": "Litecoin",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "litecoin"
+   "symbol": "LRCX",
+   "name": "Lam Research",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "lrcx.us"
   },
   {
-   "symbol": "BCH-USD",
-   "name": "Bitcoin Cash",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "bitcoin-cash"
+   "symbol": "KLAC",
+   "name": "KLA",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "klac.us"
   },
   {
-   "symbol": "XLM-USD",
-   "name": "Stellar",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "stellar"
+   "symbol": "NOW",
+   "name": "ServiceNow",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "now.us"
   },
   {
-   "symbol": "ATOM-USD",
-   "name": "Cosmos",
-   "class": "Crypto",
-   "bench": "BTC-USD",
-   "cg": "cosmos"
+   "symbol": "INTU",
+   "name": "Intuit",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "intu.us"
   },
   {
-   "symbol": "GC=F",
-   "name": "Gold",
-   "class": "Commodity"
+   "symbol": "PANW",
+   "name": "Palo Alto Networks",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "panw.us"
   },
   {
-   "symbol": "SI=F",
-   "name": "Silver",
-   "class": "Commodity"
+   "symbol": "PLTR",
+   "name": "Palantir",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "pltr.us"
   },
   {
-   "symbol": "CL=F",
-   "name": "Crude oil",
-   "class": "Commodity"
+   "symbol": "SBUX",
+   "name": "Starbucks",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "sbux.us"
   },
   {
-   "symbol": "NG=F",
-   "name": "Natural gas",
-   "class": "Commodity"
+   "symbol": "LOW",
+   "name": "Lowe's",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "low.us"
   },
   {
-   "symbol": "HG=F",
-   "name": "Copper",
-   "class": "Commodity"
+   "symbol": "TJX",
+   "name": "TJX Companies",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "tjx.us"
   },
   {
-   "symbol": "INR=X",
-   "name": "USD/INR",
-   "class": "Currency"
+   "symbol": "BKNG",
+   "name": "Booking Holdings",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "bkng.us"
   },
   {
-   "symbol": "DX-Y.NYB",
-   "name": "US Dollar Index",
-   "class": "Currency"
+   "symbol": "MDT",
+   "name": "Medtronic",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "mdt.us"
+  },
+  {
+   "symbol": "ISRG",
+   "name": "Intuitive Surgical",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "isrg.us"
+  },
+  {
+   "symbol": "GILD",
+   "name": "Gilead Sciences",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "gild.us"
+  },
+  {
+   "symbol": "BMY",
+   "name": "Bristol-Myers Squibb",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "bmy.us"
+  },
+  {
+   "symbol": "DHR",
+   "name": "Danaher",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "dhr.us"
+  },
+  {
+   "symbol": "RTX",
+   "name": "RTX",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "rtx.us"
+  },
+  {
+   "symbol": "LMT",
+   "name": "Lockheed Martin",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "lmt.us"
+  },
+  {
+   "symbol": "BA",
+   "name": "Boeing",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "ba.us"
+  },
+  {
+   "symbol": "DE",
+   "name": "Deere",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "de.us"
+  },
+  {
+   "symbol": "UPS",
+   "name": "United Parcel Service",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "ups.us"
+  },
+  {
+   "symbol": "UNP",
+   "name": "Union Pacific",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "unp.us"
+  },
+  {
+   "symbol": "COP",
+   "name": "ConocoPhillips",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "cop.us"
+  },
+  {
+   "symbol": "SLB",
+   "name": "SLB (Schlumberger)",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "slb.us"
+  },
+  {
+   "symbol": "NEE",
+   "name": "NextEra Energy",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "nee.us"
+  },
+  {
+   "symbol": "SO",
+   "name": "Southern Company",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "so.us"
+  },
+  {
+   "symbol": "DUK",
+   "name": "Duke Energy",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "duk.us"
+  },
+  {
+   "symbol": "CL",
+   "name": "Colgate-Palmolive",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "cl.us"
+  },
+  {
+   "symbol": "MDLZ",
+   "name": "Mondelez",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "mdlz.us"
+  },
+  {
+   "symbol": "MO",
+   "name": "Altria",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "mo.us"
+  },
+  {
+   "symbol": "TGT",
+   "name": "Target",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "tgt.us"
+  },
+  {
+   "symbol": "F",
+   "name": "Ford Motor",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "f.us"
+  },
+  {
+   "symbol": "GM",
+   "name": "General Motors",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "gm.us"
+  },
+  {
+   "symbol": "ANET",
+   "name": "Arista Networks",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "anet.us"
+  },
+  {
+   "symbol": "CRWD",
+   "name": "CrowdStrike",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "crwd.us"
+  },
+  {
+   "symbol": "SHOP",
+   "name": "Shopify",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "shop.us"
+  },
+  {
+   "symbol": "ADP",
+   "name": "Automatic Data Processing",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "adp.us"
+  },
+  {
+   "symbol": "ELV",
+   "name": "Elevance Health",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "elv.us"
+  },
+  {
+   "symbol": "CI",
+   "name": "Cigna",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "ci.us"
+  },
+  {
+   "symbol": "REGN",
+   "name": "Regeneron",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "regn.us"
+  },
+  {
+   "symbol": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "vrtx.us"
+  },
+  {
+   "symbol": "ZTS",
+   "name": "Zoetis",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "zts.us"
+  },
+  {
+   "symbol": "PYPL",
+   "name": "PayPal",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "pypl.us"
+  },
+  {
+   "symbol": "EOG",
+   "name": "EOG Resources",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "eog.us"
+  },
+  {
+   "symbol": "MMM",
+   "name": "3M",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "mmm.us"
+  },
+  {
+   "symbol": "FDX",
+   "name": "FedEx",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "fdx.us"
+  },
+  {
+   "symbol": "EMR",
+   "name": "Emerson Electric",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "emr.us"
+  },
+  {
+   "symbol": "ETN",
+   "name": "Eaton",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "etn.us"
+  },
+  {
+   "symbol": "PGR",
+   "name": "Progressive",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "pgr.us"
+  },
+  {
+   "symbol": "CB",
+   "name": "Chubb",
+   "class": "Stock (US)",
+   "tier": "Large cap",
+   "bench": "^GSPC",
+   "stooq": "cb.us"
+  },
+  {
+   "symbol": "ETSY",
+   "name": "Etsy",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "etsy.us"
+  },
+  {
+   "symbol": "ROKU",
+   "name": "Roku",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "roku.us"
+  },
+  {
+   "symbol": "DOCU",
+   "name": "DocuSign",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "docu.us"
+  },
+  {
+   "symbol": "CHWY",
+   "name": "Chewy",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "chwy.us"
+  },
+  {
+   "symbol": "FIVE",
+   "name": "Five Below",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "five.us"
+  },
+  {
+   "symbol": "RH",
+   "name": "RH",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "rh.us"
+  },
+  {
+   "symbol": "CROX",
+   "name": "Crocs",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "crox.us"
+  },
+  {
+   "symbol": "PII",
+   "name": "Polaris",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "pii.us"
+  },
+  {
+   "symbol": "THO",
+   "name": "Thor Industries",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "tho.us"
+  },
+  {
+   "symbol": "HOG",
+   "name": "Harley-Davidson",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "hog.us"
+  },
+  {
+   "symbol": "LEA",
+   "name": "Lear",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "lea.us"
+  },
+  {
+   "symbol": "WWD",
+   "name": "Woodward",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "wwd.us"
+  },
+  {
+   "symbol": "GGG",
+   "name": "Graco",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "ggg.us"
+  },
+  {
+   "symbol": "ZION",
+   "name": "Zions Bancorporation",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "zion.us"
+  },
+  {
+   "symbol": "CMA",
+   "name": "Comerica",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "cma.us"
+  },
+  {
+   "symbol": "EWBC",
+   "name": "East West Bancorp",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "ewbc.us"
+  },
+  {
+   "symbol": "WAL",
+   "name": "Western Alliance Bancorporation",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "wal.us"
+  },
+  {
+   "symbol": "TXRH",
+   "name": "Texas Roadhouse",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "txrh.us"
+  },
+  {
+   "symbol": "CASY",
+   "name": "Casey's General Stores",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "casy.us"
+  },
+  {
+   "symbol": "FIX",
+   "name": "Comfort Systems USA",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "fix.us"
+  },
+  {
+   "symbol": "EME",
+   "name": "EMCOR",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "eme.us"
+  },
+  {
+   "symbol": "OC",
+   "name": "Owens Corning",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "oc.us"
+  },
+  {
+   "symbol": "RGLD",
+   "name": "Royal Gold",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "rgld.us"
+  },
+  {
+   "symbol": "JEF",
+   "name": "Jefferies Financial",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "jef.us"
+  },
+  {
+   "symbol": "MANH",
+   "name": "Manhattan Associates",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "manh.us"
+  },
+  {
+   "symbol": "CIEN",
+   "name": "Ciena",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "cien.us"
+  },
+  {
+   "symbol": "LITE",
+   "name": "Lumentum",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "lite.us"
+  },
+  {
+   "symbol": "ONTO",
+   "name": "Onto Innovation",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "onto.us"
+  },
+  {
+   "symbol": "CELH",
+   "name": "Celsius Holdings",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "celh.us"
+  },
+  {
+   "symbol": "FND",
+   "name": "Floor & Decor",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "fnd.us"
+  },
+  {
+   "symbol": "BJ",
+   "name": "BJ's Wholesale Club",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "bj.us"
+  },
+  {
+   "symbol": "DT",
+   "name": "Dynatrace",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "dt.us"
+  },
+  {
+   "symbol": "SNAP",
+   "name": "Snap",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "snap.us"
+  },
+  {
+   "symbol": "PINS",
+   "name": "Pinterest",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "pins.us"
+  },
+  {
+   "symbol": "DKNG",
+   "name": "DraftKings",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "dkng.us"
+  },
+  {
+   "symbol": "AFRM",
+   "name": "Affirm",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "afrm.us"
+  },
+  {
+   "symbol": "HOOD",
+   "name": "Robinhood",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "hood.us"
+  },
+  {
+   "symbol": "COIN",
+   "name": "Coinbase",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "coin.us"
+  },
+  {
+   "symbol": "RBLX",
+   "name": "Roblox",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "rblx.us"
+  },
+  {
+   "symbol": "U",
+   "name": "Unity Software",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "u.us"
+  },
+  {
+   "symbol": "DDOG",
+   "name": "Datadog",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "ddog.us"
+  },
+  {
+   "symbol": "NET",
+   "name": "Cloudflare",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "net.us"
+  },
+  {
+   "symbol": "MDB",
+   "name": "MongoDB",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "mdb.us"
+  },
+  {
+   "symbol": "TTD",
+   "name": "The Trade Desk",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "ttd.us"
+  },
+  {
+   "symbol": "ZS",
+   "name": "Zscaler",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "zs.us"
+  },
+  {
+   "symbol": "OKTA",
+   "name": "Okta",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "okta.us"
+  },
+  {
+   "symbol": "HUBS",
+   "name": "HubSpot",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "hubs.us"
+  },
+  {
+   "symbol": "TWLO",
+   "name": "Twilio",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "twlo.us"
+  },
+  {
+   "symbol": "SOFI",
+   "name": "SoFi Technologies",
+   "class": "Stock (US)",
+   "tier": "Mid cap",
+   "bench": "^GSPC",
+   "stooq": "sofi.us"
+  },
+  {
+   "symbol": "PLUG",
+   "name": "Plug Power",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "plug.us"
+  },
+  {
+   "symbol": "UPST",
+   "name": "Upstart",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "upst.us"
+  },
+  {
+   "symbol": "RIOT",
+   "name": "Riot Platforms",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "riot.us"
+  },
+  {
+   "symbol": "MARA",
+   "name": "MARA Holdings",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "mara.us"
+  },
+  {
+   "symbol": "CLSK",
+   "name": "CleanSpark",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "clsk.us"
+  },
+  {
+   "symbol": "OPEN",
+   "name": "Opendoor Technologies",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "open.us"
+  },
+  {
+   "symbol": "LCID",
+   "name": "Lucid Group",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "lcid.us"
+  },
+  {
+   "symbol": "HIMS",
+   "name": "Hims & Hers Health",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "hims.us"
+  },
+  {
+   "symbol": "RKLB",
+   "name": "Rocket Lab",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "rklb.us"
+  },
+  {
+   "symbol": "JOBY",
+   "name": "Joby Aviation",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "joby.us"
+  },
+  {
+   "symbol": "ACHR",
+   "name": "Archer Aviation",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "achr.us"
+  },
+  {
+   "symbol": "ASTS",
+   "name": "AST SpaceMobile",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "asts.us"
+  },
+  {
+   "symbol": "IONQ",
+   "name": "IonQ",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "ionq.us"
+  },
+  {
+   "symbol": "RGTI",
+   "name": "Rigetti Computing",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "rgti.us"
+  },
+  {
+   "symbol": "SOUN",
+   "name": "SoundHound AI",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "soun.us"
+  },
+  {
+   "symbol": "BBAI",
+   "name": "BigBear.ai",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "bbai.us"
+  },
+  {
+   "symbol": "FUBO",
+   "name": "fuboTV",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "fubo.us"
+  },
+  {
+   "symbol": "CHPT",
+   "name": "ChargePoint",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "chpt.us"
+  },
+  {
+   "symbol": "FSLR",
+   "name": "First Solar",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "fslr.us"
+  },
+  {
+   "symbol": "ENPH",
+   "name": "Enphase Energy",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "enph.us"
+  },
+  {
+   "symbol": "RUN",
+   "name": "Sunrun",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "run.us"
+  },
+  {
+   "symbol": "SMCI",
+   "name": "Super Micro Computer",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "smci.us"
+  },
+  {
+   "symbol": "APLD",
+   "name": "Applied Digital",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "apld.us"
+  },
+  {
+   "symbol": "CVNA",
+   "name": "Carvana",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "cvna.us"
+  },
+  {
+   "symbol": "GME",
+   "name": "GameStop",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "gme.us"
+  },
+  {
+   "symbol": "AMC",
+   "name": "AMC Entertainment",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "amc.us"
+  },
+  {
+   "symbol": "NKLA",
+   "name": "Nikola",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "nkla.us"
+  },
+  {
+   "symbol": "BYND",
+   "name": "Beyond Meat",
+   "class": "Stock (US)",
+   "tier": "Small cap",
+   "bench": "^RUT",
+   "stooq": "bynd.us"
   }
  ]
 }
