@@ -1,7 +1,7 @@
 name: Dip Radar scan
 on:
   schedule:
-    - cron: "15 */3 * * *"   # every 3 hours (GitHub may delay it)
+    - cron: "15 */6 * * *"   # every 6 hours (600+ assets: fewer, bigger runs keep us well inside Yahoo's tolerance)
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -22,6 +22,7 @@ jobs:
           # Optional. Leave unset to keep these features off. Add them under Settings > Secrets and variables > Actions.
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}   # optional free key: turns on the US second-source price check
       - name: Save results
         run: |
           git config user.name "dip-radar"
