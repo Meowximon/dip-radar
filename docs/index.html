@@ -157,7 +157,8 @@ body.lock{overflow:hidden}
 <nav class="tabbar" aria-label="Sections"><div id="tabs"></div></nav>
 <script>
 const $=id=>document.getElementById(id);
-let D=null,RS={},SG=null,view="markets",sub={markets:"dumps",research:"news",signals:"live",more:"backtest"},cls="All",q="",sortBy="rank",grp="by_class";
+let D=null,RS={},SG=null,view="markets",sub={markets:"dumps",research:"news",signals:"live",more:"backtest"},cls="All",tierSel="All",pageN=80,q="",sortBy="rank",grp="by_class";
+const TIER_ORDER=["Blue chip","Large cap","Mid cap","Small cap","Major","Large","Mid","Small & meme","Broad index","Sector & theme","International","Gold & silver","Bonds & cash","India","US","Europe","Asia-Pacific","Volatility","Energy","Metals","Major pairs"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vc=v=>v.startsWith("Strong")?"Strong":v==="Watch"?"Watch":v.startsWith("Avoid")?"Avoid":v.startsWith("Possible")?"Err":"No";
 const chipc=v=>({Strong:"strong",Watch:"watch",Avoid:"avoid",Err:"err",No:"none"})[vc(v)];
@@ -183,10 +184,10 @@ function assetCard(a){
   let h=`<article class="asset" data-open="${esc(a.symbol)}" tabindex="0" role="button" aria-label="Open ${esc(a.name)}"><div class="a-top"><div><div class="nm">${esc(a.name)}</div><div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div></div>
   <div><div class="px num">${fmt(a.price,a.price<10?4:2)} <span class="sub">${esc(a.currency)}</span></div><div class="chg ${a.ret30<0?"down":"up"}">${a.ret30>0?"+":""}${a.ret30}% <span class="sub">30d</span></div></div></div>
   <div class="a-mid">${spark(a.spark)}<div class="ringwrap">${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div></div>
-  <div class="tags"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><span class="chip none">${esc(a.cause)}</span></div>`;
+  <div class="tags"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span>${a.tier?`<span class="chip none">${esc(a.tier)}</span>`:""}<span class="chip none">${esc(a.cause)}</span></div>`;
   if(a.verdict!=="No dip")h+=`<div class="why">${esc(q.why)}</div>`;
   (a.flags||[]).slice(0,1).forEach(f=>h+=`<div class="flag">${esc(clip(f,110))}</div>`);
-  h+=`<div class="go"><span class="pc">${r?`<span class="p">▲ ${r.pros.length}</span><span class="c">▼ ${r.cons.length}</span>`:""}<span class="sub num">${esc(a.price_date)} · ${chk}</span></span><span>Chart &amp; details ›</span></div></article>`;
+  h+=`<div class="go"><span class="pc">${r?`<span class="p">▲ ${r.pros.length}</span><span class="c">▼ ${r.cons.length}</span>`:""}<span class="sub num">${esc(a.price_date)} · ${chk} · ${esc(clip(a.source||"Yahoo Finance",30))}</span></span><span>Chart &amp; details ›</span></div></article>`;
   return h;
 }
 const lnk=i=>`<div class="sub"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a> · ${esc(i.source)} · <b>${esc(i.tier)}</b> · ${esc((i.date||"").slice(0,10))}</div>`;
@@ -348,7 +349,8 @@ function summaryTab(a){
   <button class="more" data-stab="details">See full details</button><p class="note">Research only. Not advice. Reasons come from keyword reading of headlines.</p>`;
 }
 function detailsTab(a){
-  const d=a.detail||{facts:[],good_if:[],risks:[]},r=RS[a.symbol],li=l=>l.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("");
+  if(!a.detail)return '<div class="soon">This asset has not dumped, so no detail has been generated. Full detail (price facts, strengths, risks, news) appears automatically when it dumps.</div>';
+  const d=a.detail,r=RS[a.symbol],li=l=>l.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("");
   let h=`<details open><summary>Price facts</summary>${li(d.facts||[])}</details><details open><summary>What would make it look good</summary>${li(d.good_if||[])}</details><details open><summary>Risks</summary>${li(d.risks||[])}</details>`;
   if(r){h+=`<details open><summary>What the news says (${r.items.filter(i=>i.channel==="news").length})</summary><p class="sub">${esc(r.why.headline)}</p>`;
     (r.why.drivers||[]).forEach(x=>{h+=`<p><b>${esc(x.theme)}</b> <span class="sub">${esc(x.evidence)} evidence, ${x.n_sources} source${x.n_sources===1?"":"s"}</span></p>`+x.examples.map(lnk).join("")});
@@ -424,21 +426,30 @@ function assessView(){
   <div class="sub" style="margin-top:14px">${esc(a.regime)}</div>`+(a.levels?`<div class="sub">${lv(a.levels)}</div>`:"")+
   (a.blockers.length?`<div class="flag">Blocked: ${esc(a.blockers.join("; "))}</div>`:"")+(a.missing.length?`<div class="sub">Missing: ${esc(a.missing.join("; "))}</div>`:"")+`</article>`).join("")||'<div class="soon">No assets are dumped enough to assess right now.</div>');
 }
+function tiersFor(){
+  const pool=D.assets.filter(a=>cls==="All"||a.class===cls),cnt={};
+  pool.forEach(a=>{if(a.tier)cnt[a.tier]=(cnt[a.tier]||0)+1});
+  return Object.keys(cnt).sort((x,y)=>(TIER_ORDER.indexOf(x)<0?99:TIER_ORDER.indexOf(x))-(TIER_ORDER.indexOf(y)<0?99:TIER_ORDER.indexOf(y))).map(t=>[t,cnt[t]]);
+}
 function marketsView(){
-  const classes=["All",...new Set(D.assets.map(a=>a.class))];
+  const cc={};D.assets.forEach(a=>cc[a.class]=(cc[a.class]||0)+1);
+  const classes=["All",...Object.keys(cc)],tiers=tiersFor();
+  if(tierSel!=="All"&&!tiers.some(t=>t[0]===tierSel))tierSel="All";
   return `<div class="ctl"><input id="q" type="search" placeholder="Search name or symbol" value="${esc(q)}" aria-label="Search" autocomplete="off">
   <select id="sortBy" aria-label="Sort"><option value="rank">Best opportunity</option><option value="dip">Biggest dip</option><option value="quality">Highest quality</option><option value="ret30">30-day change</option></select></div>
-  <div class="chips" id="classChips">${classes.map(c=>`<button class="fchip" data-cls="${esc(c)}" aria-pressed="${c===cls}">${esc(c)}</button>`).join("")}</div><div id="list"></div>`;
+  <div class="chips" id="classChips" aria-label="Asset class">${classes.map(c=>`<button class="fchip" data-cls="${esc(c)}" aria-pressed="${c===cls}">${esc(c)}${c==="All"?"":" · "+cc[c]}</button>`).join("")}</div>
+  <div class="chips" id="tierChips" aria-label="Tier">${[["All",0],...tiers].map(([t,n])=>`<button class="fchip" data-tier="${esc(t)}" aria-pressed="${t===tierSel}">${esc(t)}${n?" · "+n:""}</button>`).join("")}</div><div id="list"></div>`;
 }
 function drawList(){
   const el=$("list");if(!el)return;
   let list=D.assets.slice();
   if(sub.markets==="dumps")list=list.filter(a=>a.verdict!=="No dip");
   if(cls!=="All")list=list.filter(a=>a.class===cls);
+  if(tierSel!=="All")list=list.filter(a=>a.tier===tierSel);
   if(q)list=list.filter(a=>(a.name+" "+a.symbol).toLowerCase().includes(q.toLowerCase()));
   const key={rank:a=>-(a.dip*a.quality),dip:a=>-a.dip,quality:a=>-a.quality,ret30:a=>a.ret30}[sortBy];
   list.sort((a,b)=>key(a)-key(b));
-  el.innerHTML=`<div class="note">${list.length} asset${list.length===1?"":"s"}</div>`+(list.slice(0,60).map(a=>assetCard(a)).join("")||'<div class="soon">Nothing matches right now.</div>')+(list.length>60?`<div class="note">Showing the first 60. Use search or filters to narrow.</div>`:"");
+  el.innerHTML=`<div class="note">${list.length} asset${list.length===1?"":"s"}${sub.markets==="dumps"?" dumped":""}</div>`+(list.slice(0,pageN).map(a=>assetCard(a)).join("")||'<div class="soon">Nothing matches right now.</div>')+(list.length>pageN?`<button class="more" data-more="1">Show more (${list.length-pageN} left)</button>`:"");
 }
 function backtestView(){
   const b=D.backtest||{};
@@ -489,7 +500,9 @@ document.addEventListener("click",e=>{
   if(cur&&t.dataset.srcf){cur.srcf=t.dataset.srcf;renderSheetBody();return}
   if(t.dataset.view){view=t.dataset.view;render();scrollTo(0,0)}
   else if(t.dataset.sub){sub[view]=t.dataset.sub;render()}
-  else if(t.dataset.cls!==undefined){cls=t.dataset.cls;render()}
+  else if(t.dataset.cls!==undefined){cls=t.dataset.cls;pageN=80;render()}
+  else if(t.dataset.tier!==undefined){tierSel=t.dataset.tier;pageN=80;render()}
+  else if(t.dataset.more){pageN+=80;drawList()}
 });
 document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;drawList()}});
 document.addEventListener("change",e=>{if(e.target.id==="sortBy"){sortBy=e.target.value;drawList()}else if(e.target.id==="grp"){grp=e.target.value;render()}});
