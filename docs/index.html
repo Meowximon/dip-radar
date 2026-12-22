@@ -144,6 +144,21 @@ body.lock{overflow:hidden}
 .pc{display:flex;gap:10px}.pc span{font-size:12px;font-weight:650}
 .pc .p{color:var(--strong)}.pc .c{color:var(--avoid)}
 .row[data-open]{cursor:pointer}
+
+.snip{color:var(--dim);font-size:13px;margin:3px 0 2px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ks{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.ks span{display:block;color:var(--dim);font-size:11px}.ks b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.pubs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.pub{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px}
+button.peer{cursor:pointer}
+.ailabel{margin-top:10px;font-size:11.5px;color:var(--dim);border-top:1px dashed var(--line);padding-top:8px}
+.ailabel.ai{color:var(--accent)}
+.cite{font-size:11.5px;font-weight:650;background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:99px;padding:1px 8px;text-decoration:none;margin-right:2px;white-space:nowrap}
+.tl{font-size:13.5px;margin:6px 0}.tlh{margin-top:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.moredet{border:0!important;background:none!important;padding:0!important;margin:6px 0 0!important}
+.qcard .moredet summary{font-size:13px}
+.qcard.snap{border-left-color:var(--faint)}.qcard.about{border-left-color:var(--faint)}
 </style>
 </head>
 <body>
@@ -339,25 +354,114 @@ function quick(a){
     evidence:["No news found","Thin","Moderate","","Strong"][lvl===0?0:lvl===2?1:lvl===3?2:4]};
 }
 const ul=a=>"<ul>"+a.map(t=>`<li>${esc(t)}</li>`).join("")+"</ul>";
+let AB=null;
+async function loadAbout(){if(AB)return AB;AB=await getj("about.json")||{};return AB}
+const sbadge=t=>`<span class="tier">${esc(t)}</span>`;
+function srcItem(i){return `<div class="src"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>${i.snippet?`<div class="snip">${esc(i.snippet)}</div>`:""}<div class="sub">${esc(i.source)}${sbadge(i.tier)} · ${esc((i.date||"").slice(0,10))}${i.stance>0?" · positive":i.stance<0?" · negative":""}</div></div>`}
+function moreList(list,n,render,label){
+  if(!list.length)return "";
+  const head=list.slice(0,n).map(render).join(""),rest=list.slice(n);
+  return head+(rest.length?`<details class="moredet"><summary>Show ${rest.length} more ${label}</summary>${rest.map(render).join("")}</details>`:"");
+}
+const fnum=(x,d=2)=>x==null?"–":Number(x).toLocaleString(undefined,{maximumFractionDigits:d});
+const big=x=>x==null?"–":x>=1e9?(x/1e9).toFixed(2)+"B":x>=1e6?(x/1e6).toFixed(2)+"M":x>=1e3?(x/1e3).toFixed(1)+"K":String(x);
+function snapshot(a){
+  const s=a.stats;if(!s)return"";
+  const cur=a.currency||"";let t=`${a.name} last closed at ${fnum(a.price,a.price<10?4:2)} ${cur} on ${a.price_date}. `;
+  t+=`In its last full session (${s.d}) it ranged from ${fnum(s.l,2)} to ${fnum(s.h,2)} after opening at ${fnum(s.o,2)}. `;
+  if(s.vr!=null)t+=`Volume was ${s.vr}x its 30-day average${s.vr>=1.5?", which is unusually heavy trading":s.vr<=0.6?", which is unusually light":""}. `;
+  t+=`Over the last year it traded between ${fnum(s.lo52,2)} and ${fnum(s.hi52,2)}, and it is ${Math.abs(a.dd52)}% below the high.`;
+  return t;
+}
+function keyStats(a){
+  const s=a.stats;if(!s)return"";
+  const cell=(l,v)=>`<div class="ks"><span>${l}</span><b>${v}</b></div>`;
+  return `<div class="kgrid">${cell("Last session range",fnum(s.l,2)+" – "+fnum(s.h,2))}${cell("Open",fnum(s.o,2))}${cell("Volume vs 30-day avg",s.vr!=null?s.vr+"x ("+big(s.v)+")":"–")}
+  ${cell("52-week high",fnum(s.hi52,2))}${cell("52-week low",fnum(s.lo52,2))}${cell("1-year return",s.r1y!=null?s.r1y+"%":"–")}${cell("This year",s.ytd!=null?s.ytd+"%":"–")}
+  ${cell("Volatility (yearly)",s.vol+"%")}${cell("Worst fall, 1 year",s.mdd+"%")}${cell("Beta vs benchmark",s.beta!=null?s.beta:"–")}${cell("Avg daily value traded",s.tv?big(s.tv)+" "+esc(a.currency):"–")}</div>
+  <p class="sub">Market cap, P/E, dividend yield and analyst-rating percentages come from paid data licences, so they are not shown. Everything above is computed from this app's own price data.</p>`;
+}
+function sourceChips(r){
+  if(!r||!r.publishers||!r.publishers.length)return "";
+  return `<div class="pubs">${r.publishers.map(p=>`<span class="pub">${esc(p.source)} <b>${p.n}</b></span>`).join("")}</div>`;
+}
+function aiBadge(r){
+  if(r&&r.ai)return `<div class="ailabel ai">AI-assisted summary (${esc(r.ai.provider)}, ${esc(r.ai.model)}) · unverified · every point cites a source below${r.ai.cached?" · cached":""}</div>`;
+  return `<div class="ailabel">Auto summary built by rules from headlines, publisher snippets and SEC filings. No AI was used.</div>`;
+}
+function aiSrc(r,idxs){return (idxs||[]).map(i=>{const s=r.ai.sources[i];return s?`<a class="cite" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}">${esc(s.source)}</a>`:""}).join(" ")}
+function whyBlock(a,r,q){
+  let h="";
+  if(r&&r.ai&&r.ai.why_fell){
+    h+=`<p>${esc(r.ai.why_fell)}</p>`;
+    const tl=(r.ai.timeline||[]);
+    if(tl.length)h+=`<div class="sub tlh">Timeline</div>`+moreList(tl,3,x=>`<div class="tl"><b>${esc(x.date||"")}</b> ${esc(x.event)} ${aiSrc(r,x.src)}</div>`,"events");
+    if((r.ai.watch||[]).length)h+=`<div class="sub tlh">Worth checking</div><ul>${r.ai.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`;
+  }else{
+    h+=`<p>${esc(r&&r.why?r.why.headline:q.why)}</p>`;
+    if(r&&r.sec&&r.sec.releases&&r.sec.releases[0]&&r.sec.releases[0].summary.length)h+=`<div class="sub tlh">From the company's own earnings release (${esc(r.sec.releases[0].date)}, SEC filing)</div><ul>${r.sec.releases[0].summary.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="cite" href="${esc(r.sec.releases[0].url)}" target="_blank" rel="noopener noreferrer">Open the SEC filing</a>`;
+    if(r&&r.timeline&&r.timeline.length)h+=`<div class="sub tlh">What was reported, newest first</div>`+moreList(r.timeline,3,x=>`<div class="tl"><b>${esc(x.date)}</b> <a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="sub">${esc(x.source)}</span></div>`,"events");
+  }
+  return h;
+}
+function prosCons(a,r,kind,q){
+  if(r&&r.ai&&r.ai[kind]&&r.ai[kind].length){
+    const L=r.ai[kind],li=x=>`<li>${esc(x.point)} ${aiSrc(r,x.src)}</li>`;
+    return "<ul>"+L.slice(0,3).map(li).join("")+"</ul>"+(L.length>3?`<details class="moredet"><summary>Show ${L.length-3} more ${kind}</summary><ul>${L.slice(3).map(li).join("")}</ul></details>`:"");
+  }
+  const list=r?(kind==="pros"?r.pros:r.cons):[];
+  if(list.length)return moreList(list,3,srcItem,kind);
+  return ul(kind==="pros"?q.pros:q.cons);
+}
+function risksBlock(a,r,q){
+  const d=a.detail||{},price=(d.risks||[]);
+  if(r&&r.ai&&r.ai.risks&&r.ai.risks.length){
+    return "<ul>"+r.ai.risks.slice(0,3).map(x=>`<li>${esc(x.point)} ${aiSrc(r,x.src)}</li>`).join("")+"</ul>"+
+      (r.ai.risks.length>3||price.length?`<details class="moredet"><summary>Show ${Math.max(0,r.ai.risks.length-3)+price.length} more risks</summary><ul>${r.ai.risks.slice(3).map(x=>`<li>${esc(x.point)} ${aiSrc(r,x.src)}</li>`).join("")}${price.map(t=>`<li>${esc(t)} <span class="sub">(price data)</span></li>`).join("")}</ul></details>`:"");
+  }
+  const news=(r&&r.risks_news)||[];
+  const items=[...news.map(x=>`<li><b>${esc(x.theme)}:</b> <a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="sub">${esc(x.source)}${sbadge(x.tier)}</span></li>`),...price.map(t=>`<li>${esc(t)} <span class="sub">(price data)</span></li>`)];
+  if(!items.length)return ul(q.risks);
+  return "<ul>"+items.slice(0,3).join("")+"</ul>"+(items.length>3?`<details class="moredet"><summary>Show ${items.length-3} more risks</summary><ul>${items.slice(3).join("")}</ul></details>`:"");
+}
+function aboutBlock(a){
+  const x=AB&&AB[a.symbol];if(!x||(!x.text&&!x.facts))return "";
+  let h=`<div class="qcard about"><h4>About ${esc(a.name)}</h4>`;
+  if(x.text){const short=x.text.length>260?x.text.slice(0,260).replace(/\s+\S*$/,"")+"…":x.text;
+    h+=x.text.length>260?`<p>${esc(short)}</p><details class="moredet"><summary>Read more</summary><p>${esc(x.text)}</p></details>`:`<p>${esc(x.text)}</p>`;}
+  if(x.facts)h+=`<div class="kgrid">${Object.entries(x.facts).map(([k,v])=>`<div class="ks"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+  if(x.text)h+=`<div class="sub">Source: <a href="${esc(x.url||"https://en.wikipedia.org")}" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA 4.0)${x.facts?" · facts: SEC EDGAR":""}</div>`;
+  return h+"</div>";
+}
+function peersBlock(a){
+  const p=(a.detail||{}).peers||[];if(!p.length)return "";
+  return `<div class="qcard"><h4>Moves with (same asset class, last year)</h4><div class="pubs">${p.map(x=>`<button class="pub peer" data-open="${esc(x.symbol)}">${esc(x.name)} <b>${x.ret30>0?"+":""}${x.ret30}%</b> <span class="sub">r=${x.corr}</span></button>`).join("")}</div><div class="sub">Correlation of daily moves, not a recommendation.</div></div>`;
+}
 function summaryTab(a){
-  const q=quick(a),asm=SG&&SG.assessments&&SG.assessments.find(x=>x.symbol===a.symbol);
-  return `<div class="verdictbar"><div class="ringwrap">${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div>
-  <div class="t"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><div class="sub" style="margin-top:6px">${esc(a.cause)}.${asm?` Signal call: <b>${esc(asm.action)}</b>.`:""}</div></div></div>
-  <div class="qr"><div class="qcard why"><h4>${a.verdict==="No dip"?"Status":"Why it fell"}</h4><p>${esc(q.why)}</p>${a.verdict==="No dip"?"":`<div class="meter">${[1,2,3,4].map(i=>`<b class="${i<=q.lvl?"on":""}"></b>`).join("")}<span>${esc(q.evidence)} · ${q.n} source${q.n===1?"":"s"}</span></div>`}</div>
-  <div class="qcard pro"><h4>Pros</h4>${ul(q.pros)}</div><div class="qcard con"><h4>Cons</h4>${ul(q.cons)}</div><div class="qcard risk"><h4>Risks</h4>${ul(q.risks)}</div></div>
-  <p class="note"><b>Check next:</b> ${esc((a.detail||{}).check_next||"Confirm the price on a second source and read recent news.")}</p>
-  <button class="more" data-stab="details">See full details</button><p class="note">Research only. Not advice. Reasons come from keyword reading of headlines.</p>`;
+  const q=quick(a),r=RS[a.symbol],asm=SG&&SG.assessments&&SG.assessments.find(x=>x.symbol===a.symbol),nodip=a.verdict==="No dip";
+  let h=`<div class="qcard snap"><h4>Snapshot</h4><p>${esc(snapshot(a))}</p><details class="moredet"><summary>Key statistics</summary>${keyStats(a)}</details></div>
+  <div class="verdictbar"><div class="ringwrap">${ring(a.dip,"var(--avoid)","Dip")}${ring(a.quality,qcol(a.quality),"Quality")}</div>
+  <div class="t"><span class="chip ${chipc(a.verdict)}">${esc(a.verdict)}</span><div class="sub" style="margin-top:6px">${esc(a.cause)}.${asm?` Signal call: <b>${esc(asm.action)}</b>.`:""}</div></div></div>`;
+  h+=`<div class="qr"><div class="qcard why"><h4>${nodip?"Status":"Why it fell"}</h4>${nodip?`<p>${esc(q.why)}</p>`:whyBlock(a,r,q)}
+  ${nodip?"":`<div class="meter">${[1,2,3,4].map(i=>`<b class="${i<=q.lvl?"on":""}"></b>`).join("")}<span>${esc(q.evidence)} · ${q.n} source${q.n===1?"":"s"}</span></div>${sourceChips(r)}${aiBadge(r)}`}</div>
+  <div class="qcard pro"><h4>Pros</h4>${prosCons(a,r,"pros",q)}</div><div class="qcard con"><h4>Cons</h4>${prosCons(a,r,"cons",q)}</div>
+  <div class="qcard risk"><h4>Risks</h4>${risksBlock(a,r,q)}</div></div>`;
+  h+=aboutBlock(a)+peersBlock(a);
+  h+=`<p class="note"><b>Check next:</b> ${esc((a.detail||{}).check_next||"Confirm the price on a second source and read recent news.")}</p><button class="more" data-stab="details">See full details</button><p class="note">Research only. Not advice. Open the links to verify; publisher snippets are shown, not full articles.</p>`;
+  return h;
 }
 function detailsTab(a){
   if(!a.detail)return '<div class="soon">This asset has not dumped, so no detail has been generated. Full detail (price facts, strengths, risks, news) appears automatically when it dumps.</div>';
   const d=a.detail,r=RS[a.symbol],li=l=>l.map(t=>`<p class="sub">• ${esc(t)}</p>`).join("");
-  let h=`<details open><summary>Price facts</summary>${li(d.facts||[])}</details><details open><summary>What would make it look good</summary>${li(d.good_if||[])}</details><details open><summary>Risks</summary>${li(d.risks||[])}</details>`;
-  if(r){h+=`<details open><summary>What the news says (${r.items.filter(i=>i.channel==="news").length})</summary><p class="sub">${esc(r.why.headline)}</p>`;
-    (r.why.drivers||[]).forEach(x=>{h+=`<p><b>${esc(x.theme)}</b> <span class="sub">${esc(x.evidence)} evidence, ${x.n_sources} source${x.n_sources===1?"":"s"}</span></p>`+x.examples.map(lnk).join("")});
+  let h=`<details open><summary>Price facts</summary>${li(d.facts||[])}</details>${keyStats(a)?`<details><summary>Key statistics</summary>${keyStats(a)}</details>`:""}<details open><summary>What would make it look good</summary>${li(d.good_if||[])}</details><details open><summary>Risks from price data</summary>${li(d.risks||[])}</details>`;
+  if(r){
+    h+=`<details open><summary>Why it fell: sources and themes</summary><p class="sub">${esc(r.why.headline)}</p>`;
+    (r.why.drivers||[]).forEach(x=>{h+=`<p><b>${esc(x.theme)}</b> <span class="sub">${esc(x.evidence)} evidence, ${x.n_sources} source${x.n_sources===1?"":"s"}</span></p>`+x.examples.map(srcItem).join("")});
     if(r.why.red_flags.length)h+=`<div class="flag">Red-flag words: ${esc(r.why.red_flags.join(", "))}</div>`;if(r.why.disagreement)h+=`<p class="sub">${esc(r.why.disagreement)}</p>`;h+="</details>";
-    h+=`<details><summary>All pros (${r.pros.length})</summary>${r.pros.map(lnk).join("")||'<p class="sub">None found.</p>'}</details><details><summary>All cons (${r.cons.length})</summary>${r.cons.map(lnk).join("")||'<p class="sub">None found.</p>'}</details>`;
+    h+=`<details><summary>All pros (${r.pros.length})</summary>${r.pros.map(srcItem).join("")||'<p class="sub">None found.</p>'}</details><details><summary>All cons (${r.cons.length})</summary>${r.cons.map(srcItem).join("")||'<p class="sub">None found.</p>'}</details>`;
+    h+=`<details><summary>Risks from the news (${(r.risks_news||[]).length})</summary>${(r.risks_news||[]).map(x=>`<div class="src"><b>${esc(x.theme)}</b><br><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><div class="sub">${esc(x.source)}${sbadge(x.tier)} · ${esc((x.date||"").slice(0,10))}</div></div>`).join("")||'<p class="sub">None found.</p>'}</details>`;
+    if(r.sec&&r.sec.releases&&r.sec.releases.length)h+=`<details><summary>Official earnings release (SEC)</summary><p class="sub">${esc(r.sec.releases[0].date)} · read from the SEC filing, public domain</p><ul>${r.sec.releases[0].summary.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a href="${esc(r.sec.releases[0].url)}" target="_blank" rel="noopener noreferrer">Open on SEC.gov</a></details>`;
     const s=r.social;h+=`<details><summary>Social mood (${s.n} posts)</summary><p class="sub">${esc(s.note||"")}</p>${s.bullish_pct!=null?`<p class="sub">Bullish ${s.bullish_pct}% of tagged posts.</p>`:""}${(s.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join("")}</details>`;
-    if(r.ai_summary)h+=`<details><summary>AI summary (unverified)</summary><p>${esc(r.ai_summary.why||"")}</p><p class="sub">${esc(r.ai_summary.label||"")}</p></details>`;
   }else h+=`<p class="note">No news or social research was collected for this asset in the last scan.</p>`;
   if(d.own_history)h+=`<details><summary>Its own history</summary><p class="sub">${d.own_history.n} past falls this deep: next 63 days positive ${d.own_history.pct_positive}% (median ${d.own_history.median_pct}%).</p></details>`;
   return h+`<p class="note">${esc(d.approach||"")}</p>`;
@@ -365,9 +469,9 @@ function detailsTab(a){
 function sourcesTab(a){
   const r=RS[a.symbol];if(!r||!r.items.length)return '<div class="soon">No sources collected for this asset.</div>';
   const tiers=["All",...new Set(r.items.map(i=>i.tier))],f=cur.srcf||"All";
-  return `<div class="srcfilter">${tiers.map(t=>`<button class="fchip" data-srcf="${esc(t)}" aria-pressed="${t===f}">${esc(t)}</button>`).join("")}</div>`+
-  r.items.filter(i=>f==="All"||i.tier===f).map(i=>`<div class="src"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a><div class="sub">${esc(i.source)}<span class="tier">${esc(i.tier)}</span> · ${esc((i.date||"").slice(0,10))} · ${i.stance>0?"positive":i.stance<0?"negative":"neutral"}</div></div>`).join("")+
-  `<p class="sub">${Object.entries(r.channel_status).map(([k,x])=>esc(k)+": "+esc(x)).join(" · ")}</p>`;
+  return sourceChips(r)+`<div class="srcfilter">${tiers.map(t=>`<button class="fchip" data-srcf="${esc(t)}" aria-pressed="${t===f}">${esc(t)}</button>`).join("")}</div>`+
+  r.items.filter(i=>f==="All"||i.tier===f).map(srcItem).join("")+
+  `<p class="sub">${Object.entries(r.channel_status).map(([k,x])=>esc(k)+": "+esc(x)).join(" · ")}</p><p class="note">Headlines and short publisher snippets only. Full articles stay on the publisher's site (several are paywalled); the earnings release is read from the SEC filing.</p>`;
 }
 function signalTab(a){
   if(!SG||SG.error)return '<div class="soon">No signal data yet.</div>';
@@ -396,6 +500,7 @@ async function openAsset(sym){
   if(!D)return;cur={sym,range:"6M",tab:"summary",tog:{ma:true,r52:false,lv:true},srcf:"All"};
   $("sheet").classList.add("open");document.body.classList.add("lock");$("sheet").scrollTop=0;renderSheet();
   if(typeof history!=="undefined"&&history.pushState)history.pushState({s:1},"");
+  if(!AB)loadAbout().then(()=>{if(cur&&cur.sym===sym&&cur.tab==='summary')renderSheetBody()});
   if(!H){await loadHist();if(cur&&cur.sym===sym)drawSheetChart()}
 }
 function closeSheet(fromPop){$("sheet").classList.remove("open");document.body.classList.remove("lock");cur=null;
@@ -491,7 +596,7 @@ function render(){
 document.addEventListener("click",e=>{
   if(e.target.closest("a,summary"))return;
   const op=e.target.closest("[data-open]");
-  if(op&&!e.target.closest("button,details")){openAsset(op.dataset.open);return}
+  if(op&&(!e.target.closest("button,details")||e.target.closest("button.peer"))){openAsset(op.dataset.open);return}
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.close){closeSheet();return}
   if(cur&&t.dataset.range){cur.range=t.dataset.range;document.querySelectorAll&&document.querySelectorAll("[data-range]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.range===cur.range));drawSheetChart();return}
