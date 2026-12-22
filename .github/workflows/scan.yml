@@ -22,11 +22,13 @@ jobs:
           # Optional. Leave unset to keep these features off. Add them under Settings > Secrets and variables > Actions.
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}        # optional free key: AI summaries (free tier; see README)
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}        # your name and email, required by SEC/Wikipedia fair-access rules
           STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}   # optional free key: turns on the US second-source price check
       - name: Save results
         run: |
           git config user.name "dip-radar"
           git config user.email "dip-radar@users.noreply.github.com"
           git pull --rebase -q || true
-          git add docs/latest.json docs/research.json docs/signals.json docs/ledger.jsonl docs/history.json
+          git add -A docs
           git diff --cached --quiet || (git commit -m "Update data" && git push)
