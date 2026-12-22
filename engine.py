@@ -1,5 +1,5 @@
 """Glue: research stage and signal stage, called from scan.py."""
-import bisect, json, os
+import bisect, json, os, time
 from datetime import datetime, timezone
 
 import ledger as L
@@ -9,7 +9,22 @@ import signals as S
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def _load(path, default):
+    try:
+        return json.load(open(path))
+    except Exception:
+        return default
+
+
+def _save(path, obj):
+    with open(path, "w") as f:
+        json.dump(obj, f, separators=(",", ":"))
+
+
 def research_stage(cfg, rows, assets, open_syms, errors):
+    """Collects sources for the most dumped assets, analyses them, and (if a key is set) adds an AI summary.
+    The SEC earnings release is read in full (public domain); news is used as headline + publisher snippet only."""
+    import llm
     rc = cfg["research"]
     out = {}
     if not rc["enabled"]:
@@ -19,23 +34,90 @@ def research_stage(cfg, rows, assets, open_syms, errors):
     cands = sorted([r for r in rows if r["verdict"] != "No dip"], key=lambda r: -r["dip"])
     syms = [r["symbol"] for r in cands[: rc["max_assets"]]]
     syms += [x for x in open_syms if x in by_sym and x not in syms]
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    cache_path = os.path.join(HERE, "docs", "ai_cache.json")
+    cache = _load(cache_path, {})
+    state = {"calls": 0, "errors": [], "stop": False}
+    provider = llm.pick_provider(cfg, os.environ)
     for sym in syms:
         a, row = amap[sym], by_sym[sym]
         try:
             items, status = R.collect(a, cfg)
             res = R.analyse(a, row, items, status, cfg)
-            if rc.get("llm_enabled") and key and res["items"]:
-                try:
-                    res["ai_summary"] = R.llm_summary(a, row, res, cfg, key)
-                    res["ai_summary"]["label"] = "AI summary of headlines (%s). Unverified." % rc["llm_model"]
-                except Exception as e:
-                    res["ai_summary_error"] = str(e)[:100]
+            release_text = res.pop("_release_text", None)
+            if provider and res["items"]:
+                sources = [i for i in res["items"] if i["channel"] in ("news", "sec")][:24]
+                if release_text and res["sec"]["releases"]:
+                    sources.append({"title": "Earnings press release (SEC Exhibit 99.1)", "source": "SEC EDGAR", "tier": "Official filing",
+                                    "link": res["sec"]["releases"][0]["url"], "date": res["sec"]["releases"][0]["date"], "snippet": ""})
+                ai = llm.summarize(a, row, sources, release_text if release_text else None, cfg, os.environ, cache, state)
+                if ai:
+                    ai["sources"] = [{k: s.get(k) for k in ("title", "source", "tier", "link", "date")} for s in sources]
+                    res["ai"] = ai
             out[sym] = res
             row["why"] = res["why"]["headline"]
         except Exception as e:
             errors.append("research %s: %s" % (sym, e))
+    for e in state["errors"][:5]:
+        errors.append("AI summary " + e)
+    if provider:
+        _save(cache_path, llm.trim_cache(cache))
     return out
+
+
+def about_stage(cfg, rows, res_out, errors, today):
+    """About text from Wikipedia (CC BY-SA, attributed) plus SEC company facts for US stocks. Cached in docs/about.json; at most a few dozen
+    fresh lookups per run so Wikimedia's rate limits are respected. A miss is remembered for 30 days."""
+    import urllib.parse
+    path = os.path.join(HERE, "docs", "about.json")
+    cache = _load(path, {})
+    ua = os.environ.get("SEC_USER_AGENT") or "DipRadar personal research tool (contact not configured)"
+    budget = cfg["research"].get("about_max_per_run", 40)
+    order = sorted(rows, key=lambda r: (r["verdict"] == "No dip", -r["dip"]))
+    fails = 0
+    for r in order:
+        sym = r["symbol"]
+        c = cache.get(sym)
+        age = (datetime.fromisoformat(today) - datetime.fromisoformat(c["fetched"])).days if c else 999
+        if c and ((c.get("text") and age < 90) or (not c.get("text") and age < 30)):
+            continue
+        if budget <= 0 or fails >= 3:
+            break
+        budget -= 1
+        entry = {"text": None, "fetched": today, "source": "Wikipedia", "license": "CC BY-SA 4.0"}
+        try:
+            name = r["name"]
+            s = json.loads(R.http_get("https://en.wikipedia.org/w/rest.php/v1/search/title?q=%s&limit=1" % urllib.parse.quote(name),
+                                      headers={"User-Agent": ua}))
+            if s.get("pages"):
+                key = s["pages"][0]["key"]
+                d = json.loads(R.http_get("https://en.wikipedia.org/api/rest_v1/page/summary/%s" % urllib.parse.quote(key), headers={"User-Agent": ua}))
+                first = name.split()[0].strip("()").lower()
+                ext = (d.get("extract") or "").lower()
+                finance_words = ("company", "corporation", "multinational", "conglomerate", "bank", "firm", "holding", "index", "cryptocurrency", "crypto", "token",
+                                 "blockchain", "exchange-traded", "etf", "fund", "currency", "exchange rate", "manufacturer", "retailer", "insurance", "airline",
+                                 "operator", "producer", "provider", "stock", "commodity", "metal", "natural gas", "crude", "platform", "business", "enterprise",
+                                 "group", "limited", "ltd", "inc.", "bourse", "benchmark", "futures", "trust", "utility", "developer", "brand")
+                # accept only if the page is about this name AND reads like a company/market page (blocks planets, fruit, people with the same name)
+                if ext and len(first) >= 3 and first in ext and any(w in ext[:500] for w in finance_words) and d.get("type") != "disambiguation":
+                    entry.update(text=d["extract"][:1100], title=d.get("title"), url=(d.get("content_urls", {}).get("desktop", {}) or {}).get("page"),
+                                 description=d.get("description"))
+            fails = 0
+        except Exception as ex:
+            fails += 1
+            if fails == 3:
+                errors.append("About (Wikipedia): 3 failures in a row, stopped: %s" % str(ex)[:60])
+            continue
+        cache[sym] = entry
+        time.sleep(0.3)
+    for sym, res in res_out.items():     # SEC company facts for US stocks
+        meta = (res.get("sec") or {}).get("meta")
+        if meta:
+            cache.setdefault(sym, {"text": None, "fetched": today, "source": "Wikipedia", "license": "CC BY-SA 4.0"})["facts"] = {
+                k: v for k, v in {"Industry (SEC SIC)": meta.get("sic"), "Exchange": ", ".join(meta.get("exchanges") or []) or None,
+                                   "State of incorporation": meta.get("state_of_inc"), "Fiscal year end": meta.get("fiscal_year_end"),
+                                   "Website": meta.get("website")}.items() if v}
+    _save(path, cache)
+    return cache
 
 
 def fx_func(hist, row_currency, asset_class):

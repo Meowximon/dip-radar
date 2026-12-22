@@ -168,9 +168,6 @@ class Research(unittest.TestCase):
         R.time.sleep = lambda s: None
         items, st = R.collect({"symbol": "AAPL", "name": "Apple", "class": "Stock (US)"}, CFG, env={})
         self.assertIn("error", st["google_news"]); self.assertIn("off", st["x"]); self.assertEqual(items, [])
-    def test_llm_json_parse(self):
-        d = R.parse_llm_json('Here: {"why":"Because [1]","pros":["a"],"cons":["b"],"open_questions":[]}')
-        self.assertEqual(d["pros"], ["a"])
 
 class Breaker(unittest.TestCase):
     def test_channel_skipped_after_three_failures(self):

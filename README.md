@@ -61,3 +61,24 @@ The scan then runs about every 3 hours (GitHub may delay it).
 - Paper trading only. Slippage 0.1% each way and 0.2% round-trip cost are assumed (config). Taxes are not modelled.
 - The ledger is tamper-EVIDENT (a hash chain), not tamper-proof; the repo owner can still rewrite Git history.
 - Signal history starts on the first run. No past signals are invented; the Backtest tab is a separate simulation.
+
+## Asset universe and tiers (new)
+- 600+ assets: Indian and US stocks split into Blue chip, Large cap, Mid cap and Small cap; crypto split into Major, Large, Mid and Small & meme;
+  ETFs by category; indices by region; commodities; currencies. Defined in `universe.py`; run `python make_config.py` to regenerate `config.json`.
+- Tiers are my classification by usual rank bands, not live market-cap data, and will be wrong for some names. Edit `universe.py` to fix them.
+- A wrong or renamed ticker is skipped and listed under Settings > Last scan problems.
+- Crypto prices now come from Binance's public data host as USDT pairs (labelled USDT, never USD). Yahoo is used only as a labelled fallback.
+- The scan runs every 6 hours with a small worker pool, a 25-minute fetch budget and one retry pass.
+- Optional secret `STOOQ_API_KEY` turns on the US second-source price check. Without it US prices are single-source (shown on each card).
+
+## Sources, About and AI summaries (new)
+- **More sources:** targeted searches for named publishers (Bloomberg, Reuters, Barron's, CNBC, Motley Fool, TipRanks, 24/7 Wall St., Simply Wall St., Seeking Alpha,
+  and Indian and crypto outlets), plus **SEC EDGAR filings** for US stocks. The company's earnings press release is read in full from the SEC filing.
+- **News articles:** headlines and short publisher snippets only, with a link to the original. Full-article copying is not done (terms and paywalls).
+- **Summary tab:** snapshot, key statistics, a fuller "why it fell" with a dated timeline, and Pros, Cons and Risks that show the top 3 and expand to more.
+- **About:** Wikipedia text (CC BY-SA, attributed) plus SEC facts for US companies. Cached in `docs/about.json`.
+- **AI summaries (optional, off until you add a key):** add the secret `GEMINI_API_KEY` (free tier from Google AI Studio) and the scan summarises the sources for up to 12 assets per run.
+  Every AI point must cite a source or it is dropped, and it is labelled "unverified". Free-tier prompts may be used by Google to improve its products, so only public text is sent.
+  Without a key the app uses its rule-based summary and says so. Results are cached in `docs/ai_cache.json` to save quota.
+- **Secret `SEC_USER_AGENT`:** set it to your name and email, for example `Your Name you@example.com`. SEC and Wikipedia require a contact in the User-Agent.
+- **Not available for free:** market cap, P/E, dividend yield and analyst-rating percentages. They come from paid licences, so the app does not show them.

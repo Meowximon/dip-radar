@@ -12,18 +12,70 @@
   "enabled": true,
   "lookback_days": 14,
   "max_assets": 25,
-  "max_items_per_asset": 40,
+  "max_items_per_asset": 60,
   "sleep_seconds": 1.0,
   "channels": {
    "google_news": true,
    "yahoo_news": true,
+   "seekingalpha": true,
+   "sec": true,
    "stocktwits": true,
    "reddit": true,
    "hackernews": true,
    "x": false
   },
-  "llm_enabled": false,
+  "llm_provider": "auto",
   "llm_model": "claude-sonnet-5-5",
+  "llm_model_gemini": "gemini-flash-latest",
+  "llm_max_calls_per_run": 12,
+  "about_max_per_run": 40,
+  "publishers": {
+   "us_top": [
+    "bloomberg.com",
+    "reuters.com",
+    "wsj.com",
+    "barrons.com",
+    "cnbc.com",
+    "marketwatch.com",
+    "ft.com"
+   ],
+   "us_specialist": [
+    "fool.com",
+    "seekingalpha.com",
+    "tipranks.com",
+    "simplywall.st",
+    "247wallst.com",
+    "benzinga.com",
+    "zacks.com",
+    "investopedia.com"
+   ],
+   "in_top": [
+    "economictimes.indiatimes.com",
+    "moneycontrol.com",
+    "livemint.com",
+    "business-standard.com",
+    "thehindubusinessline.com",
+    "financialexpress.com",
+    "reuters.com"
+   ],
+   "in_specialist": [
+    "screener.in",
+    "tickertape.in",
+    "valueresearchonline.com",
+    "cnbctv18.com",
+    "bloombergquint.com",
+    "ndtvprofit.com",
+    "trendlyne.com"
+   ],
+   "crypto": [
+    "coindesk.com",
+    "theblock.co",
+    "decrypt.co",
+    "cointelegraph.com",
+    "bloomberg.com",
+    "reuters.com"
+   ]
+  },
   "tiers": {
    "top": [
     "reuters.com",
@@ -40,7 +92,8 @@
     "apnews.com",
     "bbc.com",
     "nikkei.com",
-    "cnbc.com"
+    "financialexpress.com",
+    "marketwatch.com"
    ],
    "specialist": [
     "morningstar.com",
@@ -52,13 +105,20 @@
     "decrypt.co",
     "cointelegraph.com",
     "investopedia.com",
-    "marketwatch.com",
     "finance.yahoo.com",
     "benzinga.com",
     "screener.in",
     "tickertape.in",
     "tradingview.com",
-    "thestreet.com"
+    "thestreet.com",
+    "tipranks.com",
+    "simplywall.st",
+    "247wallst.com",
+    "zacks.com",
+    "investors.com",
+    "ndtvprofit.com",
+    "cnbctv18.com",
+    "trendlyne.com"
    ]
   }
  },

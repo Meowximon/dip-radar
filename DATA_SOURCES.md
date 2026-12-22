@@ -78,3 +78,22 @@ Yahoo, Stooq, FRED (copyrighted series), CoinGecko Demo and NSE terms limit use 
 Dip Radar's page is public, so showing their raw prices publicly may breach those terms. Safer options, in order: keep the app personal (do not promote it),
 show derived scores and percentages instead of raw redistributed series, add the required attributions, or get written permission. If Dip Radar becomes
 a business, these sources would need commercial licences, which would end the zero-cost plan.
+
+## News, filings, About and AI sources (added 20 Dec 2026)
+
+Robinhood's stock pages show news from partner publishers (its own page lists Bloomberg via Google News, The Motley Fool, 24/7 Wall St., TipRanks,
+Simply Wall St. and Seeking Alpha; older announcements also name Reuters, Barron's and the Wall Street Journal). That feed is licensed, so Dip Radar does
+not copy it. It reaches the same publishers by public routes:
+
+| Source | Used for | Terms / limits (checked) | Status |
+|---|---|---|---|
+| Google News RSS, publisher-restricted queries | Headlines and dates from named publishers (Bloomberg, Reuters, Barron's, CNBC, Motley Fool, TipRanks, 24/7 Wall St., Simply Wall St., Economic Times, Moneycontrol, CoinDesk ...) | RSS feed; links go through Google | Probe |
+| Seeking Alpha per-symbol RSS | Headlines for US stocks/ETFs | Seeking Alpha's feeds are limited to personal, non-commercial use | Probe; may be blocked |
+| SEC EDGAR (data.sec.gov) | Official filings: 8-K items, earnings releases (Exhibit 99.1 read in full) | Free, public; declared User-Agent required; max 10 requests/second | Probe |
+| Wikipedia REST API | "About" text | CC BY-SA, attribution required; descriptive User-Agent required | Probe |
+| Gemini API free tier (optional) | AI summary of public snippets and filing text | Free tier exists, limits vary and are not guaranteed; free-tier prompts may be used to improve Google's products and read by reviewers, so only public text is sent | Optional; probe with key |
+| Anthropic API (optional) | Same, if you choose to add that key | Paid | Optional |
+
+Not used on purpose: Robinhood's own pages and feeds (licensed content), full-text copying of news articles (most publishers' terms restrict it and Bloomberg, WSJ and
+Barron's are paywalled), and paid data for market cap, P/E, dividend yield and analyst ratings. Only headlines, short publisher snippets and links are stored; the
+original article is one tap away.

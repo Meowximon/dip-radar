@@ -19,6 +19,13 @@ class P(unittest.TestCase):
     def test_skips_without_keys(self):
         t = probe.build_tests({})
         self.assertTrue(any(x.get("skip") for x in t)); self.assertFalse(any(x["id"].startswith("fred_") for x in t))
+    def test_new_source_probes_present(self):
+        ids = {x["id"] for x in probe.build_tests({})}
+        for k in ("google_news_publishers", "sec_tickers", "sec_submissions", "seekingalpha_feed", "wikipedia_summary", "gemini_free"):
+            self.assertIn(k, ids)
+        self.assertTrue(next(x for x in probe.build_tests({}) if x["id"] == "gemini_free").get("skip"))
+        g = next(x for x in probe.build_tests({"GEMINI_API_KEY": "k"}) if x["id"] == "gemini_free")
+        self.assertTrue(g["url"].startswith("https://generativelanguage")); self.assertEqual(g["headers"]["x-goog-api-key"], "k")
     def test_keys_enable_tests(self):
         t = probe.build_tests({"FRED_API_KEY": "k", "STOOQ_API_KEY": "s", "COINGECKO_DEMO_KEY": "c"})
         self.assertTrue(any(x["id"] == "fred_DCOILWTICO" for x in t)); self.assertTrue(any(x["id"] == "stooq_key_gold" for x in t))

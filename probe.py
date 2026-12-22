@@ -4,7 +4,7 @@ Why: many free providers block cloud/US IPs, need keys, or change behaviour. Doc
 from a GitHub Actions runner, so this tests it for real. It only reads tiny samples (a few rows), makes at most ~35
 requests, and never stores third-party data. Results go to the Actions run summary and docs/provider_health.json.
 
-Optional secrets (leave unset to skip those tests): STOOQ_API_KEY, FRED_API_KEY, COINGECKO_DEMO_KEY.
+Optional secrets (leave unset to skip those tests): STOOQ_API_KEY, FRED_API_KEY, COINGECKO_DEMO_KEY, GEMINI_API_KEY, SEC_USER_AGENT.
 """
 import io, json, os, sys, time, zipfile
 import urllib.error, urllib.request
@@ -126,6 +126,23 @@ def build_tests(env):
         add("coingecko_demo", "CoinGecko (free Demo key)", "crypto market cap, volume", None, None, skip="no COINGECKO_DEMO_KEY secret")
     add("dexscreener", "DexScreener", "DEX pairs: price, liquidity, volume", "https://api.dexscreener.com/latest/dex/search?q=SOL%20USDC", v_json_key("pairs"))
     add("geckoterminal", "GeckoTerminal", "DEX pools + pool OHLCV (Solana)", "https://api.geckoterminal.com/api/v2/networks/solana/trending_pools", v_json_key("data"))
+    ua = env.get("SEC_USER_AGENT") or "DipRadar personal research probe (contact not configured)"
+    add("google_news_publishers", "Google News RSS, publisher-restricted", "Bloomberg/Reuters/Motley Fool etc. headlines",
+        "https://news.google.com/rss/search?q=Pfizer+stock+%28site%3Abloomberg.com+OR+site%3Areuters.com+OR+site%3Afool.com%29+when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
+        v_text(300, "<item>"))
+    add("sec_tickers", "SEC EDGAR ticker map", "US ticker to CIK", "https://www.sec.gov/files/company_tickers.json", v_text(1000, "PFE"), headers={"User-Agent": ua})
+    add("sec_submissions", "SEC EDGAR filings (Pfizer)", "official filings, 8-K items", "https://data.sec.gov/submissions/CIK0000078003.json",
+        v_json_key("filings", "recent", "form"), headers={"User-Agent": ua})
+    add("seekingalpha_feed", "Seeking Alpha symbol RSS", "per-stock news and analysis headlines", "https://seekingalpha.com/api/sa/combined/PFE.xml", v_text(300, "<item>"))
+    add("wikipedia_summary", "Wikipedia page summary", "About text (CC BY-SA)", "https://en.wikipedia.org/api/rest_v1/page/summary/Pfizer",
+        v_json_key("extract"), headers={"User-Agent": ua})
+    if env.get("GEMINI_API_KEY"):
+        model = env.get("GEMINI_MODEL") or "gemini-flash-latest"
+        add("gemini_free", "Gemini API (free key)", "AI summaries", "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model,
+            v_json_key("candidates"), post=json.dumps({"contents": [{"parts": [{"text": "Reply with the single word OK."}]}]}).encode(),
+            headers={"Content-Type": "application/json", "x-goog-api-key": env["GEMINI_API_KEY"]})
+    else:
+        add("gemini_free", "Gemini API (free key)", "AI summaries", None, None, skip="no GEMINI_API_KEY secret")
     add("frankfurter_v2", "Frankfurter v2 (ECB etc.)", "FX reference rates", "https://api.frankfurter.dev/v2/rates?base=usd&quotes=inr", v_inr)
     add("frankfurter_v1_series", "Frankfurter v1 time series", "FX daily history", "https://api.frankfurter.dev/v1/2025-01-02..2025-01-10?base=USD&symbols=INR", v_inr)
     if env.get("FRED_API_KEY"):

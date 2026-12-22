@@ -377,6 +377,76 @@ def encode_history(hist, today, keep=None):
     return {"generated_date": today, "series": series}
 
 
+def asset_stats(h, bench_h, today):
+    """Key statistics computed from our own price data (last COMPLETED session, so partial days do not distort volume)."""
+    c, v = h["closes"], h["vols"]
+    hi_, lo_, op_ = h.get("highs") or c, h.get("lows") or c, h.get("opens") or c
+    j = max(i for i, d in enumerate(h["dates"]) if d < today) if any(d < today for d in h["dates"]) else len(c) - 1
+    win = c[max(0, len(c) - 252):]
+    st = {"d": h["dates"][j], "o": round(op_[j], 4), "h": round(hi_[j], 4), "l": round(lo_[j], 4), "hi52": round(max(win), 4), "lo52": round(min(win), 4)}
+    prev = [x for x in v[max(0, j - 30):j] if x]
+    if v[j] and len(prev) >= 10:
+        avg = sum(prev) / len(prev)
+        st.update(v=round(v[j]), va=round(avg), vr=round(v[j] / avg, 2))
+    st["vol"] = round(daily_vol(c) * math.sqrt(252) * 100, 1)
+    peak, mdd = win[0], 0.0
+    for x in win:
+        peak = max(peak, x)
+        mdd = min(mdd, x / peak - 1)
+    st["mdd"] = round(mdd * 100, 1)
+    st["r1y"] = round((c[-1] / c[-253] - 1) * 100, 1) if len(c) > 253 else None
+    first = next((c[i] for i, d in enumerate(h["dates"]) if d.startswith(h["dates"][-1][:4])), None)
+    st["ytd"] = round((c[-1] / first - 1) * 100, 1) if first else None
+    if bench_h:
+        bd = dict(zip(bench_h["dates"][-260:], bench_h["closes"][-260:]))
+        xs, ys, prev_d = [], [], None
+        for d, x in zip(h["dates"][-260:], c[-260:]):
+            if d in bd and prev_d is not None:
+                xs.append(x / prev_d[0] - 1)
+                ys.append(bd[d] / prev_d[1] - 1)
+            prev_d = (x, bd[d]) if d in bd else None
+        if len(xs) >= 100:
+            mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+            var = sum((y - my) ** 2 for y in ys)
+            if var > 0:
+                st["beta"] = round(sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / var, 2)
+    if any(v[-30:]):
+        st["tv"] = round(sum(a * b for a, b in zip(c[-30:], v[-30:])) / 30)
+    return st
+
+
+def build_peers(rows, hist, k=6):
+    """For each dumped asset: the assets of the same class whose daily moves correlate most with it over the last year (not a recommendation)."""
+    rets = {}
+    for r in rows:
+        h = hist.get(r["symbol"])
+        if h and len(h["closes"]) > 130:
+            d, c = h["dates"][-260:], h["closes"][-260:]
+            rets[r["symbol"]] = {d[i]: c[i] / c[i - 1] - 1 for i in range(1, len(c)) if c[i - 1] > 0}
+    def corr(x, y):
+        common = [d for d in x if d in y]
+        if len(common) < 120:
+            return None
+        a, b = [x[d] for d in common], [y[d] for d in common]
+        ma, mb = sum(a) / len(a), sum(b) / len(b)
+        sa = math.sqrt(sum((i - ma) ** 2 for i in a))
+        sb = math.sqrt(sum((i - mb) ** 2 for i in b))
+        return sum((i - ma) * (j - mb) for i, j in zip(a, b)) / (sa * sb) if sa and sb else None
+    out = {}
+    for r in rows:
+        if r["verdict"] == "No dip" or r["symbol"] not in rets:
+            continue
+        cands = []
+        for p in rows:
+            if p["symbol"] != r["symbol"] and p["class"] == r["class"] and p["symbol"] in rets:
+                cc = corr(rets[r["symbol"]], rets[p["symbol"]])
+                if cc is not None:
+                    cands.append((cc, p))
+        cands.sort(key=lambda t: -t[0])
+        out[r["symbol"]] = [{"symbol": p["symbol"], "name": p["name"], "corr": round(cc, 2), "ret30": p["ret30"]} for cc, p in cands[:k]]
+    return out
+
+
 def by_sym_names(by_sym, amap):
     """Rows keyed by symbol, each carrying its display name (used to describe benchmarks)."""
     return {k: dict(v, name=amap[k]["name"]) for k, v in by_sym.items()}
@@ -538,11 +608,24 @@ def main():
 
     by_sym = {r["symbol"]: r for r in assets}
     amap = {a["symbol"]: a for a in cfg["assets"]}
+    today_s = datetime.now(timezone.utc).date().isoformat()
+    for r in assets:
+        try:
+            bsym = amap[r["symbol"]].get("bench")
+            r["stats"] = asset_stats(hist[r["symbol"]], hist.get(bsym) if bsym else None, today_s)
+        except Exception as e:
+            ERRORS.append("stats %s: %s" % (r["symbol"], e))
     named = by_sym_names(by_sym, amap)
+    try:
+        peers = build_peers(assets, hist)
+    except Exception as e:
+        peers = {}
+        ERRORS.append("peers: %s" % e)
     for r in assets:
         if r["verdict"] != "No dip":   # detail is computed only for dumped assets (keeps latest.json small with 600+ assets)
             try:
                 r["detail"] = asset_detail(amap[r["symbol"]], r, hist[r["symbol"]], assets, named, th)
+                r["detail"]["peers"] = peers.get(r["symbol"], [])
             except Exception as e:
                 ERRORS.append("detail %s: %s" % (r["symbol"], e))
 
@@ -566,6 +649,10 @@ def main():
         res_out = engine.research_stage(cfg, assets, cfg["assets"], open_syms, ERRORS)
     except Exception as e:
         ERRORS.append("research stage: %s" % e)
+    try:
+        engine.about_stage(cfg, assets, res_out, ERRORS, today_s)
+    except Exception as e:
+        ERRORS.append("about stage: %s" % e)
     sig_out = {}
     try:
         sig_out = engine.signals_stage(cfg, hist, assets, res_out, pool, now, ERRORS)
