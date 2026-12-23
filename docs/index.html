@@ -357,7 +357,7 @@ const ul=a=>"<ul>"+a.map(t=>`<li>${esc(t)}</li>`).join("")+"</ul>";
 let AB=null;
 async function loadAbout(){if(AB)return AB;AB=await getj("about.json")||{};return AB}
 const sbadge=t=>`<span class="tier">${esc(t)}</span>`;
-function srcItem(i){return `<div class="src"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>${i.snippet?`<div class="snip">${esc(i.snippet)}</div>`:""}<div class="sub">${esc(i.source)}${sbadge(i.tier)} · ${esc((i.date||"").slice(0,10))}${i.stance>0?" · positive":i.stance<0?" · negative":""}</div></div>`}
+function srcItem(i){return `<div class="src"><a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>${i.snippet?`<div class="snip">${esc(i.snippet)}</div>`:""}<div class="sub">${esc(i.source)}${sbadge(i.tier)} · ${esc((i.date||"").slice(0,10))}${i.stance>0?" · positive":i.stance<0?" · negative":""}${i.relevant===false?" · general market news, not counted":""}</div></div>`}
 function moreList(list,n,render,label){
   if(!list.length)return "";
   const head=list.slice(0,n).map(render).join(""),rest=list.slice(n);
@@ -387,7 +387,8 @@ function sourceChips(r){
 }
 function aiBadge(r){
   if(r&&r.ai)return `<div class="ailabel ai">AI-assisted summary (${esc(r.ai.provider)}, ${esc(r.ai.model)}) · unverified · every point cites a source below${r.ai.cached?" · cached":""}</div>`;
-  return `<div class="ailabel">Auto summary built by rules from headlines, publisher snippets and SEC filings. No AI was used.</div>`;
+  const why=r&&r.ai_status&&r.ai_status!=="ok"&&r.ai_status!=="not attempted"?`AI summary not generated: ${esc(r.ai_status)}. `:"";
+  return `<div class="ailabel">${why}Auto summary built by rules from headlines, publisher snippets and SEC filings (no AI used for this one).</div>`;
 }
 function aiSrc(r,idxs){return (idxs||[]).map(i=>{const s=r.ai.sources[i];return s?`<a class="cite" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}">${esc(s.source)}</a>`:""}).join(" ")}
 function whyBlock(a,r,q){
