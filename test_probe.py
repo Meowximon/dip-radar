@@ -1,7 +1,7 @@
 import json, unittest
 import probe
 
-def fake(url, headers=None, data=None):
+def fake(url, headers=None, data=None, timeout=25):
     if "nsearchives" in url and "20" in url and url.endswith("0000.csv.zip"):
         ok = url.count("0") % 2 == 0
         return (200, b"PK\x03\x04abc", "application/zip", 5, None) if ok else (404, b"not found", "", 5, "HTTP 404")
@@ -25,7 +25,7 @@ class P(unittest.TestCase):
             self.assertIn(k, ids)
         self.assertTrue(next(x for x in probe.build_tests({}) if x["id"] == "gemini_free").get("skip"))
         g = next(x for x in probe.build_tests({"GEMINI_API_KEY": "k"}) if x["id"] == "gemini_free")
-        self.assertTrue(g["url"].startswith("https://generativelanguage")); self.assertEqual(g["headers"]["x-goog-api-key"], "k")
+        self.assertTrue(g["url"].startswith("https://generativelanguage")); self.assertEqual(g["headers"]["x-goog-api-key"], "k"); self.assertGreaterEqual(g["timeout"], 60)
     def test_keys_enable_tests(self):
         t = probe.build_tests({"FRED_API_KEY": "k", "STOOQ_API_KEY": "s", "COINGECKO_DEMO_KEY": "c"})
         self.assertTrue(any(x["id"] == "fred_DCOILWTICO" for x in t)); self.assertTrue(any(x["id"] == "stooq_key_gold" for x in t))

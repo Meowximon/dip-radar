@@ -49,10 +49,18 @@ def research_stage(cfg, rows, assets, open_syms, errors):
                 if release_text and res["sec"]["releases"]:
                     sources.append({"title": "Earnings press release (SEC Exhibit 99.1)", "source": "SEC EDGAR", "tier": "Official filing",
                                     "link": res["sec"]["releases"][0]["url"], "date": res["sec"]["releases"][0]["date"], "snippet": ""})
+                sources = [s for s in sources if s.get("relevant", True)]
                 ai = llm.summarize(a, row, sources, release_text if release_text else None, cfg, os.environ, cache, state)
                 if ai:
                     ai["sources"] = [{k: s.get(k) for k in ("title", "source", "tier", "link", "date")} for s in sources]
                     res["ai"] = ai
+                    res["ai_status"] = "ok"
+                else:
+                    res["ai_status"] = state.get("reason") or "not generated"
+            elif not provider:
+                res["ai_status"] = "off: no GEMINI_API_KEY or ANTHROPIC_API_KEY secret is set"
+            else:
+                res["ai_status"] = "no sources found to summarise"
             out[sym] = res
             row["why"] = res["why"]["headline"]
         except Exception as e:

@@ -43,7 +43,7 @@ def build_prompt(asset, row, sources, filing_text):
             % (asset["name"], asset["symbol"], row["ret30"], row["dd52"], "\n".join(lines), ft, SCHEMA_HELP))
 
 
-def _post(url, headers, body, timeout=60):
+def _post(url, headers, body, timeout=120):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=dict({"content-type": "application/json"}, **headers))
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
@@ -57,7 +57,7 @@ def call_gemini(prompt, key, model):
 
 def call_anthropic(prompt, key, model):
     j = _post("https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"},
-              {"model": model, "max_tokens": 1800, "messages": [{"role": "user", "content": prompt}]})
+              {"model": model, "max_tokens": 1800, "messages": [{"role": "user", "content": prompt}]}, timeout=60)
     return "".join(b.get("text", "") for b in j.get("content", []))
 
 
@@ -98,14 +98,23 @@ def summarize(asset, row, sources, filing_text, cfg, env, cache, state):
     """Returns a validated summary dict, or None. `state` tracks the per-run call budget. Never raises."""
     provider = pick_provider(cfg, env)
     rc = cfg["research"]
-    if not provider or len(sources) < 2:
+    state["reason"] = None
+    if not provider:
+        state["reason"] = "off: no GEMINI_API_KEY or ANTHROPIC_API_KEY secret is set"
+        return None
+    if len(sources) < 2:
+        state["reason"] = "not enough relevant sources to summarise (needs at least 2)"
         return None
     model = rc.get("llm_model_gemini", "gemini-flash-latest") if provider == "gemini" else rc.get("llm_model", "claude-sonnet-5-5")
     key = cache_key(provider, model, asset["symbol"], sources)
     hit = cache.get(key)
     if hit:
         return dict(hit["summary"], model=hit["model"], provider=provider, cached=True)
-    if state["calls"] >= rc.get("llm_max_calls_per_run", 12) or state.get("stop"):
+    if state.get("stop"):
+        state["reason"] = "stopped for this run after a quota or key error (see Settings)"
+        return None
+    if state["calls"] >= rc.get("llm_max_calls_per_run", 12):
+        state["reason"] = "per-run limit reached: AI summaries are generated for the %d most dumped assets each scan" % rc.get("llm_max_calls_per_run", 12)
         return None
     prompt = build_prompt(asset, row, sources, filing_text)
     state["calls"] += 1
@@ -114,11 +123,13 @@ def summarize(asset, row, sources, filing_text, cfg, env, cache, state):
         out = parse_validate(raw, len(sources))
     except urllib.error.HTTPError as e:
         state["errors"].append("%s: HTTP %s" % (asset["symbol"], e.code))
+        state["reason"] = "failed: provider returned HTTP %s" % e.code
         if e.code in (401, 403, 429):         # bad key or quota: stop calling for the rest of the run
             state["stop"] = True
         return None
     except Exception as e:
         state["errors"].append("%s: %s" % (asset["symbol"], str(e)[:80]))
+        state["reason"] = "failed: %s" % str(e)[:80]
         return None
     cache[key] = {"ts": int(time.time()), "model": model, "summary": out}
     return dict(out, model=model, provider=provider, cached=False)

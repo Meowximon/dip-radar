@@ -370,8 +370,39 @@ def social_summary(items, verdict):
             "by_channel": {c: sum(1 for i in soc if i["channel"] == c) for c in {i["channel"] for i in soc}}}
 
 
+GENERIC_FIRST = {"the", "bank", "state", "united", "tata", "adani", "hdfc", "icici", "bajaj", "mahindra", "nippon", "mirae", "motilal", "invesco",
+                 "ishares", "spdr", "vanguard", "global", "first", "general", "american", "national", "indian", "india", "new", "power", "grasim"}
+
+
+def name_keys(a):
+    """Words and tickers that must appear for a news item to count as being about this asset."""
+    n = a["name"].replace("&", " ").replace("(", " ").replace(")", " ")
+    words = [w.strip(".,").lower() for w in n.split() if w.strip(".,")]
+    keys = set()
+    if len(words) >= 2:
+        keys.add(" ".join(words[:2]))
+    if words and words[0] not in GENERIC_FIRST and len(words[0]) >= 3:
+        keys.add(words[0])
+    root = a["symbol"].split(".")[0].replace("-USD", "")
+    if len(root) >= 3 and root.isalpha():
+        keys.add(root.lower())
+    return keys
+
+
+def is_relevant(a, it, keys):
+    """Markets, commodities and currencies take general news. Everything else must actually mention the asset (name or ticker)."""
+    if a["class"] in ("Index", "Commodity", "Currency") or it["channel"] in ("sec", "stocktwits", "reddit", "x", "hackernews"):
+        return True
+    text = (it["title"] + " " + (it.get("snippet") or "")).lower()
+    return any(re.search(r"\b" + re.escape(k) + r"\b", text) for k in keys)
+
+
 def analyse(a, row, items, status, cfg):
-    items = prepare(items, cfg)[: cfg["research"]["max_items_per_asset"]]
+    all_items = prepare(items, cfg)[: cfg["research"]["max_items_per_asset"]]
+    keys = name_keys(a)
+    for it in all_items:
+        it["relevant"] = is_relevant(a, it, keys)
+    items = [i for i in all_items if i["relevant"]]      # off-topic items (sector roundups, other companies) never reach pros, cons, risks or red flags
     drivers = {}
     for it in items:
         if it["stance"] <= 0:
@@ -429,7 +460,8 @@ def analyse(a, row, items, status, cfg):
                     "caveat": "Rule-based reading of headlines, snippets and filings, not proof. Open the links to verify."},
             "pros": pros, "cons": cons, "risks_news": risks_news, "timeline": timeline, "publishers": publishers, "evidence": evidence,
             "sec": {"meta": ex.get("meta"), "releases": releases, "n_filings": sum(1 for i in items if i["channel"] == "sec")},
-            "social": social_summary(items, row["verdict"]), "items": [brief(i) for i in items], "ai": None,
+            "social": social_summary(items, row["verdict"]), "items": [dict(brief(i), relevant=i["relevant"]) for i in all_items], "n_offtopic": len(all_items) - len(items),
+            "ai": None, "ai_status": "not attempted",
             "_release_text": (ex.get("releases") or [{}])[0].get("text") if ex.get("releases") else None}
 
 

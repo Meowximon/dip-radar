@@ -48,6 +48,27 @@ class Sec(unittest.TestCase):
         with self.assertRaises(RuntimeError): sec.get("https://www.sec.gov/files/company_tickers.json")
         sec.BUDGET["left"] = 120
 
+class Relevance(unittest.TestCase):
+    A = {"symbol": "BTC-USD", "name": "Bitcoin", "class": "Crypto"}
+    def mk(self, title, snippet=""):
+        return {"channel": "news", "title": title, "source": "X", "domain": "x.com", "link": title, "date": datetime.now(timezone.utc).isoformat(timespec="minutes"), "snippet": snippet}
+    def test_offtopic_items_never_become_red_flags_or_cons(self):
+        items = [self.mk("Crypto Stocks Cap Brutal Year of Hacks, AI Fears and Politics"), self.mk("Sector Update: Financial Stocks Higher Late Afternoon"),
+                 self.mk("Bitcoin slips below $46k after $900M in weekly ETF outflows"), self.mk("BTC rebounds as buyers return, analysts upgrade targets")]
+        res = R.analyse(self.A, {"ret30": -10.0, "cause": "market-wide", "verdict": "Watch"}, items, {}, CFG)
+        self.assertEqual(res["why"]["red_flags"], []); self.assertEqual(res["n_offtopic"], 2)
+        titles = [x["title"] for x in res["cons"] + res["pros"]]
+        self.assertNotIn("Crypto Stocks Cap Brutal Year of Hacks, AI Fears and Politics", titles)
+        self.assertTrue(any("outflows" in x["title"] for x in res["cons"])); self.assertTrue(any("BTC rebounds" in x["title"] for x in res["pros"]))
+        self.assertEqual(sum(1 for i in res["items"] if not i["relevant"]), 2)             # kept, but flagged as general news
+    def test_indices_accept_general_news(self):
+        idx = {"symbol": "^GSPC", "name": "S&P 500", "class": "Index"}
+        res = R.analyse(idx, {"ret30": -5.0, "cause": "market-level move", "verdict": "Watch"}, [self.mk("Wall Street slumps as yields jump")], {}, CFG)
+        self.assertEqual(res["n_offtopic"], 0)
+    def test_name_keys(self):
+        self.assertIn("pfizer", R.name_keys({"symbol": "PFE", "name": "Pfizer", "class": "Stock (US)"})); self.assertIn("pfe", R.name_keys({"symbol": "PFE", "name": "Pfizer", "class": "Stock (US)"}))
+        k = R.name_keys({"symbol": "TATASTEEL.NS", "name": "Tata Steel", "class": "Stock (India)"}); self.assertIn("tata steel", k); self.assertNotIn("tata", k)
+
 class Llm(unittest.TestCase):
     SRC = [{"title": "Pfizer cuts 2027 guidance", "source": "Reuters", "tier": "Top-rated outlet", "date": "2026-12-15", "link": "l1", "snippet": ""},
            {"title": "Goldman lowers target", "source": "TipRanks", "tier": "Specialist / independent", "date": "2026-12-16", "link": "l2", "snippet": ""}]
@@ -82,7 +103,12 @@ class Llm(unittest.TestCase):
             other = [dict(s, link=s["link"] + "x") for s in self.SRC]
             self.assertIsNone(llm.summarize(a, row, other, None, CFG, env, cache, state)); self.assertTrue(state["stop"])
             self.assertIsNone(llm.summarize(a, row, [dict(s, link=s["link"] + "y") for s in self.SRC], None, CFG, env, cache, state))   # stopped: no further calls
-            self.assertIsNone(llm.summarize(a, row, self.SRC[:1], None, CFG, env, {}, {"calls": 0, "errors": [], "stop": False}))          # too little to summarise
+            st2 = {"calls": 0, "errors": [], "stop": False}
+            self.assertIsNone(llm.summarize(a, row, self.SRC[:1], None, CFG, env, {}, st2)); self.assertIn("at least 2", st2["reason"])      # too little to summarise
+            st3 = {"calls": 12, "errors": [], "stop": False}
+            self.assertIsNone(llm.summarize(a, row, [dict(s, link=s["link"] + "z") for s in self.SRC], None, CFG, env, {}, st3)); self.assertIn("per-run limit", st3["reason"])
+            st4 = {"calls": 0, "errors": [], "stop": False}
+            self.assertIsNone(llm.summarize(a, row, self.SRC, None, CFG, {}, {}, st4)); self.assertIn("no GEMINI_API_KEY", st4["reason"])
         finally:
             llm.call_gemini = old
 
@@ -103,7 +129,7 @@ class ResearchUpgrade(unittest.TestCase):
     def test_analyse_detail_fields(self):
         now = datetime.now(timezone.utc).isoformat(timespec="minutes")
         items = [{"channel": "news", "title": "Pfizer cuts 2027 guidance, shares fall", "source": "Reuters", "domain": "reuters.com", "link": "l1", "date": now, "snippet": "Profit guidance lowered."},
-                 {"channel": "news", "title": "Goldman downgrade: price target cut to $24", "source": "TipRanks", "domain": "tipranks.com", "link": "l2", "date": now, "snippet": ""},
+                 {"channel": "news", "title": "Pfizer downgrade: Goldman price target cut to $24", "source": "TipRanks", "domain": "tipranks.com", "link": "l2", "date": now, "snippet": ""},
                  {"channel": "news", "title": "Argus upgrades Pfizer to buy rating, sees recovery", "source": "TipRanks", "domain": "tipranks.com", "link": "l3", "date": now, "snippet": ""},
                  {"channel": "news", "title": "SEC probe into Pfizer unit", "source": "Bloomberg", "domain": "bloomberg.com", "link": "l4", "date": now, "snippet": ""},
                  {"channel": "sec", "title": "Pfizer filed a 8-K: Executive or director change", "source": "SEC EDGAR", "domain": "sec.gov", "link": "l5", "date": now[:10] + "T00:00",
