@@ -48,6 +48,58 @@ class Sec(unittest.TestCase):
         with self.assertRaises(RuntimeError): sec.get("https://www.sec.gov/files/company_tickers.json")
         sec.BUDGET["left"] = 120
 
+class Retry(unittest.TestCase):
+    SRC = Llm.SRC if False else [{"title": "Pfizer cuts 2027 guidance", "source": "Reuters", "tier": "Top-rated outlet", "date": "2026-12-15", "link": "l1", "snippet": ""},
+                                 {"title": "Goldman lowers target", "source": "TipRanks", "tier": "Specialist / independent", "date": "2026-12-16", "link": "l2", "snippet": ""}]
+    GOOD = json.dumps({"why_fell": "x [0]", "timeline": [], "pros": [{"point": "p", "src": [0]}], "cons": [], "risks": [], "watch": [], "evidence": "medium"})
+    def run(self, fn):
+        import urllib.error
+        llm.time.sleep = lambda s: None
+        old = llm.call_gemini; llm.call_gemini = fn
+        a, row = {"name": "Pfizer", "symbol": "PFE"}, {"ret30": -10, "dd52": -20}
+        st = {"calls": 0, "errors": [], "stop": False}; cache = {}
+        try:
+            return llm.summarize(a, row, self.SRC, None, CFG, {"GEMINI_API_KEY": "k"}, cache, st), st
+        finally:
+            llm.call_gemini = old
+    def test_503_is_retried_then_succeeds(self):
+        import urllib.error
+        n = []
+        def f(prompt, key, model):
+            n.append(model)
+            if len(n) < 3: raise urllib.error.HTTPError("u", 503, "overloaded", {}, None)
+            return self.GOOD
+        res, st = self.run(f)
+        self.assertEqual(len(n), 3); self.assertIsNotNone(res); self.assertFalse(st["stop"])
+    def test_persistent_503_falls_back_to_lite_model(self):
+        import urllib.error
+        seen = []
+        def f(prompt, key, model):
+            seen.append(model)
+            if "lite" not in model: raise urllib.error.HTTPError("u", 503, "overloaded", {}, None)
+            return self.GOOD
+        res, st = self.run(f)
+        self.assertEqual(res["model"], CFG["research"]["llm_model_gemini_fallback"]); self.assertEqual(seen[:3], [CFG["research"]["llm_model_gemini"]] * 3)
+    def test_all_models_down_reports_reason(self):
+        import urllib.error
+        def f(prompt, key, model): raise urllib.error.HTTPError("u", 503, "overloaded", {}, None)
+        res, st = self.run(f)
+        self.assertIsNone(res); self.assertIn("HTTP 503", st["reason"]); self.assertIn("fallback", st["reason"]); self.assertFalse(st["stop"])
+    def test_quota_error_stops_immediately(self):
+        import urllib.error
+        n = []
+        def f(prompt, key, model):
+            n.append(1); raise urllib.error.HTTPError("u", 429, "quota", {}, None)
+        res, st = self.run(f)
+        self.assertEqual(len(n), 1); self.assertTrue(st["stop"])
+    def test_publisher_chips_merge_same_site(self):
+        now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        mk = lambda src, dom, t: {"channel": "news", "title": "Bitcoin " + t, "source": src, "domain": dom, "link": t, "date": now, "snippet": ""}
+        res = R.analyse({"symbol": "BTC-USD", "name": "Bitcoin", "class": "Crypto"}, {"ret30": -5.0, "cause": "market-wide", "verdict": "Watch"},
+                        [mk("finance.yahoo.com", "finance.yahoo.com", "a"), mk("Yahoo Finance", "finance.yahoo.com", "b"), mk("Yahoo Finance UK", "uk.finance.yahoo.com", "c"), mk("CoinDesk", "coindesk.com", "d")], {}, CFG)
+        names = {p["source"]: p["n"] for p in res["publishers"]}
+        self.assertEqual(names["Yahoo Finance"], 3); self.assertEqual(len(names), 2)
+
 class Relevance(unittest.TestCase):
     A = {"symbol": "BTC-USD", "name": "Bitcoin", "class": "Crypto"}
     def mk(self, title, snippet=""):

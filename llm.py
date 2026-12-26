@@ -118,21 +118,36 @@ def summarize(asset, row, sources, filing_text, cfg, env, cache, state):
         return None
     prompt = build_prompt(asset, row, sources, filing_text)
     state["calls"] += 1
-    try:
-        raw = (call_gemini if provider == "gemini" else call_anthropic)(prompt, env["GEMINI_API_KEY" if provider == "gemini" else "ANTHROPIC_API_KEY"], model)
-        out = parse_validate(raw, len(sources))
-    except urllib.error.HTTPError as e:
-        state["errors"].append("%s: HTTP %s" % (asset["symbol"], e.code))
-        state["reason"] = "failed: provider returned HTTP %s" % e.code
-        if e.code in (401, 403, 429):         # bad key or quota: stop calling for the rest of the run
-            state["stop"] = True
-        return None
-    except Exception as e:
-        state["errors"].append("%s: %s" % (asset["symbol"], str(e)[:80]))
-        state["reason"] = "failed: %s" % str(e)[:80]
-        return None
-    cache[key] = {"ts": int(time.time()), "model": model, "summary": out}
-    return dict(out, model=model, provider=provider, cached=False)
+    models = [model]
+    fb = rc.get("llm_model_gemini_fallback") if provider == "gemini" else None
+    if fb and fb != model:
+        models.append(fb)
+    api_key = env["GEMINI_API_KEY" if provider == "gemini" else "ANTHROPIC_API_KEY"]
+    call = call_gemini if provider == "gemini" else call_anthropic
+    last = None
+    for m in models:
+        for attempt in range(3):
+            try:
+                out = parse_validate(call(prompt, api_key, m), len(sources))
+                cache[key] = {"ts": int(time.time()), "model": m, "summary": out}
+                return dict(out, model=m, provider=provider, cached=False)
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403, 429):             # bad key or quota: stop calling for the rest of the run
+                    state["errors"].append("%s: HTTP %s" % (asset["symbol"], e.code))
+                    state["stop"] = True
+                    state["reason"] = "failed: provider returned HTTP %s (key or quota problem)" % e.code
+                    return None
+                last = "HTTP %s" % e.code
+                if e.code in (500, 502, 503, 504) and attempt < 2:      # overloaded or temporarily down: wait and retry
+                    time.sleep((5, 15)[attempt])
+                    continue
+                break
+            except Exception as e:
+                last = str(e)[:80]
+                break
+    state["errors"].append("%s: %s" % (asset["symbol"], last))
+    state["reason"] = "failed: provider returned %s after retries%s" % (last, " (fallback model tried too)" if len(models) > 1 else "")
+    return None
 
 
 def trim_cache(cache, keep=400, max_age_days=10):

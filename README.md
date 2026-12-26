@@ -82,3 +82,11 @@ The scan then runs about every 3 hours (GitHub may delay it).
   Without a key the app uses its rule-based summary and says so. Results are cached in `docs/ai_cache.json` to save quota.
 - **Secret `SEC_USER_AGENT`:** set it to your name and email, for example `Your Name you@example.com`. SEC and Wikipedia require a contact in the User-Agent.
 - **Not available for free:** market cap, P/E, dividend yield and analyst-rating percentages. They come from paid licences, so the app does not show them.
+
+## Simple Mode and Pro Mode (new)
+- One app, two interfaces on the same data. Switch with the **Simple / Pro** control at the top; your choice is remembered on this device.
+- **Simple Mode:** market mood and main indices, top dips, "worth watching" ideas (starting to bounce, near their worst point this year, notable declines), your
+  watchlist, and a plain asset page (price, today/week/month, one chart, how far it has fallen, what is happening, positives and concerns, headlines).
+- **Pro Mode:** the full research terminal (Markets, Research, Signals, Record, More). More Pro tabs (technical indicators, scenarios, fundamentals, historical dips) come next.
+- **Watchlist:** tap the star on any asset. It is stored in your browser on this device only (no account, no sync) and survives switching modes.
+- The iPhone widget ranks by Dip Score only, never by AI or buy signals.

@@ -212,6 +212,7 @@ def dip_score(closes):
     c = lambda z: max(0.0, min(1.0, -z / 3.0))
     score = 100 * (0.25 * c(z7) + 0.30 * c(z30) + 0.20 * c(z90) + 0.25 * c(zdd))
     return {"score": round(score, 1),
+            "ret1": round((last / closes[-2] - 1) * 100, 2),
             "ret7": round((last / closes[-6] - 1) * 100, 2),
             "ret30": round((last / closes[-22] - 1) * 100, 2),
             "ret90": round((last / closes[-64] - 1) * 100, 2),
@@ -597,7 +598,7 @@ def main():
         v = verdict(d["score"], q, cause, data_err, th)
         row = {"symbol": a["symbol"], "name": a["name"], "class": a["class"], "currency": h["currency"],
                "price": round(h["closes"][-1], 4), "price_date": h["dates"][-1],
-               "ret7": d["ret7"], "ret30": d["ret30"], "ret90": d["ret90"], "dd52": d["dd52"],
+               "ret1": d["ret1"], "ret7": d["ret7"], "ret30": d["ret30"], "ret90": d["ret90"], "dd52": d["dd52"],
                "dip": d["score"], "quality": q, "cause": cause, "verdict": v,
                "price_check": pc, "flags": flags, "nav_premium_pct": prem, "tier": a.get("tier"), "source": h.get("source", "Yahoo Finance"),
                "spark": [round(x, 4) for x in h["closes"][-45:]]}

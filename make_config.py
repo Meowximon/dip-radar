@@ -43,7 +43,7 @@ for tier, block in (("Blue chip", U.US_BLUE), ("Large cap", U.US_LARGE), ("Mid c
 
 RESEARCH={"enabled":True,"lookback_days":14,"max_assets":25,"max_items_per_asset":60,"sleep_seconds":1.0,
  "channels":{"google_news":True,"yahoo_news":True,"seekingalpha":True,"sec":True,"stocktwits":True,"reddit":True,"hackernews":True,"x":False},
- "llm_provider":"auto","llm_model":"claude-sonnet-5-5","llm_model_gemini":"gemini-flash-latest","llm_max_calls_per_run":12,
+ "llm_provider":"auto","llm_model":"claude-sonnet-5-5","llm_model_gemini":"gemini-flash-latest","llm_model_gemini_fallback":"gemini-flash-lite-latest","llm_max_calls_per_run":12,
  "about_max_per_run":40,
  "publishers":{
   "us_top":["bloomberg.com","reuters.com","wsj.com","barrons.com","cnbc.com","marketwatch.com","ft.com"],

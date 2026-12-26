@@ -435,9 +435,14 @@ def analyse(a, row, items, status, cfg):
     timeline = [{"date": i["date"][:10], "title": i["title"], "source": i["source"], "tier": i["tier"], "link": i["link"], "stance": i["stance"]} for i in dated[:12]]
     pub = {}
     for i in docs:
-        k = (i["source"], i["tier"])
-        pub[k] = pub.get(k, 0) + 1
-    publishers = [{"source": k[0], "tier": k[1], "n": n} for k, n in sorted(pub.items(), key=lambda kv: -kv[1])[:10]]
+        dom = re.sub(r"^(www|m|uk|in|ca|au)\.", "", i.get("domain") or i["source"])
+        e = pub.setdefault(dom, {"names": {}, "tier": i["tier"], "n": 0})
+        e["n"] += 1
+        e["names"][i["source"]] = e["names"].get(i["source"], 0) + 1
+    publishers = []
+    for dom, e in sorted(pub.items(), key=lambda kv: -kv[1]["n"])[:10]:
+        nice = [n for n in sorted(e["names"], key=lambda n: -e["names"][n]) if "." not in n] or [dom]
+        publishers.append({"source": nice[0], "tier": e["tier"], "n": e["n"]})
     nd = len({i["domain"] for i in docs})
     evidence = "none" if nd == 0 else ("thin" if nd <= 2 else ("moderate" if nd <= 4 else "strong"))
     ex = EXTRAS.get(a["symbol"], {})

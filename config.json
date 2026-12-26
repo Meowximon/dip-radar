@@ -27,6 +27,7 @@
   "llm_provider": "auto",
   "llm_model": "claude-sonnet-5-5",
   "llm_model_gemini": "gemini-flash-latest",
+  "llm_model_gemini_fallback": "gemini-flash-lite-latest",
   "llm_max_calls_per_run": 12,
   "about_max_per_run": 40,
   "publishers": {
