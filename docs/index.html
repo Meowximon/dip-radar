@@ -159,12 +159,71 @@ button.peer{cursor:pointer}
 .moredet{border:0!important;background:none!important;padding:0!important;margin:6px 0 0!important}
 .qcard .moredet summary{font-size:13px}
 .qcard.snap{border-left-color:var(--faint)}.qcard.about{border-left-color:var(--faint)}
+/* mode switch + Simple Mode */
+.modesw{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:2px;flex:none}
+.modesw button{border:0;background:none;color:var(--dim);font:inherit;font-weight:650;font-size:12.5px;padding:6px 11px;border-radius:9px;cursor:pointer}
+.modesw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.simple{--r:22px}
+body.simple main{padding-top:6px}
+body.simple #meta{display:none}
+.star{border:0;background:none;color:var(--faint);padding:4px;cursor:pointer;flex:none}
+.star svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.star[aria-pressed=true]{color:var(--watch)}.star[aria-pressed=true] svg{fill:currentColor}
+.s-hero{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card));border:1px solid var(--line);border-radius:26px;padding:22px 20px;margin:14px 0 22px;box-shadow:var(--shadow)}
+.s-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:650}
+.s-hero h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:6px 0 10px}
+.s-hero p{margin:0 0 16px;color:var(--dim);font-size:15px;line-height:1.5}
+.s-idx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s-pillbox{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);border-radius:14px;padding:9px 10px;cursor:pointer}
+.s-pillbox span{display:block;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pillbox b{font-size:15px}
+.s-h{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 12px}
+.s-h h2{font-size:20px;letter-spacing:-.02em;margin:0}
+.s-link{border:0;background:none;color:var(--accent);font:inherit;font-weight:650;cursor:pointer}
+.s-pad{margin:-6px 2px 10px}
+.s-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow);cursor:pointer}
+.s-card:active,.s-line:active,.s-pillbox:active{transform:scale(.99)}
+.s-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.s-name{font-size:17px;font-weight:650;letter-spacing:-.015em}
+.s-sub{color:var(--dim);font-size:13px}
+.s-mid{display:flex;align-items:center;gap:14px;margin:14px 0}
+.s-price{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.s-price small{font-size:12px;color:var(--dim);margin-left:4px;font-weight:600}
+.s-down{text-align:right}.s-down b{display:block;font-size:20px;color:var(--avoid);font-variant-numeric:tabular-nums}.s-down span{font-size:11.5px;color:var(--dim)}
+.s-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:650;padding:4px 11px;border-radius:99px;background:var(--bg2);color:var(--dim)}
+.pill.sev1{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.pill.sev2{background:color-mix(in srgb,var(--watch) 16%,transparent);color:var(--watch)}
+.pill.sev3{background:color-mix(in srgb,var(--avoid) 14%,transparent);color:var(--avoid)}
+.pill.sev4{background:color-mix(in srgb,var(--avoid) 26%,transparent);color:var(--avoid)}
+.s-note{color:var(--dim);font-size:12.5px;margin:6px 4px 4px}
+.s-grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px 8px;margin-bottom:12px}
+.s-gt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:12px 0 4px}
+.s-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.s-grp .s-gt+.s-sub+.s-line,.s-grp>.s-line:first-child{border-top:0}
+.s-r{text-align:right}.s-r b{font-variant-numeric:tabular-nums}
+.s-sheet{padding:6px 0 30px}
+.s-big{font-size:44px;font-weight:700;letter-spacing:-.04em;margin-top:14px;font-variant-numeric:tabular-nums}.s-big small{font-size:16px;color:var(--dim);margin-left:6px}
+.s-perf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.s-perf div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.s-perf span{display:block;font-size:11.5px;color:var(--dim)}.s-perf b{font-size:18px;font-variant-numeric:tabular-nums}
+.s-chart{border-radius:22px}
+.s-card2{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px 16px;margin:12px 0}
+.s-card2 p{margin:4px 0 8px;font-size:15.5px;line-height:1.5}
+.s-card2 ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}.s-card2 li{margin:6px 0}
+.s-card2.g{border-top:3px solid var(--strong)}.s-card2.r{border-top:3px solid var(--avoid)}
+.s-two{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:560px){.s-two{grid-template-columns:1fr 1fr;gap:12px}}
+.s-news{padding:10px 0;border-top:1px solid var(--line)}.s-news a{font-weight:600;font-size:14.5px}
+.s-follow,.s-pro{display:block;width:100%;border-radius:16px;font:inherit;font-weight:700;padding:15px;margin:12px 0 0;cursor:pointer;border:1px solid var(--line)}
+.s-follow{background:var(--card);color:var(--ink)}.s-follow[aria-pressed=true]{color:var(--watch);border-color:var(--watch)}
+.s-pro{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.simple .tabbar button{font-size:11px}
 </style>
 </head>
 <body>
 <header class="hdr"><div class="wrap">
   <div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" opacity=".6"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.2" fill="var(--strong)" stroke="none"/></svg></div>
   <div class="grow"><div class="brand">Dip Radar</div><div id="meta">Loading…</div></div>
+  <div class="modesw" id="modesw" role="group" aria-label="Mode"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="pro" aria-pressed="false">Pro</button></div>
   <button class="iconbtn" id="refresh" aria-label="Refresh data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
 </div></header>
 <div class="wrap"><div id="kpis"></div><main id="view"></main></div>
@@ -172,7 +231,8 @@ button.peer{cursor:pointer}
 <nav class="tabbar" aria-label="Sections"><div id="tabs"></div></nav>
 <script>
 const $=id=>document.getElementById(id);
-let D=null,RS={},SG=null,view="markets",sub={markets:"dumps",research:"news",signals:"live",more:"backtest"},cls="All",tierSel="All",pageN=80,q="",sortBy="rank",grp="by_class";
+let mode=lsGet("dr_mode","simple")==="pro"?"pro":"simple";
+let D=null,RS={},SG=null,view=mode==="simple"?"home":"markets",sub={markets:"dumps",research:"news",signals:"live",more:"backtest"},cls="All",tierSel="All",pageN=80,q="",sortBy="rank",grp="by_class";
 const TIER_ORDER=["Blue chip","Large cap","Mid cap","Small cap","Major","Large","Mid","Small & meme","Broad index","Sector & theme","International","Gold & silver","Bonds & cash","India","US","Europe","Asia-Pacific","Volatility","Energy","Metals","Major pairs"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vc=v=>v.startsWith("Strong")?"Strong":v==="Watch"?"Watch":v.startsWith("Avoid")?"Avoid":v.startsWith("Possible")?"Err":"No";
@@ -180,8 +240,10 @@ const chipc=v=>({Strong:"strong",Watch:"watch",Avoid:"avoid",Err:"err",No:"none"
 const fmt=(x,d=2)=>x==null?"–":Number(x).toLocaleString(undefined,{maximumFractionDigits:d});
 const ICON={markets:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',research:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
  signals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',record:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',explore:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',watch:'<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/>',
  more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
-const TABS=[["markets","Markets"],["research","Research"],["signals","Signals"],["record","Record"],["more","More"]];
+const TABS_PRO=[["markets","Markets"],["research","Research"],["signals","Signals"],["record","Record"],["more","More"]];
+const TABS_SIMPLE=[["home","Home"],["explore","Explore"],["watch","Watchlist"]];
 const SUBS={markets:[["dumps","Dumps"],["all","All assets"]],research:[["news","News & why"],["social","Social"]],signals:[["live","Live"],["assess","Assessments"]],more:[["backtest","Backtest"],["settings","Settings"]]};
 
 function ring(score,color,label){const C=113.1,s=Math.max(0,Math.min(100,score));
@@ -489,6 +551,7 @@ function renderSheetBody(){
   $("sTab").innerHTML=body;
 }
 function renderSheet(){
+  if(mode==="simple"){renderSimpleSheet();return}
   const a=D.assets.find(x=>x.symbol===cur.sym),lvx=levelsFor(cur.sym),S=cur.range;
   $("sTitle").innerHTML=`<div class="nm" style="font-size:15px">${esc(a.name)}</div><div class="sub">${esc(a.class)} · ${esc(a.symbol)}</div>`;
   $("sBody").innerHTML=`<div class="hero"><div class="big num" id="heroPx"></div><div class="delta num" id="heroDelta"></div><div class="when" id="heroWhen"></div></div>
@@ -502,7 +565,7 @@ async function openAsset(sym){
   $("sheet").classList.add("open");document.body.classList.add("lock");$("sheet").scrollTop=0;renderSheet();
   if(typeof history!=="undefined"&&history.pushState)history.pushState({s:1},"");
   if(!AB)loadAbout().then(()=>{if(cur&&cur.sym===sym&&cur.tab==='summary')renderSheetBody()});
-  if(!H){await loadHist();if(cur&&cur.sym===sym)drawSheetChart()}
+  if(!H){await loadHist();if(cur&&cur.sym===sym)drawActive()}
 }
 function closeSheet(fromPop){$("sheet").classList.remove("open");document.body.classList.remove("lock");cur=null;
   if(!fromPop&&typeof history!=="undefined"&&history.state&&history.state.s)history.back()}
@@ -515,6 +578,129 @@ function drawEquity(){
   drawChart(el,{pts,lines:[{y:100,label:"Start",color:"var(--faint)",dash:"2 4"}],fmtX:p=>p.d.slice(2),h:200,label:"Equity curve",onMove:p=>{$("eqHead").textContent=p?`${p.d}: ${nf(p.v)}`:`Latest: ${nf(pts[pts.length-1].v)} (start 100)`}});
   $("eqHead").textContent=`Latest: ${nf(pts[pts.length-1].v)} (start 100)`;
 }
+
+/* ---------- modes, watchlist and Simple Mode ---------- */
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getWatch(){try{return JSON.parse(lsGet("dr_watch","[]"))}catch(e){return []}}
+const isW=s=>getWatch().includes(s);
+function toggleWatch(s){const w=getWatch(),i=w.indexOf(s);if(i>=0)w.splice(i,1);else w.push(s);lsSet("dr_watch",JSON.stringify(w))}
+function applyMode(){
+  document.body.classList.remove("simple","pro");document.body.classList.add(mode);
+  document.querySelectorAll&&document.querySelectorAll("#modesw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+}
+function setMode(m){mode=m;lsSet("dr_mode",m);view=m==="simple"?"home":"markets";if(cur)closeSheet();render();scrollTo(0,0)}
+const tabsNow=()=>mode==="simple"?TABS_SIMPLE:TABS_PRO;
+const sevOf=s=>s>=80?["Severe","sev4"]:s>=65?["Major","sev3"]:s>=50?["Moderate","sev2"]:["Mild","sev1"];
+const r1=a=>a.ret1!=null?a.ret1:(a.spark&&a.spark.length>1?+((a.spark[a.spark.length-1]/a.spark[a.spark.length-2]-1)*100).toFixed(2):null);
+const sgn=x=>x==null||isNaN(x)?"–":(x>0?"+":"")+Number(x).toFixed(1)+"%";
+const nm=a=>a.symbol.replace(/\.NS$/,"").replace(/-USD$/,"");
+const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
+const starBtn=sym=>{const on=isW(sym);return `<button class="star" data-watch="${esc(sym)}" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} watchlist">${starSvg}</button>`};
+const MAJOR=["^NSEI","^BSESN","^GSPC","^NDX","^DJI","^FTSE","^GDAXI","^N225","^HSI"];
+let sCls="All",sq="",sPage=30;
+const S_FILTERS=[["All",null],["Stocks",c=>c.startsWith("Stock")],["Crypto",c=>c==="Crypto"],["ETFs",c=>c==="ETF"],["Commodities",c=>c==="Commodity"],["Indices",c=>c==="Index"]];
+const simpleOK=a=>a.class!=="Currency"&&a.tier!=="Volatility"&&a.verdict!=="Possible data error";
+function sCard(a){
+  const [sv,cl]=sevOf(a.dip),d1=r1(a);
+  return `<article class="s-card" data-open="${esc(a.symbol)}" tabindex="0" role="button" aria-label="Open ${esc(a.name)}">
+  <div class="s-row"><div><div class="s-name">${esc(a.name)}</div><div class="s-sub">${esc(nm(a))} · ${esc(a.tier||a.class)}</div></div>${starBtn(a.symbol)}</div>
+  <div class="s-mid"><div><div class="s-price">${fmt(a.price,a.price<10?4:2)}<small>${esc(a.currency)}</small></div><div class="s-sub">${sgn(d1)} today</div></div>
+  ${spark(a.spark)}<div class="s-down"><b>${sgn(a.ret30)}</b><span>past month</span></div></div>
+  <div class="s-foot"><span class="pill ${cl}">${sv} dip</span><span class="s-sub">${Math.abs(a.dd52)}% below its 1-year high</span></div></article>`;
+}
+function sRow(a){const d1=r1(a);return `<div class="s-line" data-open="${esc(a.symbol)}" tabindex="0" role="button"><div><b>${esc(a.name)}</b><div class="s-sub">${esc(nm(a))}</div></div><div class="s-r"><b class="${a.ret30<0?"down":"up"}">${sgn(a.ret30)}</b><div class="s-sub">${sgn(d1)} today</div></div></div>`}
+function sWatchRow(a){
+  const [sv,cl]=sevOf(a.dip),d1=r1(a),st=a.verdict==="No dip"?["No dip","sev0"]:[sv+" dip",cl];
+  return `<div class="s-line" data-open="${esc(a.symbol)}" tabindex="0" role="button"><div><b>${esc(a.name)}</b><div class="s-sub">${esc(nm(a))} · ${fmt(a.price,a.price<10?4:2)} ${esc(a.currency)}</div></div>
+  <div class="s-r"><b class="${(d1||0)<0?"down":"up"}">${sgn(d1)}</b><div><span class="pill ${st[1]}">${st[0]}</span></div></div>${starBtn(a.symbol)}</div>`;
+}
+function moodCard(){
+  const idx=MAJOR.map(s=>D.assets.find(a=>a.symbol===s)).filter(Boolean);
+  if(!idx.length)return "";
+  const d=idx.reduce((t,a)=>t+(r1(a)||0),0)/idx.length,m=idx.reduce((t,a)=>t+a.ret30,0)/idx.length,up=idx.filter(a=>(r1(a)||0)>0).length;
+  const word=d>=0.4?"rising":d<=-0.4?"falling":"mixed",vix=D.assets.find(a=>a.symbol==="^VIX");
+  let t=`The main stock indices are ${word} today (${sgn(d)} on average, ${up} of ${idx.length} up) and ${sgn(m)} over the past month.`;
+  if(vix&&(r1(vix)||0)>=8)t+=" The market's fear gauge (VIX) jumped today, so expect bigger swings.";
+  return `<section class="s-hero"><div class="s-eyebrow">Market mood</div><h1>Markets look ${word}</h1><p>${esc(t)}</p>
+  <div class="s-idx">${idx.slice(0,6).map(a=>`<div class="s-pillbox" data-open="${esc(a.symbol)}" tabindex="0" role="button"><span>${esc(a.name.replace(" Industrial Average",""))}</span><b class="${(r1(a)||0)<0?"down":"up"}">${sgn(r1(a))}</b></div>`).join("")}</div></section>`;
+}
+function topDips(){return D.assets.filter(a=>simpleOK(a)&&a.verdict!=="No dip"&&a.dip>=50).sort((x,y)=>y.dip-x.dip)}
+function watchGroups(){
+  const pool=D.assets.filter(simpleOK);
+  const rec=pool.filter(a=>a.ret7>=1.5&&a.ret30<=-8).sort((x,y)=>y.ret7-x.ret7).slice(0,3);
+  const worst=pool.filter(a=>a.stats&&a.stats.mdd<=-12&&a.dd52<=a.stats.mdd*0.92&&!rec.includes(a)).sort((x,y)=>x.dd52-y.dd52).slice(0,3);
+  const used=new Set([...rec,...worst].map(a=>a.symbol));
+  const notable=pool.filter(a=>a.dip>=60&&!used.has(a.symbol)).sort((x,y)=>y.dip-x.dip).slice(0,3);
+  return [["Starting to bounce","Fell hard over the month but has been rising this week.",rec],["Near their worst point this year","Close to the deepest fall they have had in the past 12 months.",worst],["Notable declines","Falls that are unusually large for these assets.",notable]];
+}
+function simpleHome(){
+  const top=topDips().slice(0,6);
+  let h=moodCard()+`<div class="s-h"><h2>Top dips right now</h2><button class="s-link" data-view="explore">See all</button></div>`;
+  h+=top.length?top.map(sCard).join(""):`<div class="soon">No big dips right now. That is good news if you already own things.</div>`;
+  h+=`<div class="s-note">Dip severity shows how unusual a fall is for that asset. It is not advice to buy.</div>`;
+  const gs=watchGroups().filter(g=>g[2].length);
+  if(gs.length)h+=`<div class="s-h"><h2>Worth watching</h2></div><p class="s-sub s-pad">Ideas to look into, not recommendations.</p>`+gs.map(([t,d,l])=>`<div class="s-grp"><div class="s-gt">${esc(t)}</div><div class="s-sub">${esc(d)}</div>${l.map(sRow).join("")}</div>`).join("");
+  const w=getWatch().map(s=>D.assets.find(a=>a.symbol===s)).filter(Boolean);
+  h+=`<div class="s-h"><h2>My watchlist</h2>${w.length?`<button class="s-link" data-view="watch">Open</button>`:""}</div>`;
+  h+=w.length?`<div class="s-grp">${w.slice(0,4).map(sWatchRow).join("")}</div>`:`<div class="soon">Tap the star on any asset to follow it here.</div>`;
+  return h+`<p class="s-note">Want charts, indicators and full research? Switch to <b>Pro</b> at the top.</p>`;
+}
+function simpleExplore(){
+  return `<div class="s-h"><h2>Explore</h2></div><div class="ctl"><input id="sq" type="search" placeholder="Search any stock, coin or fund" value="${esc(sq)}" autocomplete="off" aria-label="Search"></div>
+  <div class="chips">${S_FILTERS.map(([n])=>`<button class="fchip" data-scls="${n}" aria-pressed="${n===sCls}">${n}</button>`).join("")}</div><div id="sList"></div>`;
+}
+function drawSList(){
+  const el=$("sList");if(!el)return;
+  const f=S_FILTERS.find(x=>x[0]===sCls)[1];
+  let l=D.assets.filter(a=>simpleOK(a)&&(!f||f(a.class)));
+  if(sq)l=l.filter(a=>(a.name+" "+a.symbol).toLowerCase().includes(sq.toLowerCase()));else l=l.filter(a=>a.verdict!=="No dip");
+  l.sort((x,y)=>y.dip-x.dip);
+  el.innerHTML=`<div class="s-note">${sq?"Search results":"Biggest dips, most unusual first"} · ${l.length}</div>`+(l.slice(0,sPage).map(sCard).join("")||'<div class="soon">Nothing matches.</div>')+(l.length>sPage?`<button class="more" data-smore="1">Show more</button>`:"");
+}
+function simpleWatch(){
+  const w=getWatch().map(s=>D.assets.find(a=>a.symbol===s)).filter(Boolean);
+  return `<div class="s-h"><h2>My watchlist</h2></div>`+(w.length?`<div class="s-grp">${w.map(sWatchRow).join("")}</div><p class="s-note">Your list is saved on this device only.</p>`:`<div class="soon"><b>Nothing here yet</b><br>Tap the star on any asset to follow it. Prices, daily changes and dip status will show here.</div>`);
+}
+function plainWhy(a,r){
+  if(r&&r.ai&&r.ai.why_fell)return [r.ai.why_fell,"AI-assisted summary, unverified"];
+  if(r&&r.why&&r.why.headline)return [r.why.headline.split(/(?<=\.)\s/).slice(0,2).join(" "),"Summary built by rules from news headlines"];
+  if(a.verdict==="No dip")return [a.name+" is not in a notable dip right now.",""];
+  return ["No news explains this fall yet. It looks driven by price movement alone.",""];
+}
+function sideList(a,r,kind){
+  if(!r)return [];
+  if(r.ai&&r.ai[kind]&&r.ai[kind].length)return r.ai[kind].slice(0,2).map(x=>x.point);
+  return (kind==="pros"?r.pros:r.cons).slice(0,2).map(x=>x.title);
+}
+function renderSimpleSheet(){
+  const a=D.assets.find(x=>x.symbol===cur.sym),r=RS[a.symbol],[sv,cl]=sevOf(a.dip),d1=r1(a);
+  if(!["1M","6M","1Y"].includes(cur.range))cur.range="6M";
+  $("sTitle").innerHTML=`<div class="nm" style="font-size:15px">${esc(a.name)}</div><div class="sub">${esc(nm(a))} · ${esc(a.tier||a.class)}</div>`;
+  const [why,lab]=plainWhy(a,r),pros=sideList(a,r,"pros"),cons=sideList(a,r,"cons"),on=isW(a.symbol);
+  const news=r?(r.timeline||[]).filter(x=>x.tier!=="Social").slice(0,3):[];
+  $("sBody").innerHTML=`<div class="s-sheet"><div class="s-big">${fmt(a.price,a.price<10?4:2)}<small>${esc(a.currency)}</small></div><div class="s-sub">Last price on ${esc(a.price_date)}</div>
+  <div class="s-perf"><div><span>Today</span><b class="${(d1||0)<0?"down":"up"}">${sgn(d1)}</b></div><div><span>This week</span><b class="${a.ret7<0?"down":"up"}">${sgn(a.ret7)}</b></div><div><span>This month</span><b class="${a.ret30<0?"down":"up"}">${sgn(a.ret30)}</b></div></div>
+  <div class="chartbox s-chart"><div class="rng" role="group" aria-label="Range">${["1M","6M","1Y"].map(x=>`<button data-range="${x}" aria-pressed="${x===cur.range}">${x}</button>`).join("")}</div><div id="sChart"></div><div class="chart-note" id="sHover">Drag across the chart to see any day</div></div>
+  <div class="s-card2"><div class="s-gt">How far it has fallen</div><p><b>${Math.abs(a.dd52)}% below</b> its highest price of the past year. <span class="pill ${cl}">${sv} dip</span></p>
+  <div class="s-sub">${a.verdict==="No dip"?"This is within the normal ups and downs for this asset.":"That is a bigger fall than usual for this asset."}</div>
+  <details class="moredet"><summary>What does dip severity mean?</summary><p class="sub">It compares today's fall with how much this asset normally moves. Mild is a small wobble and Severe is very unusual. It measures the fall. It is not advice to buy.</p></details></div>
+  <div class="s-card2"><div class="s-gt">What is happening</div><p>${esc(clip(why,420))}</p>${lab?`<div class="s-sub">${esc(lab)}</div>`:""}</div>
+  ${(pros.length||cons.length)?`<div class="s-two"><div class="s-card2 g"><div class="s-gt">Positives</div>${pros.length?`<ul>${pros.map(t=>`<li>${esc(clip(t,120))}</li>`).join("")}</ul>`:'<p class="s-sub">None found.</p>'}</div><div class="s-card2 r"><div class="s-gt">Concerns</div>${cons.length?`<ul>${cons.map(t=>`<li>${esc(clip(t,120))}</li>`).join("")}</ul>`:'<p class="s-sub">None found.</p>'}</div></div>`:""}
+  ${news.length?`<div class="s-card2"><div class="s-gt">In the news</div>${news.map(n=>`<div class="s-news"><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><div class="s-sub">${esc(n.source)} · ${esc(n.date)}</div></div>`).join("")}</div>`:""}
+  <button class="s-follow" data-watch="${esc(a.symbol)}" aria-pressed="${on}">${on?"Following":"Follow this asset"}</button>
+  <button class="s-pro" data-gopro="1">Explore in Pro Mode</button><p class="s-note">For research and learning only. Not financial advice.</p></div>`;
+  drawSimpleChart();
+}
+function drawSimpleChart(){
+  const el=$("sChart");if(!el||!cur)return;const S=series(cur.sym);
+  if(!S){el.innerHTML='<div class="soon">No price history for this asset.</div>';return}
+  const days={"1M":31,"6M":183,"1Y":366}[cur.range]||183,last=S.pts[S.pts.length-1].x;let idx=[];
+  S.pts.forEach((p,i)=>{if(!S.real||p.x>=last-days)idx.push(i)});if(idx.length<2)idx=S.pts.map((_,i)=>i);
+  const pts=idx.map(i=>S.pts[i]);
+  drawChart(el,{pts,fmtX:p=>S.real?p.d.slice(S.real&&days>366?2:5):p.d,h:210,label:"Price",onMove:(p,ch)=>{const h=$("sHover");if(h)h.textContent=p?`${p.d} · ${nf(p.v)} (${ch>=0?"+":""}${ch.toFixed(1)}% since the start of this range)`:"Drag across the chart to see any day"}});
+}
+const drawActive=()=>mode==="simple"?drawSimpleChart():drawSheetChart();
 
 function liveView(){
   if(!SG||SG.error)return `<div class="soon">${esc(SG&&SG.error||"No signal data yet. Run the scan.")}</div>`;
@@ -579,10 +765,16 @@ function kpis(){
   $("kpis").innerHTML=t("Scanned",D.assets.length)+t("Dumps",fl,"var(--avoid)")+t("Strong",st,"var(--strong)")+t("Live signals",lv,"var(--accent)");
 }
 function render(){
-  $("tabs").innerHTML=TABS.map(([k,n])=>`<button data-view="${k}" ${k===view?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`).join("");
-  kpis();
+  applyMode();
+  $("tabs").innerHTML=tabsNow().map(([k,n])=>`<button data-view="${k}" ${k===view?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`).join("");
+  if(mode==="pro")kpis();else $("kpis").innerHTML="";
   const v=$("view");
   if(!D){v.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
+  if(mode==="simple"){
+    v.innerHTML=view==="explore"?simpleExplore():view==="watch"?simpleWatch():simpleHome();
+    if(view==="explore")drawSList();
+    return;
+  }
   let seg="";if(SUBS[view])seg=`<div class="seg" role="group">${SUBS[view].map(([k,n])=>`<button data-sub="${k}" aria-pressed="${sub[view]===k}">${n}</button>`).join("")}</div>`;
   let body="";
   if(view==="markets")body=marketsView();
@@ -600,7 +792,12 @@ document.addEventListener("click",e=>{
   if(op&&(!e.target.closest("button,details")||e.target.closest("button.peer"))){openAsset(op.dataset.open);return}
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.close){closeSheet();return}
-  if(cur&&t.dataset.range){cur.range=t.dataset.range;document.querySelectorAll&&document.querySelectorAll("[data-range]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.range===cur.range));drawSheetChart();return}
+  if(t.dataset.mode){setMode(t.dataset.mode);return}
+  if(t.dataset.watch){toggleWatch(t.dataset.watch);if(cur&&mode==="simple")renderSimpleSheet();else render();return}
+  if(t.dataset.gopro&&cur){const s=cur.sym;mode="pro";lsSet("dr_mode","pro");view="markets";cur={sym:s,range:"6M",tab:"summary",tog:{ma:true,r52:false,lv:true},srcf:"All"};render();renderSheet();return}
+  if(t.dataset.scls!==undefined){sCls=t.dataset.scls;sPage=30;render();return}
+  if(t.dataset.smore){sPage+=30;drawSList();return}
+  if(cur&&t.dataset.range){cur.range=t.dataset.range;document.querySelectorAll&&document.querySelectorAll("[data-range]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.range===cur.range));drawActive();return}
   if(cur&&t.dataset.tog){cur.tog[t.dataset.tog]=!cur.tog[t.dataset.tog];t.setAttribute("aria-pressed",cur.tog[t.dataset.tog]);drawSheetChart();return}
   if(cur&&t.dataset.stab){cur.tab=t.dataset.stab;renderSheetBody();return}
   if(cur&&t.dataset.srcf){cur.srcf=t.dataset.srcf;renderSheetBody();return}
@@ -610,7 +807,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.tier!==undefined){tierSel=t.dataset.tier;pageN=80;render()}
   else if(t.dataset.more){pageN+=80;drawList()}
 });
-document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;drawList()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;drawList()}else if(e.target.id==="sq"){sq=e.target.value;sPage=30;drawSList()}});
 document.addEventListener("change",e=>{if(e.target.id==="sortBy"){sortBy=e.target.value;drawList()}else if(e.target.id==="grp"){grp=e.target.value;render()}});
 const getj=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
 function load(){
